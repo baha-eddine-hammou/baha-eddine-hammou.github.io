@@ -15,8 +15,7 @@ NAME = 'Baha eddine Hammou'
 EMAIL = 'bahaeddinehammou@gmail.com'
 GH = 'https://github.com/baha-eddine-hammou'
 LINKEDIN = 'https://www.linkedin.com/in/baha-eddine-hammou'
-RAW = 'https://raw.githubusercontent.com/baha-eddine-hammou/'
-CABIN = RAW + 'Cabin_Guard_TSYP14/HEAD/'
+SITE = 'https://baha-eddine-hammou.github.io/'
 
 # ------------------------------------------------------------------ projects
 # video: ('video:assets/video/name.mp4', 'description') needs a cover image name.jpg beside it
@@ -27,7 +26,7 @@ PROJECTS = [
   tags=['ESP32', 'Raspberry Pi', 'LoRa', 'MQTT', 'Node-RED', 'C++', 'Computer vision'],
   alts=['Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid'],
   diagram=[['Room unit|ESP32', 'Room unit|ESP32'], ['Central hub|Raspberry Pi'], ['Dashboard|Node-RED']], links_txt=['LoRa', 'MQTT'],
-  media=[('https://github.com/user-attachments/assets/352fafc5-fc7a-4b1b-887f-53dae13e2183', 'Hydrofirma logo, a seedling growing in a drop of water')],
+  media=[('assets/figures/hydrofirma-logo.webp', 'Hydrofirma logo, a seedling growing in a drop of water')],
   about=['Hydrofirma began as my <b>end-of-studies project at Orange Digital Center</b>. Farms in dry, remote areas often have no reliable internet, so the design does not depend on it.',
          'ESP32 room units read and calibrate the sensors and run in manual or automatic mode, scheduled with TaskScheduler. They talk to a Raspberry Pi hub over <b>LoRa P2P</b>. The hub passes the data to a Node-RED dashboard over MQTT and logs it to CSV.',
          'I then founded the startup Hydrofirma and lead its team of seven. It placed <b>3rd at the IEEE R8 SYP Hackathon, Orange\'s Challenge PFE 2025 and the TSYP 13 P2E Challenge</b>. The competition version adds an optional camera module that checks leaves for early signs of disease.'],
@@ -38,9 +37,9 @@ PROJECTS = [
   alts=['3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone',
         'CabinGuard electronics on the bench: two breadboards with force sensors, a potentiometer and a motion sensor, wired to ESP32 boards'],
   media=[('video:assets/video/cabinguard.mp4', 'Two-minute demo video: a forged brake command is rejected, then a simulated fainting episode ends in a safe stop and an emergency message'),
-         (CABIN + '6_Proof_of_Concept_Prototype/figures/dashboard_full.png', 'CabinGuard dashboard during a simulated seizure, with the car braking toward the hard shoulder'),
-         (CABIN + '2_System_Architecture/figures/architecture.png', 'Architecture diagram from sensors to fusion, safe-stop logic and the CAN gateway'),
-         (CABIN + '5_Validation_Benchmarking/figures/fault_matrix.png', 'Fault and attack matrix with 140 of 140 runs passed')],
+         ('assets/figures/cabinguard-dashboard.webp', 'CabinGuard dashboard during a simulated seizure, with the car braking toward the hard shoulder'),
+         ('assets/figures/cabinguard-architecture.webp', 'Architecture diagram from sensors to fusion, safe-stop logic and the CAN gateway'),
+         ('assets/figures/cabinguard-fault-matrix.webp', 'Fault and attack matrix with 140 of 140 runs passed')],
   about=['CabinGuard-ADI watches for <b>sudden driver incapacitation</b>. A steering-column camera, a headrest motion sensor and ESP32 seat and wheel sensors each give their own evidence about the state of the driver.',
          'No single sensor can trigger a manoeuvre: two of them must agree for 2 seconds. When they do, the system alerts the driver, brakes and stops the car, using a <b>CAN command the gateway accepts only if it is authenticated</b>. It also sends an encrypted message to the emergency centre.',
          'It detected <b>79 of 80 fainting episodes</b> with 0 false stops in 22.2 h of driving data, and passed all 140 fault and attack tests. That evaluation used public datasets with some sensor channels modelled.',
@@ -98,7 +97,7 @@ PROJECTS = [
  dict(slug='life-saver', title='Life Saver Chatbot', cats=['Software'], meta='Hexabot plugin, 2024',
   short='A hackathon prototype of a chatbot that warns people about dangerous weather and guides them to help.',
   tags=['TypeScript', 'Hexabot', 'Weather API', 'Docker'],
-  media=[(RAW + 'Life_Saver_Hexabot_Plugin/HEAD/hexabot_workflow.png', 'Life Saver conversation flow in the Hexabot visual editor')],
+  media=[('assets/figures/life-saver-workflow.webp', 'Life Saver conversation flow in the Hexabot visual editor')],
   about=['Life Saver is a chatbot for people caught in <b>extreme weather</b>. The conversation offers three paths: check for danger, find shelter and reach emergency contacts.',
          'I built it on the open-source Hexabot platform with a <b>custom TypeScript plugin</b> that reads temperature and wind from a live weather service and replies with a warning or an all-clear.',
          'It is a prototype, and its weather check currently uses one fixed test location. Built with Molka Weslati.'],
@@ -123,7 +122,7 @@ PROJECTS = [
  dict(slug='network-coverage', title='Mobile Network Coverage', cats=['Software'], meta='Get Wireless, 2024',
   short='Python scripts that turn field measurements into colour-coded coverage maps in QGIS.',
   tags=['Python', 'QGIS', 'pandas', 'Mapping'],
-  media=[('crop:' + RAW + 'Automating-the-analysis-of-mobile-network-coverage-quality-with-Python-and-QGIS/HEAD/exp.png', 'Road map with measurement points coloured green for good signal and red for poor signal')],
+  media=[('crop:assets/figures/network-coverage-map.webp', 'Road map with measurement points coloured green for good signal and red for poor signal')],
   about=['During my internship at Get Wireless I <b>automated the analysis of mobile coverage quality</b>, using only open-source tools.',
          'One script converts the raw Excel measurements, a second builds the base map of Tunisia in QGIS, and a third places every measurement on it. Each point is coloured by comparing its signal level with a threshold.',
          'The result is a map and report that show <b>where coverage is good and where it is not</b>.'],
@@ -152,7 +151,7 @@ HIGHLIGHTS = [
   text='I founded the SIGHT group at ENSIT, which brings engineering students to humanitarian projects.', tags=['Humanitarian tech', 'Volunteering']),
 ]
 
-CERTS = [('TOEIC, C1 Level', 'English proficiency', 'translate'), ('Fundamentals of Deep Learning', 'NVIDIA', 'graph'), ('Azure AI Fundamentals', 'Microsoft', 'cloud')]
+CERTS = [('TOEIC, C1 Level', 'English proficiency', 'toeic.png'), ('Fundamentals of Deep Learning', 'NVIDIA', 'nvidia.svg'), ('Azure AI Fundamentals', 'Microsoft', 'microsoft.svg')]
 
 # Logos: si = Simple Icons, dev = Devicon, ph = Phosphor
 SKILLS = {
@@ -163,12 +162,12 @@ SKILLS = {
 LANGUAGES = [('English', 'C1'), ('French', 'Bilingual'), ('Arabic', 'Native')]
 
 JOBS = [
- dict(org='Orange Digital Center', place='Lac 1, Tunis', title='IoT System for Hydroponic Farms', when='Feb 2025 - Jun 2025', role='Engineering intern, end-of-studies project',
+ dict(org='Orange Digital Center', logo='orange.svg', place='Lac 1, Tunis', title='IoT System for Hydroponic Farms', when='Feb 2025 - Jun 2025', role='Engineering intern, end-of-studies project',
   points=['Designed a modular architecture of ESP32 room units linked to a Raspberry Pi hub over LoRa P2P.', 'Implemented sensor acquisition and calibration with TaskScheduler, in manual and automatic modes.', 'Built a Node-RED dashboard for real-time monitoring over MQTT, with CSV data logging.', 'Took it further as the startup Hydrofirma, which placed 3rd in three competitions and was a finalist at TN2056.'],
   tags=['ESP32', 'Raspberry Pi', 'LoRa', 'MQTT', 'Node-RED'], project='hydrofirma'),
- dict(org='Get Wireless', place='El Kram, Tunis', title='Mobile Network Coverage Analysis', when='Jul 2024 - Aug 2024', role='Engineering intern',
+ dict(org='Get Wireless', logo='get-wireless.svg', place='El Kram, Tunis', title='Mobile Network Coverage Analysis', when='Jul 2024 - Aug 2024', role='Engineering intern',
   points=['Automated coverage-quality analysis and reporting in Python and QGIS, using open-source tools.'], tags=['Python', 'QGIS'], project='network-coverage'),
- dict(org='IEEE Tunisia Section', place='Remote', title='Machine Learning for Invoice Processing', when='Jul 2023 - Aug 2023', role='Summer intern, Machine Learning team',
+ dict(org='IEEE Tunisia Section', logo='ieee-tunisia.png', place='Remote', title='Machine Learning for Invoice Processing', when='Jul 2023 - Aug 2023', role='Summer intern, Machine Learning team',
   points=['Contributed to a machine learning solution that reads invoices with computer vision and character recognition, for the Section\'s accounting platform.',
           'Labelled, sorted and annotated invoice data for computer vision.',
           'Built a practical foundation in feature extraction and machine learning on a real problem.',
@@ -274,8 +273,14 @@ def cta(r): return f'''
   </section>
 '''
 
-def page(path, title, desc, body, current=None, call=True):
-    r = '../' * path.count('/')
+BUILT = []  # every page, for sitemap.xml
+
+def page(path, title, desc, body, current=None, call=True, image='assets/share.jpg'):
+    lost = path == '404.html'  # shown at any address, so its links start from the site root
+    r = '/' if lost else '../' * path.count('/')
+    url = SITE + ('' if path == 'index.html' else path)
+    if not lost: BUILT.append(url)
+    find = '<meta name="robots" content="noindex">' if lost else f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">'
     full = f'{title} | {NAME}' if title else f'{NAME} | Embedded Systems & Control'
     nav = '\n'.join(f'      <a href="{r}{f}"{" aria-current=page" if f == (current or path) else ""}>{n}</a>' for f, n in NAV)
     ld = '' if title else '''<script type="application/ld+json">
@@ -293,6 +298,9 @@ def page(path, title, desc, body, current=None, call=True):
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{SITE}{image}">
+<meta name="twitter:card" content="summary_large_image">
+{find}
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -357,7 +365,7 @@ def row(items, cls):
 
 jobs = ''.join(f'''
     <article class="card job reveal">
-      <div class="org">{j['org']}<span>{j['place']}</span></div>
+      <div class="org"><img src="assets/logos/{j['logo']}" alt="">{j['org']}<span>{j['place']}</span></div>
       <div>
         <div class="job-top"><h3>{j['title']}</h3><time>{j['when']}</time></div>
         <p class="meta">{j['role']}</p>
@@ -388,8 +396,8 @@ page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and
 
   <section class="wrap" aria-label="Key figures">
     <ul class="stats">
-      <li><strong>88%</strong><span>lower median robot tracking error</span></li>
-      <li><strong>79/80</strong><span>fainting episodes detected</span></li>
+      <li><strong>{len(PROJECTS)}</strong><span>engineering projects built</span></li>
+      <li><strong>{sum(h['slug'] not in ('wie-r8', 'sight') for h in HIGHLIGHTS)}</strong><span>awards and top 3 places</span></li>
       <li><strong>14+</strong><span>IEEE partnerships closed</span></li>
       <li><strong>200+</strong><span>students reached in STEM outreach</span></li>
     </ul>
@@ -511,7 +519,7 @@ for p in PROJECTS:
       {(chr(10) + '      ').join(project_card(q, '../', lvl='h3') for q in near)}
     </div>
   </section>
-''', current='projects.html')
+''', current='projects.html', image=next((s for s, _ in ms if s.endswith('.jpg')), 'assets/share.jpg'))
 
 # Highlights
 page('highlights.html', 'Highlights', f'Awards and IEEE leadership of {NAME}.', title('Highlights and Awards', 'Competitions, awards and the volunteer work behind them.') + f'''
@@ -527,16 +535,16 @@ page('highlights.html', 'Highlights', f'Awards and IEEE leadership of {NAME}.', 
 groups = ''.join(f'''
     <h3>{g}</h3>
     <ul class="tiles">{''.join(f'<li>{icon(i)}<span>{e(n)}</span></li>' for i, n in items)}</ul>''' for g, items in SKILLS.items())
-page('skills.html', 'Skills', f'Certificates, programming languages, embedded tools and protocols of {NAME}.', title('Certificates', 'Formal credentials in AI, deep learning and English.') + f'''
-  <section class="wrap" aria-label="Certificates">
-    <ul class="certs">{''.join(f'<li class="card">{ph(i)}<b>{e(t)}</b><span class="meta">{e(o)}</span></li>' for t, o, i in CERTS)}</ul>
-  </section>
-
-  <section class="wrap skillset">
-    <h2>My Skills</h2>
-    <p class="tagline">From bare-metal firmware to robot control.</p>{groups}
+page('skills.html', 'Skills', f'Programming languages, embedded tools, protocols and certificates of {NAME}.', title('My Skills', 'From bare-metal firmware to robot control.') + f'''
+  <section class="wrap skillset" aria-label="Skill list">{groups}
     <h3>Languages</h3>
     <ul class="tiles">{''.join(f'<li><strong>{n}</strong><span>{l}</span></li>' for n, l in LANGUAGES)}</ul>
+  </section>
+
+  <section class="wrap">
+    <h2>Certificates</h2>
+    <p class="sub">Formal credentials in AI, deep learning and English.</p>
+    <ul class="certs">{''.join(f'<li class="card"><img src="assets/logos/{i}" alt=""><b>{e(t)}</b><span class="meta">{e(o)}</span></li>' for t, o, i in CERTS)}</ul>
   </section>
 ''')
 
@@ -559,5 +567,16 @@ page('contact.html', 'Contact', f'Contact {NAME} about research, engineering rol
     </form>
   </section>
 ''', call=False)
+
+# Page not found
+page('404.html', 'Page not found', 'This page does not exist.', title('Page not found', 'The address may have changed, or the link may be wrong.') + '''
+  <section class="wrap">
+    <div class="actions mid"><a class="btn solid" href="/index.html">Go to the home page</a><a class="btn" href="/projects.html">See my projects</a></div>
+  </section>
+''', call=False)
+
+# Search engines
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in BUILT) + '</urlset>\n', encoding='utf8', newline='\n')
+(ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n', encoding='utf8', newline='\n')
 
 print(f'Built {len(NAV)} pages and {len(PROJECTS)} project pages.')
