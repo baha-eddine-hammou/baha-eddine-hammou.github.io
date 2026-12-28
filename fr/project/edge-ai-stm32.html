@@ -9,7 +9,7 @@
 <meta property="og:title" content="IA embarquée sur STM32 | Baha eddine Hammou">
 <meta property="og:description" content="Réduire un modèle de langage jusqu'à ce qu'il tienne sur un microcontrôleur qui lit la température et donne un conseil.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://baha-eddine-hammou.github.io/assets/share.jpg">
+<meta property="og:image" content="https://baha-eddine-hammou.github.io/assets/projects/edge-ai-stm32/1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://baha-eddine-hammou.github.io/fr/project/edge-ai-stm32.html">
 <meta property="og:url" content="https://baha-eddine-hammou.github.io/fr/project/edge-ai-stm32.html">
@@ -47,19 +47,19 @@
     <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Tous les projets</a></p>
     <h1 class="title">IA embarquée sur STM32</h1>
     <p class="meta">STM32F407, 2025</p>
-    <div class="gallery single">
-      <div class="stage"><span class="view"><img src="../../assets/diagrams/fr/edge-ai-stm32.svg" alt="Schéma du système d'IA embarquée sur STM32"></span></div>
-      
+    <div class="gallery">
+      <div class="stage"><span class="view"><img src="../../assets/projects/edge-ai-stm32/1.jpg" alt="La carte STM32F4 Discovery câblée à un petit écran LCD bleu qui affiche une température"></span><span class="view" hidden><img src="../../assets/projects/edge-ai-stm32/2.jpg" alt="Schéma du circuit : un STM32 relié à un capteur de température DS1621 et à un écran LCD 2x16, avec le modèle de langage sur la puce" loading=lazy></span><span class="view" hidden><img src="../../assets/diagrams/fr/edge-ai-stm32.svg" alt="Schéma du système d'IA embarquée sur STM32" loading=lazy></span></div>
+      <div class="thumbs"><button data-view="0" aria-label="Afficher : La carte STM32F4 Discovery câblée à un petit écran LCD bleu qui affiche une température" aria-current=true><img src="../../assets/thumbs/projects-edge-ai-stm32-1.webp" alt=""></button><button data-view="1" aria-label="Afficher : Schéma du circuit : un STM32 relié à un capteur de température DS1621 et à un écran LCD 2x16, avec le modèle de langage sur la puce"><img src="../../assets/projects/edge-ai-stm32/2.jpg" alt=""></button><button data-view="2" aria-label="Afficher : Schéma du système d'IA embarquée sur STM32"><img src="../../assets/diagrams/fr/edge-ai-stm32.svg" alt=""></button></div>
     </div>
     <p class="tags"><span>STM32</span><span>TensorFlow Lite</span><span>STM32Cube.AI</span><span>Python</span><span>Quantification</span><span>Distillation</span></p>
     <div class="detail-in">
       <div>
         <h2>À propos du projet</h2>
-        <div class="about"><p>L'objectif était de faire tourner un modèle de langage <b>directement sur un microcontrôleur STM32F407</b>. Il lit un capteur de température et recommande de chauffer, de refroidir ou de ne rien changer, sur un petit écran LCD. Le sujet a été proposé par Actia.</p><p>J'ai essayé trois voies. T5-small avec distillation de connaissances restait trop grand. Un MobileBERT quantifié donnait de bons résultats mais dépassait encore la mémoire. Un <b>modèle séquence à séquence sur mesure est descendu à environ 900 Ko</b>, assez petit pour la puce.</p><p>Ce travail a montré à quel point c'est la mémoire, plus que la précision, qui décide du modèle utilisable en embarqué.</p></div>
+        <div class="about"><p>J'ai réalisé ce projet pendant un <b>challenge de 24 heures organisé par ACTIA Engineering Services</b>, sur l'IA embarquée pour le diagnostic. L'objectif était de faire tourner un modèle de langage directement sur un microcontrôleur STM32F407. Il lit un capteur de température DS1621 et recommande de chauffer, de refroidir ou de ne rien changer, sur un petit écran LCD.</p><p>J'ai essayé trois voies. T5-small, réduit par distillation de connaissances avec un jeu de données enrichi, restait trop grand. Un MobileBERT quantifié donnait de meilleurs résultats mais dépassait encore la mémoire. Un <b>modèle séquence à séquence sur mesure est descendu à environ 900 Ko</b>, assez petit pour la puce.</p><p>L'intégration sur la puce a été le plus difficile : TensorFlow Lite évoluait sans cesse, des fichiers d'en-tête manquaient, et la dernière étape avec STM32Cube.AI a posé ses propres problèmes. Le résultat n'a pas totalement répondu à mes attentes, mais il m'a appris que <b>la mémoire, plus que la précision, décide du modèle utilisable en embarqué</b>.</p><p>Le projet a été encadré par Mme Ibtissem Malouche.</p></div>
         <div class="actions"><a class="btn solid" href="https://github.com/baha-eddine-hammou/Data-Management-Systems-with-STM32-and-LLM" target="_blank" rel="noopener">Code source</a></div>
       </div>
       <aside class="card glance" aria-label="L'essentiel">
-        <ul><li><strong>900 Ko</strong><span>taille finale du modèle</span></li><li><strong>3</strong><span>voies essayées pour tenir sur la puce</span></li></ul>
+        <ul><li><strong>900 Ko</strong><span>taille finale du modèle</span></li><li><strong>3</strong><span>voies essayées pour tenir sur la puce</span></li><li><strong>24 h</strong><span>challenge organisé par ACTIA</span></li></ul>
         
         
       </aside>

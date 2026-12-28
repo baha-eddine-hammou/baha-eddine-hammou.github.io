@@ -96,13 +96,16 @@ PROJECTS = [
          'I built it with Nizar Hamza (Raspberry Pi programming and mechanical design), Haifa Achir (image processing) and Tasnim Chourabi (web interface). It was supervised by Mr. Abdou Zaafouri and evaluated by Mr. Fethi Farhani.'],
   links=[('Source code', 'https://github.com/nizarhamza/ball_balancing_table'), ('LinkedIn post', 'https://www.linkedin.com/posts/baha-eddine-hammou_project-collaboration-webdevelopment-ugcPost-7203098306560851968-cLar/')]),
  dict(slug='edge-ai-stm32', title='Edge AI on STM32', cats=['AI', 'Embedded'], meta='STM32F407, 2025',
-  role='', figures=[('900 KB', 'final model size'), ('3', 'routes tried to fit the chip')],
+  role='', figures=[('900 KB', 'final model size'), ('3', 'routes tried to fit the chip'), ('24 h', 'challenge hosted by ACTIA')],
   short='Shrinking a language model until it fits on a microcontroller that reads the temperature and gives advice.',
   tags=['STM32', 'TensorFlow Lite', 'STM32Cube.AI', 'Python', 'Quantization', 'Distillation'],
   diagram=[['Sensor|DS1621'], ['STM32F407|seq2seq, 900 KB'], ['Advice|2x16 LCD']], links_txt=['', ''],
-  about=['The goal was to run a language model <b>directly on an STM32F407 microcontroller</b>. It reads a temperature sensor and recommends heating, cooling or no change on a small LCD. The subject was proposed by Actia.',
-         'I tried three routes. T5-small with knowledge distillation stayed too large. A quantized MobileBERT gave good results but still exceeded the memory. A <b>custom sequence-to-sequence model came down to about 900 KB</b>, small enough for the chip.',
-         'The work showed how much memory, rather than accuracy, decides which model can be used at the edge.'],
+  alts=['The STM32F4 Discovery board wired to a small blue LCD that shows a temperature reading',
+        'Schematic of the circuit: an STM32 connected to a DS1621 temperature sensor and a 2x16 LCD, with the language model running on the chip'],
+  about=['I built this during a <b>24-hour challenge hosted by ACTIA Engineering Services</b>, on edge AI for diagnostics. The goal was to run a language model directly on an STM32F407 microcontroller. It reads a DS1621 temperature sensor and recommends heating, cooling or no change on a small LCD.',
+         'I tried three routes. T5-small, shrunk with knowledge distillation and a larger dataset, stayed too big. A quantized MobileBERT gave better results but still exceeded the memory. A <b>custom sequence-to-sequence model came down to about 900 KB</b>, small enough for the chip.',
+         'Getting it onto the chip was the hardest part: TensorFlow Lite kept changing, header files were missing, and the last step with STM32Cube.AI added its own problems. The result did not fully meet my expectations, but it taught me that <b>memory, more than accuracy, decides which model can run at the edge</b>.',
+         'The project was supervised by Mrs. Ibtissem Malouche.'],
   links=[('Source code', GH + '/Data-Management-Systems-with-STM32-and-LLM')]),
  dict(slug='life-saver', title='Life Saver Chatbot', cats=['Software'], meta='Hexabot plugin, 2024',
   role='Plugin development', figures=[('3', 'paths: danger, shelter, contacts'), ('2', 'people on the team')],
@@ -383,6 +386,7 @@ def fr_page(h):
     h = ''.join(p if p.startswith('<script') else tag([p]) if re.match('<(?!/?b>)', p) else fr_text(p) if p.strip() else p for p in parts)
     # one folder deeper: shared files move up a level, page links stay inside /fr/
     h = re.sub(r'((?:src|href|poster)="|url\()((?:\.\./)*)(assets/|styles\.css|script\.js)', r'\1../\2\3', h)
+    h = h.replace('Hammou-CV.pdf', 'Hammou-CV-fr.pdf')
     return re.sub(r'assets/diagrams/(?=[\w-]+\.svg)', 'assets/diagrams/fr/', h)
 
 def fr_diagrams():
