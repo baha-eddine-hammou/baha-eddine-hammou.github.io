@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ball Balancing Table | Baha eddine Hammou</title>
+<meta name="description" content="A table that tilts itself to keep a ball in place, using a camera, a Raspberry Pi, an STM32 and two servomotors.">
+<meta name="theme-color" content="#0a1411">
+<meta property="og:title" content="Ball Balancing Table | Baha eddine Hammou">
+<meta property="og:description" content="A table that tilts itself to keep a ball in place, using a camera, a Raspberry Pi, an STM32 and two servomotors.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="flow" aria-hidden="true"></canvas>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <nav id="links" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" aria-current=page>Projects</a>
+      <a href="../highlights.html">Highlights</a>
+      <a href="../skills.html">Skills</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap detail">
+    <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> All projects</a></p>
+    <h1 class="title">Ball Balancing Table</h1>
+    <p class="meta">ENSIT, 2024</p>
+    <div class="gallery">
+      <div class="stage"><span class="view"><img src="../assets/projects/ball-balancing-table/1.jpg" alt="The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame"></span><video class="view" controls preload="none" playsinline poster="../assets/video/ball-balancing-table.jpg" aria-label="Project video, 2 minutes 24 seconds: the MATLAB simulation, the camera tracking the ball, the web page, the table in action and the team presenting its work" hidden><source src="../assets/video/ball-balancing-table.mp4" type="video/mp4"></video><span class="view" hidden><img src="../assets/diagrams/ball-balancing-system.svg" alt="System diagram: a camera above the table sends images to a Raspberry Pi 4 B, which finds the ball and sends its position to an STM32F4 that computes the tilt and drives the two servomotors. The Raspberry Pi also exchanges data with a web page through ThingSpeak" loading=lazy></span><span class="view" hidden><img src="../assets/diagrams/ball-balancing-response.svg" alt="Simulated ball position over three seconds: with a P controller the ball keeps swinging around the target, while with PD and PV controllers it settles in under a second" loading=lazy></span></div>
+      <div class="thumbs"><button data-view="0" aria-label="Show: The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame" aria-current=true><img src="../assets/projects/ball-balancing-table/1.jpg" alt=""></button><button data-view="1" aria-label="Show: Project video, 2 minutes 24 seconds: the MATLAB simulation, the camera tracking the ball, the web page, the table in action and the team presenting its work"><img src="../assets/video/ball-balancing-table.jpg" alt=""><span class="play"><i class="ph ph-play" aria-hidden="true"></i></span></button><button data-view="2" aria-label="Show: System diagram: a camera above the table sends images to a Raspberry Pi 4 B, which finds the ball and sends its position to an STM32F4 that computes the tilt and drives the two servomotors. The Raspberry Pi also exchanges data with a web page through ThingSpeak"><img src="../assets/diagrams/ball-balancing-system.svg" alt=""></button><button data-view="3" aria-label="Show: Simulated ball position over three seconds: with a P controller the ball keeps swinging around the target, while with PD and PV controllers it settles in under a second"><img src="../assets/diagrams/ball-balancing-response.svg" alt=""></button></div>
+    </div>
+    <p class="tags"><span>MATLAB</span><span>Simulink</span><span>PID control</span><span>STM32</span><span>Raspberry Pi</span><span>OpenCV</span><span>ThingSpeak</span></p>
+    <h2>About the project</h2>
+    <div class="about"><p>This was our <b>end-of-year project in the 2nd year of Electrical Engineering at ENSIT</b>. A camera watches the ball, and the table tilts to bring it back to where it should be.</p><p>I did the <b>theoretical study and the MATLAB simulation</b>. I modelled the ball, the table and the servomotors, then compared P, PD, PV and PID controllers in Simulink before the build. In simulation, a P controller alone leaves the ball swinging around the target, while PD and PV bring it to rest.</p><p>The plate rests on a centre pivot, and two servomotors tilt it. A camera above it films the ball, and a Raspberry Pi 4 B finds the ball in the image and sends its position to an <b>STM32F4</b>, which computes the tilt and drives the motors. We ran <b>all four controllers on the real table</b>. <b>ThingSpeak</b> links the table to a web page.</p><p>I built it with Nizar Hamza (Raspberry Pi programming and mechanical design), Haifa Achir (image processing) and Tasnim Chourabi (web interface). It was supervised by Mr. Abdou Zaafouri and evaluated by Mr. Fethi Farhani.</p></div>
+    <div class="actions"><a class="btn solid" href="https://github.com/nizarhamza/ball_balancing_table" target="_blank" rel="noopener">Source code</a><a class="btn" href="https://www.linkedin.com/posts/baha-eddine-hammou_project-collaboration-webdevelopment-ugcPost-7203098306560851968-cLar/" target="_blank" rel="noopener">LinkedIn post</a></div>
+  </article>
+
+  <section class="wrap reveal">
+    <h2>Similar projects</h2>
+    <p class="sub">You might also be interested in these.</p>
+    <div class="grid2">
+      <article class="card pcard" data-cat="IoT Embedded" data-text="lumilearn a solar-powered learning hub that serves lessons over local wi-fi to a rural school with no grid power or internet. raspberry pi wi-fi hotspot solar power offline first iot embedded">
+        <span class="shot"><img src="../assets/projects/lumilearn/1.jpg" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/lumilearn.html">LumiLearn</a></h3><span class="badge">Featured</span></div>
+          <p class="clamp">A solar-powered learning hub that serves lessons over local Wi-Fi to a rural school with no grid power or internet.</p>
+          <p class="tags"><span>Raspberry Pi</span><span>Wi-Fi hotspot</span><span>Solar power</span><span>Offline first</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="Embedded IoT" data-text="vehicle monitoring over can three stm32 nodes share voltage and temperature readings over a can bus, then send them to the cloud over gsm. stm32 can gsm thingspeak low power embedded c embedded iot">
+        <span class="shot"><img src="../assets/diagrams/can-monitoring.svg" alt="System diagram of Vehicle Monitoring over CAN" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/can-monitoring.html">Vehicle Monitoring over CAN</a></h3></div>
+          <p class="clamp">Three STM32 nodes share voltage and temperature readings over a CAN bus, then send them to the cloud over GSM.</p>
+          <p class="tags"><span>STM32</span><span>CAN</span><span>GSM</span><span>ThingSpeak</span><span>Low power</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="cta">
+      <h2>Have a project in <span class="name">mind?</span></h2>
+      <p>I am open to research collaborations, engineering roles and IEEE initiatives.</p>
+      <a class="btn solid" href="../contact.html">Contact me</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="sub">Email is the best way to reach me.</p>
+    <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copy email address"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copy phone number"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="meta also">You can also find me here</p>
+    <p class="social">
+      <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+    </p>
+    <p class="copy">© 2026 Baha eddine Hammou</p>
+    <p id="status" class="sr" role="status"></p>
+  </div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+<script src="../script.js"></script>
+</body>
+</html>

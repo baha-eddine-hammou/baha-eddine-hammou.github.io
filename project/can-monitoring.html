@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle Monitoring over CAN | Baha eddine Hammou</title>
+<meta name="description" content="Three STM32 nodes share voltage and temperature readings over a CAN bus, then send them to the cloud over GSM.">
+<meta name="theme-color" content="#0a1411">
+<meta property="og:title" content="Vehicle Monitoring over CAN | Baha eddine Hammou">
+<meta property="og:description" content="Three STM32 nodes share voltage and temperature readings over a CAN bus, then send them to the cloud over GSM.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="flow" aria-hidden="true"></canvas>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <nav id="links" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" aria-current=page>Projects</a>
+      <a href="../highlights.html">Highlights</a>
+      <a href="../skills.html">Skills</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap detail">
+    <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> All projects</a></p>
+    <h1 class="title">Vehicle Monitoring over CAN</h1>
+    <p class="meta">ENSIT, 2024</p>
+    <div class="gallery single">
+      <div class="stage"><span class="view"><img src="../assets/diagrams/can-monitoring.svg" alt="System diagram of Vehicle Monitoring over CAN"></span></div>
+      
+    </div>
+    <p class="tags"><span>STM32</span><span>CAN</span><span>GSM</span><span>ThingSpeak</span><span>Low power</span><span>Embedded C</span></p>
+    <h2>About the project</h2>
+    <div class="about"><p>This system monitors a vehicle remotely, in real time. <b>Three STM32 nodes on a CAN bus</b> sample voltage and temperature and exchange the readings.</p><p>The data goes to the ThingSpeak cloud through a GSM module, where it can be followed live and logged.</p><p>When the vehicle is inactive, the real-time clock drives a low-power sleep mode. That <b>cut power consumption by over 30%</b>.</p></div>
+    
+  </article>
+
+  <section class="wrap reveal">
+    <h2>Similar projects</h2>
+    <p class="sub">You might also be interested in these.</p>
+    <div class="grid2">
+      <article class="card pcard" data-cat="IoT Embedded" data-text="lumilearn a solar-powered learning hub that serves lessons over local wi-fi to a rural school with no grid power or internet. raspberry pi wi-fi hotspot solar power offline first iot embedded">
+        <span class="shot"><img src="../assets/projects/lumilearn/1.jpg" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/lumilearn.html">LumiLearn</a></h3><span class="badge">Featured</span></div>
+          <p class="clamp">A solar-powered learning hub that serves lessons over local Wi-Fi to a rural school with no grid power or internet.</p>
+          <p class="tags"><span>Raspberry Pi</span><span>Wi-Fi hotspot</span><span>Solar power</span><span>Offline first</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="Embedded IoT" data-text="ball balancing table a table that tilts itself to keep a ball in place, using a camera, a raspberry pi, an stm32 and two servomotors. matlab simulink pid control stm32 raspberry pi opencv thingspeak embedded iot">
+        <span class="shot"><img src="../assets/projects/ball-balancing-table/1.jpg" alt="The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/ball-balancing-table.html">Ball Balancing Table</a></h3></div>
+          <p class="clamp">A table that tilts itself to keep a ball in place, using a camera, a Raspberry Pi, an STM32 and two servomotors.</p>
+          <p class="tags"><span>MATLAB</span><span>Simulink</span><span>PID control</span><span>STM32</span><span>Raspberry Pi</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="cta">
+      <h2>Have a project in <span class="name">mind?</span></h2>
+      <p>I am open to research collaborations, engineering roles and IEEE initiatives.</p>
+      <a class="btn solid" href="../contact.html">Contact me</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="sub">Email is the best way to reach me.</p>
+    <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copy email address"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copy phone number"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="meta also">You can also find me here</p>
+    <p class="social">
+      <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+    </p>
+    <p class="copy">© 2026 Baha eddine Hammou</p>
+    <p id="status" class="sr" role="status"></p>
+  </div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+<script src="../script.js"></script>
+</body>
+</html>

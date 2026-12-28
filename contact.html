@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Baha eddine Hammou</title>
+<meta name="description" content="Contact Baha eddine Hammou about research, engineering roles or IEEE work.">
+<meta name="theme-color" content="#0a1411">
+<meta property="og:title" content="Contact | Baha eddine Hammou">
+<meta property="og:description" content="Contact Baha eddine Hammou about research, engineering roles or IEEE work.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="flow" aria-hidden="true"></canvas>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <nav id="links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="highlights.html">Highlights</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html" aria-current=page>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap title-block">
+    <h1 class="title">Let's Connect</h1>
+    <p class="tagline">Have a question or an idea? Write to me with the form below.</p>
+  </section>
+
+  <section class="wrap contact" aria-label="Contact form">
+    <div class="ways"><a href="mailto:bahaeddinehammou@gmail.com"  aria-label="Email"><i class="ph ph-envelope-simple" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a><a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a><a href="tel:+21654076508"  aria-label="Phone"><i class="ph ph-phone" aria-hidden="true"></i></a></div>
+    <form id="form" data-to="bahaeddinehammou@gmail.com">
+      <label for="f-name">Full name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-mail">Email</label>
+      <input id="f-mail" name="email" type="email" autocomplete="email" required>
+      <label for="f-sub">Subject</label>
+      <select id="f-sub" name="subject"><option>Research collaboration</option><option>Engineering role</option><option>Project idea</option><option>IEEE or volunteering</option><option>Other</option></select>
+      <label for="f-msg">Message</label>
+      <textarea id="f-msg" name="message" rows="7" required></textarea>
+      <button class="btn solid">Write email</button>
+      <p class="meta">This opens your email app with the message ready to send.</p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="sub">Email is the best way to reach me.</p>
+    <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copy email address"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copy phone number"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="meta also">You can also find me here</p>
+    <p class="social">
+      <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+    </p>
+    <p class="copy">© 2026 Baha eddine Hammou</p>
+    <p id="status" class="sr" role="status"></p>
+  </div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+<script src="script.js"></script>
+</body>
+</html>
