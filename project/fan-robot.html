@@ -13,11 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://baha-eddine-hammou.github.io/project/fan-robot.html">
 <meta property="og:url" content="https://baha-eddine-hammou.github.io/project/fan-robot.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/project/fan-robot.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/project/fan-robot.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/project/fan-robot.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" href="../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -25,16 +26,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="flow" aria-hidden="true"></canvas>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
     <nav id="links" aria-label="Main">
       <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
       <a href="../projects.html" aria-current=page>Projects</a>
-      <a href="../highlights.html">Highlights</a>
+      <a href="../highlights.html">Honors &amp; Awards</a>
       <a href="../skills.html">Skills</a>
       <a href="../contact.html">Contact</a>
+      <a class="lang" href="../fr/project/fan-robot.html" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
     </nav>
   </div>
 </header>
@@ -46,12 +49,21 @@
     <p class="meta">STM32F4, 2024</p>
     <div class="gallery">
       <div class="stage"><span class="view"><img src="../assets/projects/fan-robot/1.jpg" alt="The fan controller: three fans, two red motor driver boards and a breadboard with potentiometers"></span><span class="view" hidden><img src="../assets/diagrams/fan-controller-wiring.svg" alt="Wiring diagram: three potentiometers feed an STM32F4 that drives three fans through two motor drivers and sends readings over Bluetooth to a phone and to a robot, which uploads them to ThingSpeak over Wi-Fi" loading=lazy></span><video class="view" controls preload="none" playsinline poster="../assets/video/fan-controller.jpg" aria-label="42-second demo video: turning the potentiometers changes the fans, and the readings appear live on a phone over Bluetooth" hidden><source src="../assets/video/fan-controller.mp4" type="video/mp4"></video></div>
-      <div class="thumbs"><button data-view="0" aria-label="Show: The fan controller: three fans, two red motor driver boards and a breadboard with potentiometers" aria-current=true><img src="../assets/projects/fan-robot/1.jpg" alt=""></button><button data-view="1" aria-label="Show: Wiring diagram: three potentiometers feed an STM32F4 that drives three fans through two motor drivers and sends readings over Bluetooth to a phone and to a robot, which uploads them to ThingSpeak over Wi-Fi"><img src="../assets/diagrams/fan-controller-wiring.svg" alt=""></button><button data-view="2" aria-label="Show: 42-second demo video: turning the potentiometers changes the fans, and the readings appear live on a phone over Bluetooth"><img src="../assets/video/fan-controller.jpg" alt=""><span class="play"><i class="ph ph-play" aria-hidden="true"></i></span></button></div>
+      <div class="thumbs"><button data-view="0" aria-label="Show: The fan controller: three fans, two red motor driver boards and a breadboard with potentiometers" aria-current=true><img src="../assets/thumbs/projects-fan-robot-1.webp" alt=""></button><button data-view="1" aria-label="Show: Wiring diagram: three potentiometers feed an STM32F4 that drives three fans through two motor drivers and sends readings over Bluetooth to a phone and to a robot, which uploads them to ThingSpeak over Wi-Fi"><img src="../assets/diagrams/fan-controller-wiring.svg" alt=""></button><button data-view="2" aria-label="Show: 42-second demo video: turning the potentiometers changes the fans, and the readings appear live on a phone over Bluetooth"><img src="../assets/video/fan-controller.jpg" alt=""><span class="play"><i class="ph ph-play" aria-hidden="true"></i></span></button></div>
     </div>
     <p class="tags"><span>Embedded C</span><span>STM32</span><span>PWM</span><span>Bluetooth</span><span>ESP8266</span><span>USART</span><span>EXTI</span><span>ThingSpeak</span></p>
-    <h2>About the project</h2>
-    <div class="about"><p>My <b>first embedded systems project</b> grew into two STM32F4 systems that work as one connected setup.</p><p>The first controls the speed of three fans from three potentiometers. I programmed the STM32F4 <b>at register level</b>, with PWM to set the fan speeds and external interrupts (EXTI). The potentiometer readings go to a phone through a Bluetooth module connected over USART.</p><p>The second drives a four-motor robot. It receives the data from the fan hub and sends it to the <b>ThingSpeak cloud</b> through an ESP8266 Wi-Fi module.</p></div>
-    <div class="actions"><a class="btn solid" href="https://www.linkedin.com/posts/baha-eddine-hammou_thrilled-to-share-my-first-embedded-systems-ugcPost-7164369594462285824-u0et/" target="_blank" rel="noopener">LinkedIn post</a></div>
+    <div class="detail-in">
+      <div>
+        <h2>About the project</h2>
+        <div class="about"><p>My <b>first embedded systems project</b> grew into two STM32F4 systems that work as one connected setup.</p><p>The first controls the speed of three fans from three potentiometers. I programmed the STM32F4 <b>at register level</b>, with PWM to set the fan speeds and external interrupts (EXTI). The potentiometer readings go to a phone through a Bluetooth module connected over USART.</p><p>The second drives a four-motor robot. It receives the data from the fan hub and sends it to the <b>ThingSpeak cloud</b> through an ESP8266 Wi-Fi module.</p></div>
+        <div class="actions"><a class="btn solid" href="https://www.linkedin.com/posts/baha-eddine-hammou_thrilled-to-share-my-first-embedded-systems-ugcPost-7164369594462285824-u0et/" target="_blank" rel="noopener">LinkedIn post</a></div>
+      </div>
+      <aside class="card glance" aria-label="Key facts">
+        <ul><li><strong>2</strong><span>STM32F4 systems working together</span></li><li><strong>3</strong><span>fans controlled</span></li><li><strong>4</strong><span>motors on the robot</span></li></ul>
+        <p><span class="meta">My role</span><br><b>STM32F4 programming</b></p>
+        
+      </aside>
+    </div>
   </article>
 
   <section class="wrap reveal">
@@ -59,7 +71,7 @@
     <p class="sub">You might also be interested in these.</p>
     <div class="grid2">
       <article class="card pcard" data-cat="IoT Embedded" data-text="lumilearn a solar-powered learning hub that serves lessons over local wi-fi to a rural school with no grid power or internet. raspberry pi wi-fi hotspot solar power offline first iot embedded">
-        <span class="shot"><img src="../assets/projects/lumilearn/1.jpg" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="../assets/thumbs/projects-lumilearn-1.webp" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h3><a href="../project/lumilearn.html">LumiLearn</a></h3><span class="badge">Featured</span></div>
           <p class="clamp">A solar-powered learning hub that serves lessons over local Wi-Fi to a rural school with no grid power or internet.</p>
@@ -76,14 +88,6 @@
           <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="wrap reveal">
-    <div class="cta">
-      <h2>Have a project in <span class="name">mind?</span></h2>
-      <p>I am open to research collaborations, engineering roles and IEEE initiatives.</p>
-      <a class="btn solid" href="../contact.html">Contact me</a>
     </div>
   </section>
 </main>
@@ -103,7 +107,7 @@
     <p id="status" class="sr" role="status"></p>
   </div>
 </footer>
-<a class="totop" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
 <script src="../script.js"></script>
 </body>
 </html>

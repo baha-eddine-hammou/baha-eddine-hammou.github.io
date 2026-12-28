@@ -13,11 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://baha-eddine-hammou.github.io/project/ball-balancing-table.html">
 <meta property="og:url" content="https://baha-eddine-hammou.github.io/project/ball-balancing-table.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/project/ball-balancing-table.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/project/ball-balancing-table.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/project/ball-balancing-table.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" href="../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -25,16 +26,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="flow" aria-hidden="true"></canvas>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
     <nav id="links" aria-label="Main">
       <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
       <a href="../projects.html" aria-current=page>Projects</a>
-      <a href="../highlights.html">Highlights</a>
+      <a href="../highlights.html">Honors &amp; Awards</a>
       <a href="../skills.html">Skills</a>
       <a href="../contact.html">Contact</a>
+      <a class="lang" href="../fr/project/ball-balancing-table.html" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
     </nav>
   </div>
 </header>
@@ -46,12 +49,21 @@
     <p class="meta">ENSIT, 2024</p>
     <div class="gallery">
       <div class="stage"><span class="view"><img src="../assets/projects/ball-balancing-table/1.jpg" alt="The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame"></span><video class="view" controls preload="none" playsinline poster="../assets/video/ball-balancing-table.jpg" aria-label="Project video, 2 minutes 24 seconds: the MATLAB simulation, the camera tracking the ball, the web page, the table in action and the team presenting its work" hidden><source src="../assets/video/ball-balancing-table.mp4" type="video/mp4"></video><span class="view" hidden><img src="../assets/diagrams/ball-balancing-system.svg" alt="System diagram: a camera above the table sends images to a Raspberry Pi 4 B, which finds the ball and sends its position to an STM32F4 that computes the tilt and drives the two servomotors. The Raspberry Pi also exchanges data with a web page through ThingSpeak" loading=lazy></span><span class="view" hidden><img src="../assets/diagrams/ball-balancing-response.svg" alt="Simulated ball position over three seconds: with a P controller the ball keeps swinging around the target, while with PD and PV controllers it settles in under a second" loading=lazy></span></div>
-      <div class="thumbs"><button data-view="0" aria-label="Show: The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame" aria-current=true><img src="../assets/projects/ball-balancing-table/1.jpg" alt=""></button><button data-view="1" aria-label="Show: Project video, 2 minutes 24 seconds: the MATLAB simulation, the camera tracking the ball, the web page, the table in action and the team presenting its work"><img src="../assets/video/ball-balancing-table.jpg" alt=""><span class="play"><i class="ph ph-play" aria-hidden="true"></i></span></button><button data-view="2" aria-label="Show: System diagram: a camera above the table sends images to a Raspberry Pi 4 B, which finds the ball and sends its position to an STM32F4 that computes the tilt and drives the two servomotors. The Raspberry Pi also exchanges data with a web page through ThingSpeak"><img src="../assets/diagrams/ball-balancing-system.svg" alt=""></button><button data-view="3" aria-label="Show: Simulated ball position over three seconds: with a P controller the ball keeps swinging around the target, while with PD and PV controllers it settles in under a second"><img src="../assets/diagrams/ball-balancing-response.svg" alt=""></button></div>
+      <div class="thumbs"><button data-view="0" aria-label="Show: The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame" aria-current=true><img src="../assets/thumbs/projects-ball-balancing-table-1.webp" alt=""></button><button data-view="1" aria-label="Show: Project video, 2 minutes 24 seconds: the MATLAB simulation, the camera tracking the ball, the web page, the table in action and the team presenting its work"><img src="../assets/video/ball-balancing-table.jpg" alt=""><span class="play"><i class="ph ph-play" aria-hidden="true"></i></span></button><button data-view="2" aria-label="Show: System diagram: a camera above the table sends images to a Raspberry Pi 4 B, which finds the ball and sends its position to an STM32F4 that computes the tilt and drives the two servomotors. The Raspberry Pi also exchanges data with a web page through ThingSpeak"><img src="../assets/diagrams/ball-balancing-system.svg" alt=""></button><button data-view="3" aria-label="Show: Simulated ball position over three seconds: with a P controller the ball keeps swinging around the target, while with PD and PV controllers it settles in under a second"><img src="../assets/diagrams/ball-balancing-response.svg" alt=""></button></div>
     </div>
     <p class="tags"><span>MATLAB</span><span>Simulink</span><span>PID control</span><span>STM32</span><span>Raspberry Pi</span><span>OpenCV</span><span>ThingSpeak</span></p>
-    <h2>About the project</h2>
-    <div class="about"><p>This was our <b>end-of-year project in the 2nd year of Electrical Engineering at ENSIT</b>. A camera watches the ball, and the table tilts to bring it back to where it should be.</p><p>I did the <b>theoretical study and the MATLAB simulation</b>. I modelled the ball, the table and the servomotors, then compared P, PD, PV and PID controllers in Simulink before the build. In simulation, a P controller alone leaves the ball swinging around the target, while PD and PV bring it to rest.</p><p>The plate rests on a centre pivot, and two servomotors tilt it. A camera above it films the ball, and a Raspberry Pi 4 B finds the ball in the image and sends its position to an <b>STM32F4</b>, which computes the tilt and drives the motors. We ran <b>all four controllers on the real table</b>. <b>ThingSpeak</b> links the table to a web page.</p><p>I built it with Nizar Hamza (Raspberry Pi programming and mechanical design), Haifa Achir (image processing) and Tasnim Chourabi (web interface). It was supervised by Mr. Abdou Zaafouri and evaluated by Mr. Fethi Farhani.</p></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/nizarhamza/ball_balancing_table" target="_blank" rel="noopener">Source code</a><a class="btn" href="https://www.linkedin.com/posts/baha-eddine-hammou_project-collaboration-webdevelopment-ugcPost-7203098306560851968-cLar/" target="_blank" rel="noopener">LinkedIn post</a></div>
+    <div class="detail-in">
+      <div>
+        <h2>About the project</h2>
+        <div class="about"><p>This was our <b>end-of-year project in the 2nd year of Electrical Engineering at ENSIT</b>. A camera watches the ball, and the table tilts to bring it back to where it should be.</p><p>I did the <b>theoretical study and the MATLAB simulation</b>. I modelled the ball, the table and the servomotors, then compared P, PD, PV and PID controllers in Simulink before the build. In simulation, a P controller alone leaves the ball swinging around the target, while PD and PV bring it to rest.</p><p>The plate rests on a centre pivot, and two servomotors tilt it. A camera above it films the ball, and a Raspberry Pi 4 B finds the ball in the image and sends its position to an <b>STM32F4</b>, which computes the tilt and drives the motors. We ran <b>all four controllers on the real table</b>. <b>ThingSpeak</b> links the table to a web page.</p><p>I built it with Nizar Hamza (Raspberry Pi programming and mechanical design), Haifa Achir (image processing) and Tasnim Chourabi (web interface). It was supervised by Mr. Abdou Zaafouri and evaluated by Mr. Fethi Farhani.</p></div>
+        <div class="actions"><a class="btn solid" href="https://github.com/nizarhamza/ball_balancing_table" target="_blank" rel="noopener">Source code</a><a class="btn" href="https://www.linkedin.com/posts/baha-eddine-hammou_project-collaboration-webdevelopment-ugcPost-7203098306560851968-cLar/" target="_blank" rel="noopener">LinkedIn post</a></div>
+      </div>
+      <aside class="card glance" aria-label="Key facts">
+        <ul><li><strong>4</strong><span>controllers run on the real table</span></li><li><strong>4</strong><span>people on the team</span></li></ul>
+        <p><span class="meta">My role</span><br><b>Theory and MATLAB simulation</b></p>
+        
+      </aside>
+    </div>
   </article>
 
   <section class="wrap reveal">
@@ -59,7 +71,7 @@
     <p class="sub">You might also be interested in these.</p>
     <div class="grid2">
       <article class="card pcard" data-cat="IoT Embedded" data-text="lumilearn a solar-powered learning hub that serves lessons over local wi-fi to a rural school with no grid power or internet. raspberry pi wi-fi hotspot solar power offline first iot embedded">
-        <span class="shot"><img src="../assets/projects/lumilearn/1.jpg" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="../assets/thumbs/projects-lumilearn-1.webp" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h3><a href="../project/lumilearn.html">LumiLearn</a></h3><span class="badge">Featured</span></div>
           <p class="clamp">A solar-powered learning hub that serves lessons over local Wi-Fi to a rural school with no grid power or internet.</p>
@@ -76,14 +88,6 @@
           <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="wrap reveal">
-    <div class="cta">
-      <h2>Have a project in <span class="name">mind?</span></h2>
-      <p>I am open to research collaborations, engineering roles and IEEE initiatives.</p>
-      <a class="btn solid" href="../contact.html">Contact me</a>
     </div>
   </section>
 </main>
@@ -103,7 +107,7 @@
     <p id="status" class="sr" role="status"></p>
   </div>
 </footer>
-<a class="totop" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
 <script src="../script.js"></script>
 </body>
 </html>

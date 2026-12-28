@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhD Research | Baha eddine Hammou</title>
+<meta name="description" content="PhD research of Baha eddine Hammou on robust control and safe navigation of mobile robots, at ENIT and Université Bourgogne Europe.">
+<meta name="theme-color" content="#0a1411">
+<meta property="og:title" content="PhD Research | Baha eddine Hammou">
+<meta property="og:description" content="PhD research of Baha eddine Hammou on robust control and safe navigation of mobile robots, at ENIT and Université Bourgogne Europe.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://baha-eddine-hammou.github.io/assets/research/robot-track.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://baha-eddine-hammou.github.io/research.html">
+<meta property="og:url" content="https://baha-eddine-hammou.github.io/research.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/research.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/research.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/research.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="flow" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <nav id="links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html" aria-current=page>Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="highlights.html">Honors &amp; Awards</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+      <a class="lang" href="fr/research.html" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap title-block">
+    <h1 class="title">My PhD Research</h1>
+    <p class="tagline">Mobile robots that hold their path when something pushes them, and stay out of places they must not enter.</p>
+  </section>
+
+  <section class="wrap" aria-label="About the thesis">
+    <figure class="fig"><img src="assets/research/robot-track.jpg" alt="A small two-wheeled TurtleBot3 robot at the centre of a figure-eight track taped on the floor, with a leaf blower aimed at it" width="1600" height="762" loading="lazy"><figcaption>The TurtleBot3 on its figure-eight track during a wind test. The leaf blower pushes it off course.</figcaption></figure>
+    <div class="detail-in gap-top">
+      <div>
+        <h2>The question</h2>
+        <div class="about">
+          <p>A robot that follows its path perfectly in simulation can drift in the real world. Wheels slip, floors are uneven and loads change. In a hospital there is a second difficulty: <b>some areas are closed by a rule, not by a wall</b>, and staff can close a new one while the robot is moving.</p>
+          <p>My thesis works on both problems with the same robot, a TurtleBot3 Burger. The long-term goal is a robot that can move safely and use little energy in places such as hospitals.</p>
+        </div>
+      </div>
+      <aside class="card glance" aria-label="Key facts">
+        <p><span class="meta">Degree</span><br><b>Joint PhD in Electrical Engineering, 2025 - 2028 (expected)</b></p>
+        <p><span class="meta">Universities</span><br><b>ENIT, Tunis (LARA laboratory)</b><br><b>Université Bourgogne Europe, Dijon (ImViA laboratory)</b></p>
+        <p><span class="meta">Supervisors</span><br><b>Imen Saidi and Toufik Bakir</b></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>Holding the path</h2>
+        <div class="about">
+          <p>The robot has one main controller that never changes. On top of it, I plug in different ways to cancel disturbances: an observer that estimates the push, a network that learns while driving, or a <b>deep neural network trained beforehand</b>. Because only that part changes, I can see what each one really brings.</p>
+          <p>I tested them in MATLAB, then in a robot simulator, then on the real robot.</p>
+        </div>
+        <ul class="nums"><li><strong>88%</strong><span>lower median tracking error with the deep neural network</span></li><li><strong>8 of 12</strong><span>real runs where the robot stayed on track</span></li></ul>
+        <p><a class="see" href="index.html#research"><i class="ph ph-arrow-right" aria-hidden="true"></i> Try the robot simulation</a></p>
+      </div>
+      <figure class="fig"><img src="assets/research/robot-wind.jpg" alt="A leaf blower on an orange block, aimed along a taped line at the TurtleBot3 robot" width="1200" height="675" loading="lazy"><figcaption>A newer wind test, separate from the results shown here.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip">
+      <figure class="fig"><img src="assets/research/zone-replan.png" alt="Map with purple avoid zones. The robot starts bottom left, a new zone appears on its route, and the red replanned path goes around it to the goal at top right" width="915" height="631" loading="lazy"><figcaption>A new zone (7) appears on the route. The robot replans and goes around it (red) instead of driving through (blue).</figcaption></figure>
+      <div>
+        <h2>Staying out of closed areas</h2>
+        <div class="about">
+          <p>I adapted A*, a classic path-finding method, so that the robot <b>keeps its distance from areas it must not enter</b>. An operator can add an area with one command, and the robot finds a new route from where it is.</p>
+          <p>The method was tested on 100 random maps and on a simulated TurtleBot3. The next step is the real robot.</p>
+        </div>
+        <ul class="nums"><li><strong>100 of 100</strong><span>random maps where it found a safe path. The standard method crossed a closed area on 79.</span></li><li><strong>75 of 75</strong><span>simulated robot trials that reached the goal without entering a closed area</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>Publications and talks</h2>
+    <article class="card talk">
+      <img src="assets/research/cess-2026.jpg" alt="Baha eddine Hammou presenting the paper at CESS 2026, next to a screen showing its title" width="990" height="740" loading="lazy">
+      <div class="pbody">
+        <h3>Adaptive A* Navigation Planning for Safe TurtleBot3 Operation Amid Obstacles in Medical Environments</h3>
+        <p class="horg">Conference paper and talk, CESS 2026</p>
+        <p class="meta">October 28 - 30, 2026, Hammamet, Tunisia</p>
+        <p>Baha eddine Hammou, Imen Saidi, Amine Abadi and Toufik Bakir. International Conference on Control, Energy, and Smart Systems.</p>
+      </div>
+    </article>
+    <p class="sub under-talk">A journal article on the control part of the thesis has been submitted.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="sub">Email is the best way to reach me.</p>
+    <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copy email address"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copy phone number"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="meta also">You can also find me here</p>
+    <p class="social">
+      <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+    </p>
+    <p class="copy">© 2026 Baha eddine Hammou</p>
+    <p id="status" class="sr" role="status"></p>
+  </div>
+</footer>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
+<script src="script.js"></script>
+</body>
+</html>

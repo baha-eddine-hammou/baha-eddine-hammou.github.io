@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table d'équilibrage de balle | Baha eddine Hammou</title>
+<meta name="description" content="Une table qui s'incline toute seule pour garder une balle en place, avec une caméra, un Raspberry Pi, un STM32 et deux servomoteurs.">
+<meta name="theme-color" content="#0a1411">
+<meta property="og:title" content="Table d'équilibrage de balle | Baha eddine Hammou">
+<meta property="og:description" content="Une table qui s'incline toute seule pour garder une balle en place, avec une caméra, un Raspberry Pi, un STM32 et deux servomoteurs.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://baha-eddine-hammou.github.io/assets/projects/ball-balancing-table/1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://baha-eddine-hammou.github.io/fr/project/ball-balancing-table.html">
+<meta property="og:url" content="https://baha-eddine-hammou.github.io/fr/project/ball-balancing-table.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/project/ball-balancing-table.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/project/ball-balancing-table.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/project/ball-balancing-table.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<canvas id="flow" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, accueil">B<span>H</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <nav id="links" aria-label="Navigation principale">
+      <a href="../index.html">Accueil</a>
+      <a href="../research.html">Recherche</a>
+      <a href="../projects.html" aria-current=page>Projets</a>
+      <a href="../highlights.html">Prix et distinctions</a>
+      <a href="../skills.html">Compétences</a>
+      <a href="../contact.html">Contact</a>
+      <a class="lang" href="../../project/ball-balancing-table.html" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap detail">
+    <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Tous les projets</a></p>
+    <h1 class="title">Table d'équilibrage de balle</h1>
+    <p class="meta">ENSIT, 2024</p>
+    <div class="gallery">
+      <div class="stage"><span class="view"><img src="../../assets/projects/ball-balancing-table/1.jpg" alt="La table d'équilibrage terminée : une balle bleue sur un plateau blanc porté par un pivot central et deux servomoteurs, avec une caméra et un Raspberry Pi sur un cadre en aluminium"></span><video class="view" controls preload="none" playsinline poster="../../assets/video/ball-balancing-table.jpg" aria-label="Vidéo du projet, 2 minutes 24 secondes : la simulation MATLAB, le suivi de la balle par la caméra, la page web, la table en action et l'équipe qui présente son travail" hidden><source src="../../assets/video/ball-balancing-table.mp4" type="video/mp4"></video><span class="view" hidden><img src="../../assets/diagrams/fr/ball-balancing-system.svg" alt="Schéma du système : une caméra au-dessus de la table envoie des images à un Raspberry Pi 4 B, qui trouve la balle et envoie sa position à un STM32F4 qui calcule l'inclinaison et pilote les deux servomoteurs. Le Raspberry Pi échange aussi des données avec une page web par ThingSpeak" loading=lazy></span><span class="view" hidden><img src="../../assets/diagrams/fr/ball-balancing-response.svg" alt="Position simulée de la balle sur trois secondes : avec un correcteur P la balle oscille sans cesse autour de la cible, alors qu'avec les correcteurs PD et PV elle se stabilise en moins d'une seconde" loading=lazy></span></div>
+      <div class="thumbs"><button data-view="0" aria-label="Afficher : La table d'équilibrage terminée : une balle bleue sur un plateau blanc porté par un pivot central et deux servomoteurs, avec une caméra et un Raspberry Pi sur un cadre en aluminium" aria-current=true><img src="../../assets/thumbs/projects-ball-balancing-table-1.webp" alt=""></button><button data-view="1" aria-label="Afficher : Vidéo du projet, 2 minutes 24 secondes : la simulation MATLAB, le suivi de la balle par la caméra, la page web, la table en action et l'équipe qui présente son travail"><img src="../../assets/video/ball-balancing-table.jpg" alt=""><span class="play"><i class="ph ph-play" aria-hidden="true"></i></span></button><button data-view="2" aria-label="Afficher : Schéma du système : une caméra au-dessus de la table envoie des images à un Raspberry Pi 4 B, qui trouve la balle et envoie sa position à un STM32F4 qui calcule l'inclinaison et pilote les deux servomoteurs. Le Raspberry Pi échange aussi des données avec une page web par ThingSpeak"><img src="../../assets/diagrams/fr/ball-balancing-system.svg" alt=""></button><button data-view="3" aria-label="Afficher : Position simulée de la balle sur trois secondes : avec un correcteur P la balle oscille sans cesse autour de la cible, alors qu'avec les correcteurs PD et PV elle se stabilise en moins d'une seconde"><img src="../../assets/diagrams/fr/ball-balancing-response.svg" alt=""></button></div>
+    </div>
+    <p class="tags"><span>MATLAB</span><span>Simulink</span><span>Commande PID</span><span>STM32</span><span>Raspberry Pi</span><span>OpenCV</span><span>ThingSpeak</span></p>
+    <div class="detail-in">
+      <div>
+        <h2>À propos du projet</h2>
+        <div class="about"><p>C'était notre <b>projet de fin d'année en 2e année de génie électrique à l'ENSIT</b>. Une caméra observe la balle, et la table s'incline pour la ramener à sa place.</p><p>J'ai réalisé <b>l'étude théorique et la simulation MATLAB</b>. J'ai modélisé la balle, la table et les servomoteurs, puis comparé des correcteurs P, PD, PV et PID sous Simulink avant la construction. En simulation, un correcteur P seul laisse la balle osciller autour de la cible, alors que PD et PV l'immobilisent.</p><p>Le plateau repose sur un pivot central, et deux servomoteurs l'inclinent. Une caméra filme la balle par le dessus. Un Raspberry Pi 4 B la repère dans l'image et envoie sa position à un <b>STM32F4</b>, qui calcule l'inclinaison et pilote les moteurs. Nous avons fait tourner <b>les quatre correcteurs sur la vraie table</b>. <b>ThingSpeak</b> relie la table à une page web.</p><p>Je l'ai construite avec Nizar Hamza (programmation du Raspberry Pi et conception mécanique), Haifa Achir (traitement d'images) et Tasnim Chourabi (interface web). Projet encadré par M. Abdou Zaafouri et évalué par M. Fethi Farhani.</p></div>
+        <div class="actions"><a class="btn solid" href="https://github.com/nizarhamza/ball_balancing_table" target="_blank" rel="noopener">Code source</a><a class="btn" href="https://www.linkedin.com/posts/baha-eddine-hammou_project-collaboration-webdevelopment-ugcPost-7203098306560851968-cLar/" target="_blank" rel="noopener">Publication LinkedIn</a></div>
+      </div>
+      <aside class="card glance" aria-label="L'essentiel">
+        <ul><li><strong>4</strong><span>correcteurs testés sur la vraie table</span></li><li><strong>4</strong><span>personnes dans l'équipe</span></li></ul>
+        <p><span class="meta">Mon rôle</span><br><b>Théorie et simulation MATLAB</b></p>
+        
+      </aside>
+    </div>
+  </article>
+
+  <section class="wrap reveal">
+    <h2>Projets similaires</h2>
+    <p class="sub">Ils pourraient aussi vous intéresser.</p>
+    <div class="grid2">
+      <article class="card pcard" data-cat="IoT Embedded" data-text="lumilearn un hub d&#x27;apprentissage solaire qui diffuse des leçons par wi-fi local dans une école rurale sans électricité ni internet. raspberry pi point d&#x27;accès wi-fi énergie solaire hors ligne iot embarqué lumilearn a solar-powered learning hub that serves lessons over local wi-fi to a rural school with no grid power or internet. raspberry pi wi-fi hotspot solar power offline first iot embedded">
+        <span class="shot"><img src="../../assets/thumbs/projects-lumilearn-1.webp" alt="Page d'accueil du site LumiLearn, avec un message de bienvenue, une recherche et des liens vers des livres audio, des histoires, des cours, des quiz et des jeux" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/lumilearn.html">LumiLearn</a></h3><span class="badge">À la une</span></div>
+          <p class="clamp">Un hub d'apprentissage solaire qui diffuse des leçons par Wi-Fi local dans une école rurale sans électricité ni internet.</p>
+          <p class="tags"><span>Raspberry Pi</span><span>Point d'accès Wi-Fi</span><span>Énergie solaire</span><span>Hors ligne</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="Embedded IoT" data-text="surveillance de véhicule par can trois nœuds stm32 partagent leurs mesures de tension et de température sur un bus can, puis les envoient vers le cloud par gsm. stm32 can gsm thingspeak basse consommation c embarqué embarqué iot vehicle monitoring over can three stm32 nodes share voltage and temperature readings over a can bus, then send them to the cloud over gsm. stm32 can gsm thingspeak low power embedded c embedded iot">
+        <span class="shot"><img src="../../assets/diagrams/fr/can-monitoring.svg" alt="Schéma du système de surveillance de véhicule par CAN" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/can-monitoring.html">Surveillance de véhicule par CAN</a></h3></div>
+          <p class="clamp">Trois nœuds STM32 partagent leurs mesures de tension et de température sur un bus CAN, puis les envoient vers le cloud par GSM.</p>
+          <p class="tags"><span>STM32</span><span>CAN</span><span>GSM</span><span>ThingSpeak</span><span>Basse consommation</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">L'e-mail est le meilleur moyen de me joindre.</p>
+    <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copier l'adresse e-mail"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copier le numéro de téléphone"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="meta also">Vous pouvez aussi me retrouver ici</p>
+    <p class="social">
+      <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+    </p>
+    <p class="copy">© 2026 Baha eddine Hammou</p>
+    <p id="status" class="sr" role="status"></p>
+  </div>
+</footer>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Haut de page</span></a>
+<script src="../../script.js"></script>
+</body>
+</html>

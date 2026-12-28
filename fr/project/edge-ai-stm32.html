@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA embarquée sur STM32 | Baha eddine Hammou</title>
+<meta name="description" content="Réduire un modèle de langage jusqu'à ce qu'il tienne sur un microcontrôleur qui lit la température et donne un conseil.">
+<meta name="theme-color" content="#0a1411">
+<meta property="og:title" content="IA embarquée sur STM32 | Baha eddine Hammou">
+<meta property="og:description" content="Réduire un modèle de langage jusqu'à ce qu'il tienne sur un microcontrôleur qui lit la température et donne un conseil.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://baha-eddine-hammou.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://baha-eddine-hammou.github.io/fr/project/edge-ai-stm32.html">
+<meta property="og:url" content="https://baha-eddine-hammou.github.io/fr/project/edge-ai-stm32.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/project/edge-ai-stm32.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/project/edge-ai-stm32.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/project/edge-ai-stm32.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<canvas id="flow" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, accueil">B<span>H</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <nav id="links" aria-label="Navigation principale">
+      <a href="../index.html">Accueil</a>
+      <a href="../research.html">Recherche</a>
+      <a href="../projects.html" aria-current=page>Projets</a>
+      <a href="../highlights.html">Prix et distinctions</a>
+      <a href="../skills.html">Compétences</a>
+      <a href="../contact.html">Contact</a>
+      <a class="lang" href="../../project/edge-ai-stm32.html" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap detail">
+    <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Tous les projets</a></p>
+    <h1 class="title">IA embarquée sur STM32</h1>
+    <p class="meta">STM32F407, 2025</p>
+    <div class="gallery single">
+      <div class="stage"><span class="view"><img src="../../assets/diagrams/fr/edge-ai-stm32.svg" alt="Schéma du système d'IA embarquée sur STM32"></span></div>
+      
+    </div>
+    <p class="tags"><span>STM32</span><span>TensorFlow Lite</span><span>STM32Cube.AI</span><span>Python</span><span>Quantification</span><span>Distillation</span></p>
+    <div class="detail-in">
+      <div>
+        <h2>À propos du projet</h2>
+        <div class="about"><p>L'objectif était de faire tourner un modèle de langage <b>directement sur un microcontrôleur STM32F407</b>. Il lit un capteur de température et recommande de chauffer, de refroidir ou de ne rien changer, sur un petit écran LCD. Le sujet a été proposé par Actia.</p><p>J'ai essayé trois voies. T5-small avec distillation de connaissances restait trop grand. Un MobileBERT quantifié donnait de bons résultats mais dépassait encore la mémoire. Un <b>modèle séquence à séquence sur mesure est descendu à environ 900 Ko</b>, assez petit pour la puce.</p><p>Ce travail a montré à quel point c'est la mémoire, plus que la précision, qui décide du modèle utilisable en embarqué.</p></div>
+        <div class="actions"><a class="btn solid" href="https://github.com/baha-eddine-hammou/Data-Management-Systems-with-STM32-and-LLM" target="_blank" rel="noopener">Code source</a></div>
+      </div>
+      <aside class="card glance" aria-label="L'essentiel">
+        <ul><li><strong>900 Ko</strong><span>taille finale du modèle</span></li><li><strong>3</strong><span>voies essayées pour tenir sur la puce</span></li></ul>
+        
+        
+      </aside>
+    </div>
+  </article>
+
+  <section class="wrap reveal">
+    <h2>Projets similaires</h2>
+    <p class="sub">Ils pourraient aussi vous intéresser.</p>
+    <div class="grid2">
+      <article class="card pcard" data-cat="AI Embedded" data-text="cabinguard-adi un système embarqué dans l&#x27;habitacle qui détecte un évanouissement ou une crise convulsive du conducteur, puis arrête la voiture en sécurité par des commandes can authentifiées. python esp32 can fusion de capteurs apprentissage automatique matlab/simulink cryptographie ia embarqué cabinguard-adi an in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated can commands. python esp32 can sensor fusion machine learning matlab/simulink cryptography ai embedded">
+        <span class="shot"><img src="../../assets/thumbs/projects-cabinguard-1.webp" alt="Rendu 3D du banc CabinGuard : siège conducteur avec capteurs, volant, deux nœuds ESP32 sur un bus CAN, ordinateur et téléphone" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/cabinguard.html">CabinGuard-ADI</a></h3><span class="badge">À la une</span></div>
+          <p class="clamp">Un système embarqué dans l'habitacle qui détecte un évanouissement ou une crise convulsive du conducteur, puis arrête la voiture en sécurité par des commandes CAN authentifiées.</p>
+          <p class="tags"><span>Python</span><span>ESP32</span><span>CAN</span><span>Fusion de capteurs</span><span>Apprentissage automatique</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="AI Embedded" data-text="dépistage des maladies cardiaques un modèle d&#x27;apprentissage automatique qui signale une maladie cardiaque probable, avec le schéma électronique d&#x27;un appareil pour prendre les mesures. python xgboost scikit-learn esp32 conception de pcb ia embarqué heart disease screening a machine learning model that flags likely heart disease, paired with the schematic of a device to take the measurements. python xgboost scikit-learn esp32 pcb design ai embedded">
+        <span class="shot"><img src="../../assets/diagrams/fr/heart-screening.svg" alt="Schéma du système de dépistage des maladies cardiaques" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/heart-screening.html">Dépistage des maladies cardiaques</a></h3></div>
+          <p class="clamp">Un modèle d'apprentissage automatique qui signale une maladie cardiaque probable, avec le schéma électronique d'un appareil pour prendre les mesures.</p>
+          <p class="tags"><span>Python</span><span>XGBoost</span><span>scikit-learn</span><span>ESP32</span><span>Conception de PCB</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">L'e-mail est le meilleur moyen de me joindre.</p>
+    <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copier l'adresse e-mail"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copier le numéro de téléphone"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="meta also">Vous pouvez aussi me retrouver ici</p>
+    <p class="social">
+      <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+    </p>
+    <p class="copy">© 2026 Baha eddine Hammou</p>
+    <p id="status" class="sr" role="status"></p>
+  </div>
+</footer>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Haut de page</span></a>
+<script src="../../script.js"></script>
+</body>
+</html>

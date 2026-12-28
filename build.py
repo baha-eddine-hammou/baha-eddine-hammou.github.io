@@ -3,9 +3,12 @@
 Photos are picked up automatically:
   assets/projects/<slug>/1.jpg, 2.jpg ...   shown first in that project's gallery
                                             (describe them in the project's alts=[...])
-  assets/highlights/<slug>.jpg              replaces the icon on that highlight
+  assets/highlights/<slug>.jpg              replaces the icon on that award
+  assets/highlights/<slug>-2.jpg            second photo on its details page (alt2='...')
                                             (describe it in the highlight's alt='...')
 """
+import html
+import json
 import re
 from html import escape
 from pathlib import Path
@@ -22,6 +25,7 @@ SITE = 'https://baha-eddine-hammou.github.io/'
 # diagram: columns of boxes ("Title|subtitle"); links: labels between columns
 PROJECTS = [
  dict(slug='hydrofirma', title='Hydrofirma', cats=['IoT', 'AI'], featured=True, meta='Orange Digital Center, 2025',
+  role='Founder and team lead', figures=[('3', 'third places won'), ('7', 'people on the team'), ('0', 'internet needed on the farm')],
   short='A smart hydroponic farm: ESP32 units measure and control each room, and report to a Raspberry Pi hub over long-range LoRa radio.',
   tags=['ESP32', 'Raspberry Pi', 'LoRa', 'MQTT', 'Node-RED', 'C++', 'Computer vision'],
   alts=['Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid'],
@@ -32,6 +36,7 @@ PROJECTS = [
          'I then founded the startup Hydrofirma and lead its team of seven. It placed <b>3rd at the IEEE R8 SYP Hackathon, Orange\'s Challenge PFE 2025 and the TSYP 13 P2E Challenge</b>. The competition version adds an optional camera module that checks leaves for early signs of disease.'],
   links=[('Visit website', 'https://hydrofirma-launchpad.vercel.app/'), ('Source code', GH + '/P2E-Challenge-TSYP-13')]),
  dict(slug='cabinguard', title='CabinGuard-ADI', cats=['AI', 'Embedded'], featured=True, meta='IEEE VTS TSYP14, 2026',
+  role='Project lead', figures=[('79/80', 'fainting episodes detected'), ('0', 'false stops in 22.2 h of driving data'), ('140/140', 'fault and attack tests passed')],
   short='An in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated CAN commands.',
   tags=['Python', 'ESP32', 'CAN', 'Sensor fusion', 'Machine learning', 'MATLAB/Simulink', 'Cryptography'],
   alts=['3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone',
@@ -46,6 +51,7 @@ PROJECTS = [
          'On the bench, the gateway <b>rejected all 265 attack frames sent over a real CAN bus</b>. With one actor, the system detected 5 of 6 simulated faints and 4 of 5 simulated seizures. It has not been tested in a vehicle.'],
   links=[('Live demo', 'https://baha-eddine-hammou.github.io/Cabin_Guard_TSYP14/'), ('Source code', GH + '/Cabin_Guard_TSYP14')]),
  dict(slug='lumilearn', title='LumiLearn', cats=['IoT', 'Embedded'], featured=True, meta='Siliana, Tunisia',
+  role='Project co-lead', figures=[('25+', 'users supported by the local Wi-Fi'), ('180', 'quiz questions'), ('3', 'languages: Arabic, French and English')],
   short='A solar-powered learning hub that serves lessons over local Wi-Fi to a rural school with no grid power or internet.',
   tags=['Raspberry Pi', 'Wi-Fi hotspot', 'Solar power', 'Offline first'],
   alts=['LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games',
@@ -57,6 +63,7 @@ PROJECTS = [
          'I co-led the project with Moez Soltani, in a team of students from ENSIT and ENSI. It reached the <b>Top 3 at Tech4Good Tunisia-Lebanon</b>, and then secured the Tech4Good funding that turned the idea into a working installation.'],
   links=[('Visit website', 'https://ensit.ieee.tn/chapters/cs/cs-game/Lumilearn-version-finale-lumilearn/Lumilearn-version-finale-lumilearn/public/apropos_en.html')]),
  dict(slug='cx-pulse', title='CX Pulse', cats=['AI', 'Software'], featured=True, meta='Orange AI Hackathon, 2026',
+  role='Member of team ENSINOVA', figures=[('45', 'teams in the hackathon'), ('30+', 'contact reasons predicted'), ('0.48', 'PR-AUC for churn, cross-validated')],
   short='An app for telecom operators that shows which customers may leave, why they will call, and which network sites to fix first.',
   tags=['Python', 'XGBoost', 'LightGBM', 'CatBoost', 'FastAPI', 'scikit-learn', 'DuckDB', 'pandas', 'Leaflet', 'AWS'],
   alts=['CX Pulse title card with its map and customer screens, using invented demo data',
@@ -68,6 +75,7 @@ PROJECTS = [
          '<b>Quality of experience</b> is an open formula from 0 to 100, built from call and data-session measurements. Over successive versions its correlation with churn rose from 0.05 to 0.29, with weights calibrated on public leaderboard feedback.',
          'The web app has a map, a customer view, ranked actions and an assistant that <b>answers only from computed results and cites its source</b>. The main lesson: when a service fails can matter more than how often. The screens shown here use invented demo data.'], links=[]),
  dict(slug='can-monitoring', title='Vehicle Monitoring over CAN', cats=['Embedded', 'IoT'], meta='ENSIT, 2024',
+  role='', figures=[('3', 'STM32 nodes on one CAN bus'), ('30%+', 'less power used when inactive')],
   short='Three STM32 nodes share voltage and temperature readings over a CAN bus, then send them to the cloud over GSM.',
   tags=['STM32', 'CAN', 'GSM', 'ThingSpeak', 'Low power', 'Embedded C'],
   diagram=[['Node 1|STM32', 'Node 2|STM32', 'Node 3|STM32'], ['GSM module|mobile network'], ['ThingSpeak|cloud logging']], links_txt=['CAN', ''],
@@ -75,6 +83,7 @@ PROJECTS = [
          'The data goes to the ThingSpeak cloud through a GSM module, where it can be followed live and logged.',
          'When the vehicle is inactive, the real-time clock drives a low-power sleep mode. That <b>cut power consumption by over 30%</b>.'], links=[]),
  dict(slug='ball-balancing-table', title='Ball Balancing Table', cats=['Embedded', 'IoT'], meta='ENSIT, 2024',
+  role='Theory and MATLAB simulation', figures=[('4', 'controllers run on the real table'), ('4', 'people on the team')],
   short='A table that tilts itself to keep a ball in place, using a camera, a Raspberry Pi, an STM32 and two servomotors.',
   tags=['MATLAB', 'Simulink', 'PID control', 'STM32', 'Raspberry Pi', 'OpenCV', 'ThingSpeak'],
   alts=['The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame'],
@@ -87,6 +96,7 @@ PROJECTS = [
          'I built it with Nizar Hamza (Raspberry Pi programming and mechanical design), Haifa Achir (image processing) and Tasnim Chourabi (web interface). It was supervised by Mr. Abdou Zaafouri and evaluated by Mr. Fethi Farhani.'],
   links=[('Source code', 'https://github.com/nizarhamza/ball_balancing_table'), ('LinkedIn post', 'https://www.linkedin.com/posts/baha-eddine-hammou_project-collaboration-webdevelopment-ugcPost-7203098306560851968-cLar/')]),
  dict(slug='edge-ai-stm32', title='Edge AI on STM32', cats=['AI', 'Embedded'], meta='STM32F407, 2025',
+  role='', figures=[('900 KB', 'final model size'), ('3', 'routes tried to fit the chip')],
   short='Shrinking a language model until it fits on a microcontroller that reads the temperature and gives advice.',
   tags=['STM32', 'TensorFlow Lite', 'STM32Cube.AI', 'Python', 'Quantization', 'Distillation'],
   diagram=[['Sensor|DS1621'], ['STM32F407|seq2seq, 900 KB'], ['Advice|2x16 LCD']], links_txt=['', ''],
@@ -95,6 +105,7 @@ PROJECTS = [
          'The work showed how much memory, rather than accuracy, decides which model can be used at the edge.'],
   links=[('Source code', GH + '/Data-Management-Systems-with-STM32-and-LLM')]),
  dict(slug='life-saver', title='Life Saver Chatbot', cats=['Software'], meta='Hexabot plugin, 2024',
+  role='Plugin development', figures=[('3', 'paths: danger, shelter, contacts'), ('2', 'people on the team')],
   short='A hackathon prototype of a chatbot that warns people about dangerous weather and guides them to help.',
   tags=['TypeScript', 'Hexabot', 'Weather API', 'Docker'],
   media=[('assets/figures/life-saver-workflow.webp', 'Life Saver conversation flow in the Hexabot visual editor')],
@@ -103,6 +114,7 @@ PROJECTS = [
          'It is a prototype, and its weather check currently uses one fixed test location. Built with Molka Weslati.'],
   links=[('Source code', GH + '/Life_Saver_Hexabot_Plugin')]),
  dict(slug='heart-screening', title='Heart Disease Screening', cats=['AI', 'Embedded'], meta='IEEE EMBS challenge, 2023',
+  role='', figures=[('918', 'patient records used for training'), ('11', 'measurements per patient')],
   short='A machine learning model that flags likely heart disease, paired with the schematic of a device to take the measurements.',
   tags=['Python', 'XGBoost', 'scikit-learn', 'ESP32', 'PCB design'],
   diagram=[['Measurements|11 per patient'], ['Classifier|XGBoost'], ['Result|risk flag']], links_txt=['', ''],
@@ -111,6 +123,7 @@ PROJECTS = [
          'Alongside the model, the team drew the schematic of an ESP32 device to take readings and prototyped a dashboard and an app. It is a student prototype, not a medical device.'],
   links=[('Source code', GH + '/EMBS_Challengee')]),
  dict(slug='fan-robot', title='Fan Controller and Robot', cats=['Embedded', 'IoT'], meta='STM32F4, 2024',
+  role='STM32F4 programming', figures=[('2', 'STM32F4 systems working together'), ('3', 'fans controlled'), ('4', 'motors on the robot')],
   short='A fan controller passes its readings over Bluetooth to a four-motor robot, which relays them to the cloud.',
   tags=['Embedded C', 'STM32', 'PWM', 'Bluetooth', 'ESP8266', 'USART', 'EXTI', 'ThingSpeak'],
   alts=['The fan controller: three fans, two red motor driver boards and a breadboard with potentiometers'],
@@ -120,6 +133,7 @@ PROJECTS = [
          'The first controls the speed of three fans from three potentiometers. I programmed the STM32F4 <b>at register level</b>, with PWM to set the fan speeds and external interrupts (EXTI). The potentiometer readings go to a phone through a Bluetooth module connected over USART.',
          'The second drives a four-motor robot. It receives the data from the fan hub and sends it to the <b>ThingSpeak cloud</b> through an ESP8266 Wi-Fi module.'], links=[('LinkedIn post', 'https://www.linkedin.com/posts/baha-eddine-hammou_thrilled-to-share-my-first-embedded-systems-ugcPost-7164369594462285824-u0et/')]),
  dict(slug='network-coverage', title='Mobile Network Coverage', cats=['Software'], meta='Get Wireless, 2024',
+  role='Engineering intern', figures=[('3', 'Python scripts, from Excel to map'), ('100%', 'open-source tools')],
   short='Python scripts that turn field measurements into colour-coded coverage maps in QGIS.',
   tags=['Python', 'QGIS', 'pandas', 'Mapping'],
   media=[('crop:assets/figures/network-coverage-map.webp', 'Road map with measurement points coloured green for good signal and red for poor signal')],
@@ -130,25 +144,63 @@ PROJECTS = [
 ]
 
 # ---------------------------------------------------------------- highlights
-HIGHLIGHTS = [
+HIGHLIGHTS = [  # shown in this order; the first two are also on the home page
  dict(slug='wie-award', pos='50% 32%', alt='Baha eddine Hammou holding the IEEE Region 8 WIE Student Affinity Group of the Year plaque', title='Affinity Group of the Year', org='IEEE WIE Student Branch award, Region 8', when='2024', cat='IEEE', icon='trophy',
-  text='I led the WIE affinity group that won this award. Its STEM outreach reached 200+ young students in Tunisia.', tags=['Leadership', 'STEM outreach']),
- dict(slug='darrel-chong', alt='Participants and organisers of Humanovators 1.0 in a group photo', title='Bronze Award', org='IEEE Darrel Chong Student Activity Award', when='2026', cat='IEEE', icon='trophy',
-  text='Won by the IEEE ENSIT Student Branch for Humanovators 1.0, a social entrepreneurship event with 100+ attendees. I was its Event Manager.', tags=['Event management', 'Social entrepreneurship']),
+  text='As Vice Chair, I led the committee that won this award. Our STEM outreach reached 200+ young students in Tunisia.', tags=['Leadership', 'STEM outreach'],
+  facts=[('Awarded to', 'IEEE ENSIT WIE Student Affinity Group'), ('My role', 'Vice Chair, 2022 - 2024'), ('Region', 'Europe, Middle East and Africa')],
+  about=['The IEEE ENSIT Women in Engineering group was named the <b>2024 IEEE WIE Student Branch Affinity Group of the Year in Region 8</b>, which covers Europe, the Middle East and Africa. I was its Vice Chair and led the committee to the award.',
+         'I also designed and led <b>WIEImpact</b>, funded by a 2024 IEEE Pre-University STEM Grant and featured by TryEngineering. With 32 volunteers, we worked with 160 students. The share who saw themselves as future engineers rose <b>from 20% to 82%</b>.']),
  dict(slug='syp-hackathon', alt='Baha eddine Hammou holding the third place certificate on stage with two other people', title='3rd Place', org='IEEE R8 SYP Hackathon', when='2026', cat='Hackathon', icon='medal',
-  text='Awarded to Hydrofirma, our smart hydroponic farming startup.', tags=['IoT', 'LoRa', 'Agritech'], project='hydrofirma'),
- dict(slug='orange-pfe', alt='The end-of-studies prototype: a white 3D-printed farm unit with two pumps, sensors and wiring', title='3rd Place', org="Orange's Challenge PFE", when='2025', cat='Challenge', icon='medal',
-  text='Awarded to Hydrofirma, which began as my end-of-studies project at Orange Digital Center.', tags=['ESP32', 'Raspberry Pi'], project='hydrofirma'),
+  text='Awarded to Hydrofirma, our smart hydroponic farming startup.', tags=['IoT', 'LoRa', 'Agritech'], project='hydrofirma',
+  facts=[('Project', 'Hydrofirma'), ('Team name', 'Aquafarmers'), ('My role', 'Founder and team lead'), ('Certificate date', '23 July 2026')],
+  about=['We took <b>3rd place in the 2026 IEEE Region 8 humanitarian technologies hackathon</b> with Hydrofirma, a smart hydroponic farm built for dry, remote areas.',
+         'Farms in these places often have no reliable internet. Hydrofirma works without it: ESP32 units measure and control each room, and send their data to a Raspberry Pi hub over long-range LoRa radio.']),
+ dict(slug='orange-pfe', pos='50% 27%', alt='Baha eddine Hammou on stage with the third place trophy and a cheque for 1,000 dinars from Challenge des PFE 2025', title='3rd Place', org="Orange's Challenge PFE", when='2025', cat='Challenge', icon='medal',
+  text='A national award for my end-of-studies project at Orange Digital Center, which became Hydrofirma.', tags=['ESP32', 'Raspberry Pi'], project='hydrofirma',
+  facts=[('Organised by', 'Orange Tunisia'), ('Edition', '2nd'), ('Prize', '1,000 Tunisian dinars'), ('Cheque date', '20 June 2025, Tunis')],
+  about=['The Challenge PFE rewards end-of-studies projects by engineering students. I represented ENSIT and won <b>3rd place nationally</b>.',
+         'My project was a connected system for hydroponic farms, built during my internship at Orange Digital Center. ESP32 room units control the farm, talk to a Raspberry Pi hub over LoRa and show their data live on a Node-RED dashboard.',
+         'It later became the startup Hydrofirma.']),
+ dict(slug='tsyp14', alt='Four team members outdoors at night, holding the IEEE VTS certificate made out to ENSIT', title='3rd Place', org='CABINGUARD-ADI Challenge, TSYP 14', when='2026', cat='Challenge', icon='medal',
+  text='For CabinGuard-ADI, a system that brings a car to a safe stop when the driver faints or has a seizure.', tags=['Driver safety', 'Sensor fusion', 'CAN'], project='cabinguard',
+  facts=[('Challenge', 'CABINGUARD-ADI'), ('Organised by', 'IEEE VTS and EMBS, Tunisia Section'), ('Team', 'IEEE VTS ENSIT'), ('My role', 'Project lead')],
+  about=['Our project won <b>3rd place in the CABINGUARD-ADI challenge at TSYP 14</b>, during the first mandate of the IEEE VTS chapter at ENSIT. I built and led the project.',
+         'A camera, a headrest motion sensor and ESP32 seat sensors watch the driver together. If two of them agree that the driver has lost control, the car stops safely. In tests on driving data, it detected <b>79 of 80 fainting episodes with 0 false stops in 22.2 hours</b>.']),
+ dict(slug='darrel-chong', alt='Participants and organisers of Humanovators 1.0 in a group photo', title='Bronze Award', org='IEEE Darrel Chong Student Activity Award', when='2026', cat='IEEE', icon='trophy',
+  text='Won by the IEEE ENSIT Student Branch for Humanovators 1.0, a social entrepreneurship event with 100+ attendees. I was its Event Manager.', tags=['Event management', 'Social entrepreneurship'],
+  facts=[('Awarded to', 'IEEE ENSIT Student Branch'), ('Activity', 'Humanovators 1.0, 5 April 2025'), ('My role', 'Event Manager'), ('Attendance', '100+')],
+  about=['The IEEE Darrel Chong award recognises student branch activities. Ours won <b>Bronze for Humanovators 1.0</b>, a social entrepreneurship event that turns social and environmental challenges into ideas for new ventures.',
+         'I was the <b>Event Manager</b>. More than 100 people attended, and IEEE SIGHT featured the event. I then co-managed the second edition, Humanovators 2.0.']),
  dict(slug='tsyp-p2e', alt='The Hydrofirma farm unit with its pumps and tubing connected, as shown in the P2E Challenge presentation', title='3rd Place', org='TSYP 13 P2E Challenge', when='', cat='Challenge', icon='medal',
-  text='Hydrofirma again, this time presented as a full product with a business case.', tags=['Startup', 'Pitching'], project='hydrofirma'),
- dict(slug='tech4good', alt='Solar panels installed on a roof for LumiLearn', title='Top 3', org='Tech4Good Tunisia-Lebanon', when='', cat='Challenge', icon='sun',
-  text='For LumiLearn, the solar-powered offline learning hub for a rural school in Siliana.', tags=['Solar', 'Education'], project='lumilearn'),
+  text='Hydrofirma again, this time presented as a full product with a business case.', tags=['Startup', 'Pitching'], project='hydrofirma',
+  facts=[('Event', 'TSYP 13'), ('Project', 'Hydrofirma'), ('My role', 'Founder and team lead')],
+  about=['Hydrofirma took <b>3rd place in the P2E Challenge at TSYP 13</b>. This time we had to present more than a prototype: a full product with a business case.',
+         'The competition version also added an optional camera module that checks leaves for early signs of disease.']),
+ dict(slug='tech4good-funding', alt='Two solar panels on the school roof in Siliana, with a team member fixing the mount', title='Project Funding', org='IEEE Tech4Good', when='2025', cat='IEEE', icon='sun',
+  text='Awarded to build LumiLearn, our solar-powered offline learning hub, and install it in a rural school in Siliana.', tags=['Solar', 'Education'], project='lumilearn',
+  facts=[('Awarded to', 'IEEE ENSIT SIGHT Group'), ('Project', 'LumiLearn'), ('My role', 'Project co-lead')],
+  about=['After reaching the Tech4Good Tunisia-Lebanon final, we improved our proposal and applied again. This time we <b>won the IEEE Tech4Good funding to build LumiLearn</b>.',
+         'It turned the idea into a working installation at Sidi Moualla Primary School in Siliana: solar panels on the roof, and a Raspberry Pi 5 that shares lessons over its own Wi-Fi.']),
+ dict(slug='tech4good', pos='50% 0%', alt='Baha eddine Hammou on stage holding the finalist certificate and trophy, with two teammates', alt2='Certificate of Achievement and trophy naming the IEEE ENSIT SIGHT Group a finalist in the Tech4Good Lebanon/Tunisia Competition', title='Finalist', org='Tech4Good Tunisia-Lebanon', when='', cat='Challenge', icon='sun',
+  text='Our IEEE ENSIT SIGHT group reached the final with LumiLearn, a solar-powered offline learning hub for a rural school in Siliana.', tags=['Solar', 'Education'], project='lumilearn',
+  facts=[('Awarded to', 'IEEE ENSIT SIGHT Group'), ('Project', 'LumiLearn'), ('My role', 'Project co-lead'), ('Deployed at', 'Sidi Moualla Primary School, Siliana')],
+  about=['The IEEE ENSIT SIGHT group was <b>one of the three finalists in the IEEE Tech4Good Tunisia-Lebanon competition</b> with LumiLearn. We then improved the proposal, applied again and won the Tech4Good funding to build it.',
+         'A Raspberry Pi 5 stores the lessons and shares them over its own Wi-Fi, and the whole hub runs on solar power. We installed it in a rural school that has neither grid power nor internet.']),
  dict(slug='sdc4', alt='Baha eddine Hammou on stage with nine other people in front of a screen reading 2nd Place', title='2nd Place', org='IEEE SIGHT Day Congress 4.0', when='2026', cat='Challenge', icon='medal',
-  text='Won with the IEEE ENSIT SIGHT team in the Non-Technical Challenge.', tags=['Humanitarian tech', 'Teamwork']),
- dict(slug='wie-r8', alt='Baha eddine Hammou on stage giving a keynote on WIE Region 8 opportunities', title='WIE Region 8 Collaborations', org='Corresponding Member, IEEE WIE Region 8', when='', cat='IEEE', icon='handshake',
-  text='I lead the collaboration team, which has closed 14+ partnerships, and represented the region in Grenoble, Kraków and Budapest.', tags=['Partnerships', 'Team lead']),
- dict(slug='sight', pos='50% 0%', alt='Baha eddine Hammou at the IEEE ENSIT SIGHT stand, beside large red SIGHT letters', title='Founder, IEEE ENSIT SIGHT', org='Higher National Engineering School of Tunis', when='', cat='IEEE', icon='hand-heart',
-  text='I founded the SIGHT group at ENSIT, which brings engineering students to humanitarian projects.', tags=['Humanitarian tech', 'Volunteering']),
+  text='Won with the IEEE ENSIT SIGHT team in the Non-Technical Challenge.', tags=['Humanitarian tech', 'Teamwork'],
+  facts=[('Challenge', 'Non-Technical Challenge'), ('Team', 'IEEE ENSIT SIGHT')],
+  about=['Our IEEE ENSIT SIGHT team won <b>2nd place in the Non-Technical Challenge</b> at the fourth SIGHT Day Congress.',
+         'SIGHT is the IEEE programme that uses technology to help communities. I founded the ENSIT group.']),
+ dict(slug='wie-r8', alt='Baha eddine Hammou on stage giving a keynote on WIE Region 8 opportunities', title='WIE Region 8 Collaborations', org='Corresponding Member, IEEE WIE Region 8', when='2025 - Present', cat='IEEE', icon='handshake',
+  text='I lead the collaboration team, which has closed 14+ partnerships, and represented the region in Grenoble, Kraków and Budapest.', tags=['Partnerships', 'Team lead'],
+  facts=[('My role', 'Corresponding Member, collaboration lead'), ('Region', 'Europe, Middle East and Africa'), ('Partnerships', '14+')],
+  about=['I serve on the IEEE Women in Engineering committee for Region 8 and lead its collaboration team. We have closed <b>14+ partnerships</b> with IEEE groups and industry.',
+         'I represented the region in Grenoble, Kraków and Budapest, co-led the WIE ideathon at RTSI 2025 and ran its workshop at TSYP 13. I also co-lead <b>WIEPreneur</b>, a podcast about women founders and leaders in technology.']),
+ dict(slug='sight', pos='50% 0%', alt='Baha eddine Hammou at the IEEE ENSIT SIGHT stand, beside large red SIGHT letters', title='Founder, IEEE ENSIT SIGHT', org='Higher National Engineering School of Tunis', when='2024 - 2025', cat='IEEE', icon='hand-heart',
+  text='I founded the SIGHT group at ENSIT, which brings engineering students to humanitarian projects.', tags=['Humanitarian tech', 'Volunteering'],
+  facts=[('My role', 'Founder and Past Chair'), ('Recognition', 'SIGHT of the Month, April and May 2025')],
+  about=['I founded the IEEE SIGHT group at ENSIT so that engineering students could work on <b>real humanitarian projects</b>, and chaired it from 2024 to 2025.',
+         'In that time the group ran Humanovators, started LumiLearn, and was named SIGHT of the Month in April and May 2025. I represented it at IHTC 2025 and PowerAfrica 2025. As past chair, I mentored the team that took 2nd place in its TSYP 14 challenge.']),
 ]
 
 CERTS = [('TOEIC, C1 Level', 'English proficiency', 'toeic.png'), ('Fundamentals of Deep Learning', 'NVIDIA', 'nvidia.svg'), ('Azure AI Fundamentals', 'Microsoft', 'microsoft.svg')]
@@ -186,27 +238,33 @@ ext = 'target="_blank" rel="noopener"'
 def icon(ref):
     kind, n = ref.split(':')
     if kind == 'ph': return ph(n)
-    url = f'https://cdn.jsdelivr.net/npm/simple-icons@13/icons/{n}.svg' if kind == 'si' else f'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/{n}/{n}-plain.svg'
+    url = f'assets/icons/{n}.svg'
     return f'<i class="logo-i" style="--i:url({url})" aria-hidden="true"></i>'
 
+PARTS = [('Raspberry', '#25753f'), ('STM32', '#1d4f91'), ('ESP32', '#26323f'), ('GSM', '#a8480f'), ('ThingSpeak', '#0f7285'), ('Node-RED', '#8f2424'), ('XGBoost', '#1d4f91')]
+WIRES = {'LoRa': ('#d2691e', ' stroke-dasharray="4 13"'), 'MQTT': ('#1f5fbf', ''), 'CAN': ('#2c8a4b', '')}
+
 def diagram(p):
-    """Draws the project's system diagram as an SVG file."""
-    cols, W, H, BW, BH = p['diagram'], 1200, 750, 300, 132
-    gap = (W - 100 - BW * len(cols)) / (len(cols) - 1)
-    pos = [[(50 + i * (BW + gap), H / 2 - BH / 2 + (j - (len(c) - 1) / 2) * 190) for j in range(len(c))] for i, c in enumerate(cols)]
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="system-ui,sans-serif" text-anchor="middle"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#275242"/><stop offset="1" stop-color="#14281f"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2b452"/></marker></defs><rect width="{W}" height="{H}" fill="url(#g)"/>']
-    for i in range(len(cols) - 1):
-        for x, y in pos[i]:
-            for x2, y2 in pos[i + 1]:
-                o.append(f'<path d="M{x+BW:.0f} {y+BH/2:.0f}L{x2-6:.0f} {y2+BH/2:.0f}" stroke="#f2b452" stroke-width="4" marker-end="url(#a)"/>')
-        if p['links_txt'][i]:
-            mid = pos[i][0][0] + BW + gap / 2
-            top = min(pos[i][0][1], pos[i + 1][0][1]) if len(cols[i]) > 1 else pos[i][0][1] + (24 if len(p['links_txt'][i]) < 7 else -28)  # long labels go above the boxes
-            o.append(f'<text x="{mid:.0f}" y="{top + 10:.0f}" font-size="28" font-weight="600" fill="#f6cf92">{e(p["links_txt"][i])}</text>')
+    """Draws the project's system diagram as an SVG file: parts joined by coloured wires on squared paper."""
+    cols, W, H, BW, BH = p['diagram'], 1200, 750, 278, 140
+    gap = (W - 110 - BW * len(cols)) / (len(cols) - 1)
+    pos = [[(55 + i * (BW + gap), H / 2 - BH / 2 + (j - (len(c) - 1) / 2) * 205) for j in range(len(c))] for i, c in enumerate(cols)]
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Segoe UI,Roboto,Helvetica,Arial,sans-serif" text-anchor="middle"><defs><pattern id="p" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e6ebf1"/></pattern></defs><rect width="{W}" height="{H}" fill="#fbfcfe"/><rect width="{W}" height="{H}" fill="url(#p)"/>']
+    for i, name in enumerate(p['links_txt']):
+        color, dash = WIRES.get(name, ('#4a5462', ''))
+        x, x2, y2 = pos[i][0][0] + BW, pos[i + 1][0][0], pos[i + 1][0][1] + BH / 2
+        mid = x + gap / 2
+        for _, y in pos[i]:
+            o.append(f'<path d="M{x:.0f} {y + BH / 2:.0f}H{mid:.0f}V{y2:.0f}H{x2 - 20:.0f}" fill="none" stroke="{color}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"{dash}/>')
+        o.append(f'<path d="M{x2 - 3:.0f} {y2:.0f}l-24 -13v26z" fill="{color}"/>')
+        if name: o.append(f'<text x="{mid:.0f}" y="{pos[i][0][1] + BH / 2 - 22:.0f}" font-size="30" font-weight="700" fill="{color}">{e(name)}</text>')
     for c, ps in zip(cols, pos):
         for t, (x, y) in zip(c, ps):
             a, b = t.split('|')
-            o.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{BW}" height="{BH}" rx="18" fill="#0f1f19" stroke="#a9cdbb" stroke-opacity=".45" stroke-width="2"/><text x="{x+BW/2:.0f}" y="{y+60:.0f}" font-size="34" font-weight="700" fill="#f4f6f1">{e(a)}</text><text x="{x+BW/2:.0f}" y="{y+100:.0f}" font-size="25" fill="#b7c6be">{e(b)}</text>')
+            fill = next((v for k, v in PARTS if k in t), '#fff')
+            ink, soft, edge = ('#24303f', '#4a5462', '#8a97a8') if fill == '#fff' else ('#fff', '#fff', fill)
+            pins = ''.join(f'<rect x="{x + 26 + k * 32:.0f}" y="{y + dy:.0f}" width="14" height="12" fill="#aab4c2"/>' for k in range(8) for dy in (-10, BH - 2)) if fill != '#fff' else ''
+            o.append(f'{pins}<rect x="{x:.0f}" y="{y:.0f}" width="{BW}" height="{BH}" rx="8" fill="{fill}" stroke="{edge}" stroke-width="3"/><text x="{x + BW / 2:.0f}" y="{y + 64:.0f}" font-size="35" font-weight="700" fill="{ink}">{e(a)}</text><text x="{x + BW / 2:.0f}" y="{y + 104:.0f}" font-size="27" fill="{soft}">{e(b)}</text>')
     f = ROOT / f'assets/diagrams/{p["slug"]}.svg'
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(''.join(o) + '</svg>', encoding='utf8')
@@ -219,14 +277,28 @@ def media(p):
 
 src = lambda s, r: s if s.startswith('http') else r + s
 
+def small(path):
+    """A light copy of a photo for cards, made once with Pillow. Without Pillow the original is used."""
+    f, out = ROOT / path, ROOT / 'assets/thumbs' / (path.removeprefix('assets/').rsplit('.', 1)[0].replace('/', '-') + '.webp')
+    if f.suffix.lower() not in PHOTO: return path
+    if not out.exists() or out.stat().st_mtime < f.stat().st_mtime:
+        try: from PIL import Image
+        except ImportError: return path
+        img = Image.open(f)
+        if img.width <= 800: return path
+        out.parent.mkdir(exist_ok=True)
+        img.thumbnail((800, 1600)); img.save(out, quality=80, method=6)
+    return out.relative_to(ROOT).as_posix()
+
 def picture(m, r, lazy=True):
     s, alt = m
     crop = s.startswith('crop:')
-    return f'<span class="shot{" crop" if crop else ""}"><img src="{src(s.removeprefix("crop:"), r)}" alt="{e(alt)}" width="1200" height="750"{" loading=lazy" if lazy else ""}></span>'
+    return f'<span class="shot{" crop" if crop else ""}"><img src="{src(s[5:] if crop else small(s), r)}" alt="{e(alt)}" width="1200" height="750"{" loading=lazy" if lazy else ""}></span>'
 
 def project_card(p, r, cls='pcard', lvl='h2'):
     feat = '<span class="badge">Featured</span>' if p.get('featured') else ''
     text = e(' '.join([p['title'], p['short'], *p['tags'], *p['cats']]).lower())
+    SEARCH_FR[html.unescape(text)] = ' '.join(html.unescape(fr_text(e(x))) for x in [p['title'], p['short'], *p['tags'], *p['cats']]).lower() + ' ' + html.unescape(text)
     return f'''<article class="card {cls}" data-cat="{' '.join(p['cats'])}" data-text="{text}">
         {picture(p['media_all'][0], r)}
         <div class="pbody">
@@ -237,27 +309,28 @@ def project_card(p, r, cls='pcard', lvl='h2'):
         </div>
       </article>'''
 
+def award_photo(h): return next((f'assets/highlights/{x.name}' for x in (ROOT / 'assets/highlights').glob(h['slug'] + '.*') if x.suffix.lower() in PHOTO), None)
+
 def highlight_card(h, r, wide=False, lvl='h2'):
-    f = next((x for x in (ROOT / 'assets/highlights').glob(h['slug'] + '.*') if x.suffix.lower() in PHOTO), None)
+    f = award_photo(h)
     pos = f' style="object-position:{h["pos"]}"' if h.get('pos') else ''
-    pic = f'<span class="hpic"><img src="{r}assets/highlights/{f.name}" alt="{e(h.get("alt") or h["title"] + ", " + h["org"])}" loading="lazy"{pos}></span>' if f else f'<span class="hpic">{ph(h["icon"])}</span>'
-    more = f'<a class="see" href="{r}project/{h["project"]}.html">{ph("arrow-square-out")} See {e(BY[h["project"]]["title"])}</a>' if h.get('project') else ''
+    pic = f'<span class="hpic"><img src="{r}{small(f)}" alt="{e(h.get("alt") or h["title"] + ", " + h["org"])}" loading="lazy"{pos}></span>' if f else f'<span class="hpic">{ph(h["icon"])}</span>'
     when = f'<p class="meta">{h["when"]}</p>' if h['when'] else ''
     return f'''<article class="card hcard{' wide' if wide else ''}" data-cat="{h['cat']}">
         {pic}
         <div class="pbody">
-          <div class="phead"><{lvl}>{e(h['title'])}</{lvl}><span class="badge">{h['cat']}</span></div>
+          <div class="phead"><{lvl}><a href="{r}award/{h['slug']}.html">{e(h['title'])}</a></{lvl}><span class="badge">{h['cat']}</span></div>
           <p class="horg">{e(h['org'])}</p>{when}
           <p>{e(h['text'])}</p>
           {tags(h['tags'])}
-          {more}
+          <span class="see">{ph('arrow-right')} See details</span>
         </div>
       </article>'''
 
 def filters(cats, label):
     return f'<div class="filters" role="group" aria-label="{label}">' + ''.join(f'<button data-filter="{c}" aria-pressed="{"true" if c == "All" else "false"}">{c}</button>' for c in ['All', *cats]) + '</div>'
 
-NAV = [('index.html', 'Home'), ('projects.html', 'Projects'), ('highlights.html', 'Highlights'), ('skills.html', 'Skills'), ('contact.html', 'Contact')]
+NAV = [('index.html', 'Home'), ('research.html', 'Research'), ('projects.html', 'Projects'), ('highlights.html', 'Honors & Awards'), ('skills.html', 'Skills'), ('contact.html', 'Contact')]
 SOCIAL = f'''<p class="social">
       <a href="{GH}" {ext} aria-label="GitHub">{ph('github-logo')}</a>
       <a href="{LINKEDIN}" {ext} aria-label="LinkedIn">{ph('linkedin-logo')}</a>
@@ -275,19 +348,63 @@ def cta(r): return f'''
 
 BUILT = []  # every page, for sitemap.xml
 
-def page(path, title, desc, body, current=None, call=True, image='assets/share.jpg'):
+# ---------------------------------------------------------------- French version
+# Every page is also written to /fr/ with its text looked up in fr.json (English -> French).
+# The build stops if a text has no French version, so the two languages cannot drift apart.
+FR = json.loads((ROOT / 'fr.json').read_text(encoding='utf8'))
+FR_SVG = {'P: keeps swinging': 'P : oscille sans cesse', 'PD: settles': 'PD : stable', 'PV: settles': 'PV : stable', 'Position (target = 1)': 'Position (cible = 1)',
+    'Simulated ball response': 'Réponse simulée de la balle', 'Time (s)': 'Temps (s)', 'Time to reach a new target position with each controller': 'Temps pour atteindre une nouvelle position cible avec chaque correcteur',
+    'Ball position': 'Position balle', 'Camera': 'Caméra', 'Computes the tilt': "Calcule l'angle", 'Finds the ball': 'Trouve la balle', 'Servomotor': 'Servomoteur', 'Web page': 'Page web', 'Wired': 'Filaire', 'Wireless': 'Sans fil',
+    'GSM module': 'Module GSM', 'Node 1': 'Nœud 1', 'Node 2': 'Nœud 2', 'Node 3': 'Nœud 3', 'cloud logging': 'données cloud', 'mobile network': 'réseau mobile',
+    '2x16 LCD': 'LCD 2x16', 'Advice': 'Conseil', 'Sensor': 'Capteur', 'seq2seq, 900 KB': 'seq2seq, 900 Ko',
+    '2 motor drivers': '2 cartes moteur', '3 fans': '3 ventilateurs', '3 potentiometers': '3 potentiomètres', '4 motors': '4 moteurs', 'Fan controller': 'Contrôleur', 'Phone': 'Téléphone',
+    '11 per patient': '11 par patient', 'Classifier': 'Classifieur', 'Measurements': 'Mesures', 'Result': 'Résultat', 'risk flag': 'alerte de risque',
+    'Central hub': 'Hub central', 'Dashboard': 'Interface', 'Room unit': 'Unité de salle'}
+MISSING, SEARCH_FR = set(), {}
+
+def fr_text(t):
+    """French for one text, given and returned as HTML."""
+    key = html.unescape(re.sub(r'\s+', ' ', t)).strip()
+    if not re.search('[A-Za-z]{2}', key): return re.sub(r'(\d)\.(\d)', r'\1,\2', t).replace('%', '\u00a0%')
+    if key in FR: out = FR[key]
+    elif key.endswith(f' | {NAME}') and key.removesuffix(f' | {NAME}') in FR: out = FR[key.removesuffix(f' | {NAME}')] + f' | {NAME}'
+    elif key.startswith('Show: ') and key[6:] in FR: out = 'Afficher : ' + FR[key[6:]]
+    else: MISSING.add(key); return t
+    out = re.sub(' ([:;?!%»])', '\u00a0\\1', out).replace('« ', '«\u00a0')
+    return t[:len(t) - len(t.lstrip())] + out.replace('&', '&amp;').replace('"', '&quot;') + t[len(t.rstrip()):]
+
+def fr_page(h):
+    def tag(m):
+        x = m[0]
+        x = re.sub(r'\b(alt|aria-label|placeholder)="([^"]+)"', lambda a: f'{a[1]}="{fr_text(a[2])}"', x)
+        if re.match(r'<meta (name="description"|property="og:(title|description)")', x): x = re.sub(r'content="([^"]+)"', lambda a: f'content="{fr_text(a[1])}"', x)
+        return re.sub(r'data-text="([^"]+)"', lambda a: f'data-text="{e(SEARCH_FR[html.unescape(a[1])])}"', x)
+    parts = re.split(r'(<script.*?</script>|<(?!/?b>)[^>]*>)', h, flags=re.S)
+    h = ''.join(p if p.startswith('<script') else tag([p]) if re.match('<(?!/?b>)', p) else fr_text(p) if p.strip() else p for p in parts)
+    # one folder deeper: shared files move up a level, page links stay inside /fr/
+    h = re.sub(r'((?:src|href|poster)="|url\()((?:\.\./)*)(assets/|styles\.css|script\.js)', r'\1../\2\3', h)
+    return re.sub(r'assets/diagrams/(?=[\w-]+\.svg)', 'assets/diagrams/fr/', h)
+
+def fr_diagrams():
+    out = ROOT / 'assets/diagrams/fr'; out.mkdir(exist_ok=True)
+    for f in (ROOT / 'assets/diagrams').glob('*.svg'):
+        (out / f.name).write_text(re.sub(r'(<text[^>]*>)([^<]+)', lambda m: m[1] + FR_SVG.get(m[2], m[2]).replace(' :', '\u00a0:'), f.read_text(encoding='utf8')), encoding='utf8', newline='\n')
+
+def page(path, title, desc, body, current=None, image='assets/share.jpg'):
     lost = path == '404.html'  # shown at any address, so its links start from the site root
     r = '/' if lost else '../' * path.count('/')
-    url = SITE + ('' if path == 'index.html' else path)
-    if not lost: BUILT.append(url)
-    find = '<meta name="robots" content="noindex">' if lost else f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">'
+    tail = '' if path == 'index.html' else path
+    url, url_fr = SITE + tail, f'{SITE}fr/{tail}'
+    if not lost: BUILT.append((url, url_fr))
+    find = '<meta name="robots" content="noindex">' if lost else f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n<link rel="alternate" hreflang="en" href="{url}">\n<link rel="alternate" hreflang="fr" href="{url_fr}">\n<link rel="alternate" hreflang="x-default" href="{url}">'
     full = f'{title} | {NAME}' if title else f'{NAME} | Embedded Systems & Control'
-    nav = '\n'.join(f'      <a href="{r}{f}"{" aria-current=page" if f == (current or path) else ""}>{n}</a>' for f, n in NAV)
+    nav = '\n'.join(f'      <a href="{r}{f}"{" aria-current=page" if f == (current or path) else ""}>{e(n)}</a>' for f, n in NAV)
     ld = '' if title else '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Baha eddine Hammou","jobTitle":"Electrical Engineer and PhD Candidate","address":{"@type":"PostalAddress","addressLocality":"Tunis","addressCountry":"TN"},"alumniOf":"Higher National Engineering School of Tunis (ENSIT)","knowsLanguage":["en","fr","ar"],"knowsAbout":["Embedded systems","Robust control","Mobile robots","ROS 2"],"sameAs":["%s","%s"]}
 </script>
 ''' % (GH, LINKEDIN)
-    html = f'''<!DOCTYPE html>
+    switch = f'      <a class="lang" href="{r}fr/{"index.html" if lost else path}" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>'
+    doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -302,10 +419,8 @@ def page(path, title, desc, body, current=None, call=True, image='assets/share.j
 <meta name="twitter:card" content="summary_large_image">
 {find}
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" href="{r}assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}styles.css">
 {ld}<script>document.documentElement.classList.add('js')</script>
 </head>
@@ -313,18 +428,19 @@ def page(path, title, desc, body, current=None, call=True, image='assets/share.j
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="flow" aria-hidden="true"></canvas>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="{r}index.html" aria-label="{NAME}, home">B<span>H</span></a>
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">{ph('list')}</button>
     <nav id="links" aria-label="Main">
 {nav}
+{switch}
     </nav>
   </div>
 </header>
 
 <main id="main">
-{body}{cta(r) if call else ''}</main>
+{body}{cta(r) if path == 'index.html' else ''}</main>
 
 <footer>
   <div class="wrap">
@@ -338,15 +454,22 @@ def page(path, title, desc, body, current=None, call=True, image='assets/share.j
     <p id="status" class="sr" role="status"></p>
   </div>
 </footer>
-<a class="totop" href="#top" aria-label="Back to top">{ph('arrow-up')}</a>
+<a class="totop" href="#top">{ph('arrow-up')}<span>Back to top</span></a>
 <script src="{r}script.js"></script>
 </body>
 </html>
 '''
-    assert not re.search('[\u2013\u2014]', html), f'long dash in {path}'
-    out = ROOT / path
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(html, encoding='utf8', newline='\n')
+    versions = [(path, doc)]
+    if not lost:
+        back = f'      <a class="lang" href="../{r}{path}" lang="en" hreflang="en" aria-label="EN, English version">EN</a>'
+        a, b = doc.split(switch)
+        a = a.replace('<html lang="en">', '<html lang="fr">').replace(f'canonical" href="{url}"', f'canonical" href="{url_fr}"').replace(f'og:url" content="{url}"', f'og:url" content="{url_fr}"')
+        versions.append(('fr/' + path, fr_page(a) + back + fr_page(b)))
+    for p, text in versions:
+        assert not re.search('[\u2013\u2014]', text), f'long dash in {p}'
+        out = ROOT / p
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding='utf8', newline='\n')
 
 def title(t, s): return f'''  <section class="wrap title-block">
     <h1 class="title">{t}</h1>
@@ -427,6 +550,7 @@ page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and
           <li>Tuned it by PSO in MATLAB/Simulink and ran it under ROS 2.</li>
           <li>Validated it on a real TurtleBot3. The DNN layer cut median tracking error by 88% and kept the robot on track in 8 of 12 runs.</li>
         </ul>
+        <p><a class="see" href="research.html">{ph('arrow-right')} See my PhD research</a></p>
         <h3 class="gap">Earlier studies</h3>
         <p><b>Electrical Engineering Degree</b>, Electronics and Embedded Systems<br><span class="meta">ENSIT, Tunis, 2022 - 2025, GPA 3.5</span></p>
         <p><b>Preparatory Cycle for Engineering Schools</b>, Physics and Technology<br><span class="meta">IPEI El Manar, 2020 - 2022</span></p>
@@ -444,13 +568,12 @@ page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and
   </section>
 
   <section class="wrap reveal">
-    <h2>Highlights</h2>
-    <p class="sub">Awards and volunteer leadership with IEEE since 2022.</p>
+    <h2>Honors and Awards</h2>
+    <p class="sub">Competitions, awards and volunteer leadership since 2022.</p>
     <div class="grid2">
-      {highlight_card(HIGHLIGHTS[0], '', lvl='h3')}
-      {highlight_card(next(h for h in HIGHLIGHTS if h['slug'] == 'tech4good'), '', lvl='h3')}
+      {(chr(10) + '      ').join(highlight_card(h, '', lvl='h3') for h in HIGHLIGHTS[:2])}
     </div>
-    <p class="all"><a href="highlights.html">View all highlights {ph('arrow-right')}</a></p>
+    <p class="all"><a href="highlights.html">View all honors and awards {ph('arrow-right')}</a></p>
   </section>
 
   <section class="wrap reveal" aria-roledescription="carousel" aria-label="Featured projects">
@@ -467,6 +590,72 @@ page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and
     <a href="projects.html">View all projects {ph('arrow-right')}</a></div>
   </section>
 ''')
+
+# PhD research
+nums = lambda xs: '<ul class="nums">' + ''.join(f'<li><strong>{e(n)}</strong><span>{e(t)}</span></li>' for n, t in xs) + '</ul>'
+fig = lambda f, alt, cap, w, h, x='': f'<figure class="fig{x}"><img src="assets/research/{f}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+page('research.html', 'PhD Research', f'PhD research of {NAME} on robust control and safe navigation of mobile robots, at ENIT and Université Bourgogne Europe.', title('My PhD Research', 'Mobile robots that hold their path when something pushes them, and stay out of places they must not enter.') + f'''
+  <section class="wrap" aria-label="About the thesis">
+    {fig('robot-track.jpg', 'A small two-wheeled TurtleBot3 robot at the centre of a figure-eight track taped on the floor, with a leaf blower aimed at it', 'The TurtleBot3 on its figure-eight track during a wind test. The leaf blower pushes it off course.', 1600, 762)}
+    <div class="detail-in gap-top">
+      <div>
+        <h2>The question</h2>
+        <div class="about">
+          <p>A robot that follows its path perfectly in simulation can drift in the real world. Wheels slip, floors are uneven and loads change. In a hospital there is a second difficulty: <b>some areas are closed by a rule, not by a wall</b>, and staff can close a new one while the robot is moving.</p>
+          <p>My thesis works on both problems with the same robot, a TurtleBot3 Burger. The long-term goal is a robot that can move safely and use little energy in places such as hospitals.</p>
+        </div>
+      </div>
+      <aside class="card glance" aria-label="Key facts">
+        <p><span class="meta">Degree</span><br><b>Joint PhD in Electrical Engineering, 2025 - 2028 (expected)</b></p>
+        <p><span class="meta">Universities</span><br><b>ENIT, Tunis (LARA laboratory)</b><br><b>Université Bourgogne Europe, Dijon (ImViA laboratory)</b></p>
+        <p><span class="meta">Supervisors</span><br><b>Imen Saidi and Toufik Bakir</b></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>Holding the path</h2>
+        <div class="about">
+          <p>The robot has one main controller that never changes. On top of it, I plug in different ways to cancel disturbances: an observer that estimates the push, a network that learns while driving, or a <b>deep neural network trained beforehand</b>. Because only that part changes, I can see what each one really brings.</p>
+          <p>I tested them in MATLAB, then in a robot simulator, then on the real robot.</p>
+        </div>
+        {nums([('88%', 'lower median tracking error with the deep neural network'), ('8 of 12', 'real runs where the robot stayed on track')])}
+        <p><a class="see" href="index.html#research">{ph('arrow-right')} Try the robot simulation</a></p>
+      </div>
+      {fig('robot-wind.jpg', 'A leaf blower on an orange block, aimed along a taped line at the TurtleBot3 robot', 'A newer wind test, separate from the results shown here.', 1200, 675)}
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip">
+      {fig('zone-replan.png', 'Map with purple avoid zones. The robot starts bottom left, a new zone appears on its route, and the red replanned path goes around it to the goal at top right', 'A new zone (7) appears on the route. The robot replans and goes around it (red) instead of driving through (blue).', 915, 631)}
+      <div>
+        <h2>Staying out of closed areas</h2>
+        <div class="about">
+          <p>I adapted A*, a classic path-finding method, so that the robot <b>keeps its distance from areas it must not enter</b>. An operator can add an area with one command, and the robot finds a new route from where it is.</p>
+          <p>The method was tested on 100 random maps and on a simulated TurtleBot3. The next step is the real robot.</p>
+        </div>
+        {nums([('100 of 100', 'random maps where it found a safe path. The standard method crossed a closed area on 79.'), ('75 of 75', 'simulated robot trials that reached the goal without entering a closed area')])}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>Publications and talks</h2>
+    <article class="card talk">
+      <img src="assets/research/cess-2026.jpg" alt="Baha eddine Hammou presenting the paper at CESS 2026, next to a screen showing its title" width="990" height="740" loading="lazy">
+      <div class="pbody">
+        <h3>Adaptive A* Navigation Planning for Safe TurtleBot3 Operation Amid Obstacles in Medical Environments</h3>
+        <p class="horg">Conference paper and talk, CESS 2026</p>
+        <p class="meta">October 28 - 30, 2026, Hammamet, Tunisia</p>
+        <p>Baha eddine Hammou, Imen Saidi, Amine Abadi and Toufik Bakir. International Conference on Control, Energy, and Smart Systems.</p>
+      </div>
+    </article>
+    <p class="sub under-talk">A journal article on the control part of the thesis has been submitted.</p>
+  </section>
+''', image='assets/research/robot-track.jpg')
 
 # Projects
 cats = ['Embedded', 'IoT', 'AI', 'Software']
@@ -493,11 +682,13 @@ for p in PROJECTS:
         return f'<span class="view{crop}"{hide}><img src="{src(s.removeprefix("crop:"), "../")}" alt="{e(alt)}"{" loading=lazy" if i else ""}></span>'
     def thumb(i, m):
         s, alt = m
-        inner = f'<img src="{src(s[6:].removesuffix('.mp4') + '.jpg', "../")}" alt=""><span class="play">{ph("play")}</span>' if s.startswith('video:') else f'<img src="{src(s.removeprefix("crop:"), "../")}" alt="">'
+        inner = f'<img src="{src(s[6:].removesuffix('.mp4') + '.jpg', "../")}" alt=""><span class="play">{ph("play")}</span>' if s.startswith('video:') else f'<img src="{src(small(s.removeprefix("crop:")), "../")}" alt="">'
         return f'<button data-view="{i}" aria-label="Show: {e(alt)}"{" aria-current=true" if i == 0 else ""}>{inner}</button>'
     thumbs = f'<div class="thumbs">{"".join(thumb(i, m) for i, m in enumerate(ms))}</div>' if len(ms) > 1 else ''
     near = sorted((q for q in PROJECTS if q is not p), key=lambda q: -len(set(q['cats']) & set(p['cats'])) - (.5 if q.get('featured') else 0))[:2]
     btns = ''.join(f'<a class="btn{" solid" if i == 0 else ""}" href="{u}" {ext}>{t}</a>' for i, (t, u) in enumerate(p['links']))
+    prizes = [h for h in HIGHLIGHTS if h.get('project') == p['slug']]
+    won = '<p class="meta">Awards</p>' + ''.join(f'<a class="won" href="../award/{h["slug"]}.html">{ph("trophy")}<span>{e(h["title"])}, {e(h["org"])}</span></a>' for h in prizes) if prizes else ''
     page(f'project/{p["slug"]}.html', p['title'], p['short'], f'''  <article class="wrap detail">
     <p class="back"><a href="../projects.html">{ph('arrow-left')} All projects</a></p>
     <h1 class="title">{e(p['title'])}</h1>
@@ -507,9 +698,18 @@ for p in PROJECTS:
       {thumbs}
     </div>
     {tags(p['tags'])}
-    <h2>About the project</h2>
-    <div class="about">{''.join(f'<p>{x}</p>' for x in p['about'])}</div>
-    {f'<div class="actions">{btns}</div>' if btns else ''}
+    <div class="detail-in">
+      <div>
+        <h2>About the project</h2>
+        <div class="about">{''.join(f'<p>{x}</p>' for x in p['about'])}</div>
+        {f'<div class="actions">{btns}</div>' if btns else ''}
+      </div>
+      <aside class="card glance" aria-label="Key facts">
+        <ul>{''.join(f'<li><strong>{e(n)}</strong><span>{e(t)}</span></li>' for n, t in p['figures'])}</ul>
+        {f'<p><span class="meta">My role</span><br><b>{e(p["role"])}</b></p>' if p['role'] else ''}
+        {won}
+      </aside>
+    </div>
   </article>
 
   <section class="wrap reveal">
@@ -521,30 +721,61 @@ for p in PROJECTS:
   </section>
 ''', current='projects.html', image=next((s for s, _ in ms if s.endswith('.jpg')), 'assets/share.jpg'))
 
-# Highlights
-page('highlights.html', 'Highlights', f'Awards and IEEE leadership of {NAME}.', title('Highlights and Awards', 'Competitions, awards and the volunteer work behind them.') + f'''
-  <section class="wrap filterable" aria-label="Highlight list">
-    <div class="bar mid">{filters(['Hackathon', 'Challenge', 'IEEE'], 'Filter highlights')}</div>
+# Honors and awards
+page('highlights.html', 'Honors and Awards', f'Honors, awards and IEEE leadership of {NAME}.', title('Honors and Awards', 'Competitions, awards and the volunteer work behind them.') + f'''
+  <section class="wrap filterable" aria-label="Honors and awards list">
+    <div class="bar mid">{filters(['Hackathon', 'Challenge', 'IEEE'], 'Filter honors and awards')}</div>
     <div class="grid2">
-      {(chr(10) + '      ').join(highlight_card(h, '', wide=i == 0) for i, h in enumerate(HIGHLIGHTS))}
+      {(chr(10) + '      ').join(highlight_card(h, '', wide=len(HIGHLIGHTS) % 2 and i == len(HIGHLIGHTS) - 1) for i, h in enumerate(HIGHLIGHTS))}
     </div>
   </section>
 ''')
+
+# Award details
+for n, h in enumerate(HIGHLIGHTS):
+    f, proj = award_photo(h), BY.get(h.get('project'))
+    pic = f'<img src="../{f}" alt="{e(h["alt"])}">' if f else ''
+    second = f'assets/highlights/{h["slug"]}-2.jpg'
+    if (ROOT / second).exists(): pic += f'<img src="../{second}" alt="{e(h["alt2"])}" loading="lazy">'
+    facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in h['facts'])
+    more = [HIGHLIGHTS[(n + k) % len(HIGHLIGHTS)] for k in (1, 2)]
+    page(f'award/{h["slug"]}.html', f'{h["title"]}, {h["org"]}', h['text'], f'''  <article class="wrap detail award">
+    <p class="back"><a href="../highlights.html">{ph('arrow-left')} All honors and awards</a></p>
+    <h1 class="title">{e(h['title'])}</h1>
+    <p class="horg">{e(h['org'])}</p>{f'<p class="meta">{h["when"]}</p>' if h['when'] else ''}
+    <div class="award-in">
+      <div class="award-pic">{pic}</div>
+      <div>
+        <div class="about">{''.join(f'<p>{x}</p>' for x in h['about'])}</div>
+        <dl class="facts">{facts}</dl>
+        {tags(h['tags'])}
+        {f'<div class="actions"><a class="btn solid" href="../project/{proj["slug"]}.html">See the {e(proj["title"])} project</a></div>' if proj else ''}
+      </div>
+    </div>
+  </article>
+
+  <section class="wrap reveal">
+    <h2>More honors and awards</h2>
+    <div class="grid2 gap-top">
+      {(chr(10) + '      ').join(highlight_card(q, '../', lvl='h3') for q in more)}
+    </div>
+  </section>
+''', current='highlights.html', image=f or 'assets/share.jpg')
 
 # Skills
 groups = ''.join(f'''
     <h3>{g}</h3>
     <ul class="tiles">{''.join(f'<li>{icon(i)}<span>{e(n)}</span></li>' for i, n in items)}</ul>''' for g, items in SKILLS.items())
-page('skills.html', 'Skills', f'Programming languages, embedded tools, protocols and certificates of {NAME}.', title('My Skills', 'From bare-metal firmware to robot control.') + f'''
-  <section class="wrap skillset" aria-label="Skill list">{groups}
-    <h3>Languages</h3>
-    <ul class="tiles">{''.join(f'<li><strong>{n}</strong><span>{l}</span></li>' for n, l in LANGUAGES)}</ul>
+page('skills.html', 'Skills', f'Programming languages, embedded tools, protocols and certificates of {NAME}.', title('Certificates', 'Formal credentials in AI, deep learning and English.') + f'''
+  <section class="wrap" aria-label="Certificates">
+    <ul class="certs">{''.join(f'<li class="card"><img src="assets/logos/{i}" alt=""><b>{e(t)}</b><span class="meta">{e(o)}</span></li>' for t, o, i in CERTS)}</ul>
   </section>
 
-  <section class="wrap">
-    <h2>Certificates</h2>
-    <p class="sub">Formal credentials in AI, deep learning and English.</p>
-    <ul class="certs">{''.join(f'<li class="card"><img src="assets/logos/{i}" alt=""><b>{e(t)}</b><span class="meta">{e(o)}</span></li>' for t, o, i in CERTS)}</ul>
+  <section class="wrap skillset">
+    <h2>My Skills</h2>
+    <p class="tagline">From bare-metal firmware to robot control.</p>{groups}
+    <h3>Languages</h3>
+    <ul class="tiles">{''.join(f'<li><strong>{n}</strong><span>{l}</span></li>' for n, l in LANGUAGES)}</ul>
   </section>
 ''')
 
@@ -562,21 +793,23 @@ page('contact.html', 'Contact', f'Contact {NAME} about research, engineering rol
       <select id="f-sub" name="subject"><option>Research collaboration</option><option>Engineering role</option><option>Project idea</option><option>IEEE or volunteering</option><option>Other</option></select>
       <label for="f-msg">Message</label>
       <textarea id="f-msg" name="message" rows="7" required></textarea>
-      <button class="btn solid">Write email</button>
-      <p class="meta">This opens your email app with the message ready to send.</p>
+      <div class="send"><button class="btn solid">Write email</button><button class="btn" type="button" id="copy-msg">Copy message</button></div>
+      <p class="meta">"Write email" opens your email app. If nothing opens, copy the message and send it to {EMAIL}.</p>
     </form>
   </section>
-''', call=False)
+''')
 
 # Page not found
 page('404.html', 'Page not found', 'This page does not exist.', title('Page not found', 'The address may have changed, or the link may be wrong.') + '''
   <section class="wrap">
     <div class="actions mid"><a class="btn solid" href="/index.html">Go to the home page</a><a class="btn" href="/projects.html">See my projects</a></div>
   </section>
-''', call=False)
+''')
 
 # Search engines
-(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in BUILT) + '</urlset>\n', encoding='utf8', newline='\n')
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for pair in BUILT for u in pair) + '</urlset>\n', encoding='utf8', newline='\n')
 (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n', encoding='utf8', newline='\n')
 
-print(f'Built {len(NAV)} pages and {len(PROJECTS)} project pages.')
+print(f'Built {len(NAV)} pages and {len(PROJECTS)} project pages and {len(HIGHLIGHTS)} award pages.')
+fr_diagrams()
+assert not MISSING, 'No French in fr.json for:\n' + '\n'.join(sorted(MISSING))

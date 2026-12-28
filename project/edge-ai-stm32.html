@@ -13,11 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://baha-eddine-hammou.github.io/project/edge-ai-stm32.html">
 <meta property="og:url" content="https://baha-eddine-hammou.github.io/project/edge-ai-stm32.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/project/edge-ai-stm32.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/project/edge-ai-stm32.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/project/edge-ai-stm32.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" href="../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -25,16 +26,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="flow" aria-hidden="true"></canvas>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
     <nav id="links" aria-label="Main">
       <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
       <a href="../projects.html" aria-current=page>Projects</a>
-      <a href="../highlights.html">Highlights</a>
+      <a href="../highlights.html">Honors &amp; Awards</a>
       <a href="../skills.html">Skills</a>
       <a href="../contact.html">Contact</a>
+      <a class="lang" href="../fr/project/edge-ai-stm32.html" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
     </nav>
   </div>
 </header>
@@ -49,9 +52,18 @@
       
     </div>
     <p class="tags"><span>STM32</span><span>TensorFlow Lite</span><span>STM32Cube.AI</span><span>Python</span><span>Quantization</span><span>Distillation</span></p>
-    <h2>About the project</h2>
-    <div class="about"><p>The goal was to run a language model <b>directly on an STM32F407 microcontroller</b>. It reads a temperature sensor and recommends heating, cooling or no change on a small LCD. The subject was proposed by Actia.</p><p>I tried three routes. T5-small with knowledge distillation stayed too large. A quantized MobileBERT gave good results but still exceeded the memory. A <b>custom sequence-to-sequence model came down to about 900 KB</b>, small enough for the chip.</p><p>The work showed how much memory, rather than accuracy, decides which model can be used at the edge.</p></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/baha-eddine-hammou/Data-Management-Systems-with-STM32-and-LLM" target="_blank" rel="noopener">Source code</a></div>
+    <div class="detail-in">
+      <div>
+        <h2>About the project</h2>
+        <div class="about"><p>The goal was to run a language model <b>directly on an STM32F407 microcontroller</b>. It reads a temperature sensor and recommends heating, cooling or no change on a small LCD. The subject was proposed by Actia.</p><p>I tried three routes. T5-small with knowledge distillation stayed too large. A quantized MobileBERT gave good results but still exceeded the memory. A <b>custom sequence-to-sequence model came down to about 900 KB</b>, small enough for the chip.</p><p>The work showed how much memory, rather than accuracy, decides which model can be used at the edge.</p></div>
+        <div class="actions"><a class="btn solid" href="https://github.com/baha-eddine-hammou/Data-Management-Systems-with-STM32-and-LLM" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+      <aside class="card glance" aria-label="Key facts">
+        <ul><li><strong>900 KB</strong><span>final model size</span></li><li><strong>3</strong><span>routes tried to fit the chip</span></li></ul>
+        
+        
+      </aside>
+    </div>
   </article>
 
   <section class="wrap reveal">
@@ -59,7 +71,7 @@
     <p class="sub">You might also be interested in these.</p>
     <div class="grid2">
       <article class="card pcard" data-cat="AI Embedded" data-text="cabinguard-adi an in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated can commands. python esp32 can sensor fusion machine learning matlab/simulink cryptography ai embedded">
-        <span class="shot"><img src="../assets/projects/cabinguard/1.jpg" alt="3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="../assets/thumbs/projects-cabinguard-1.webp" alt="3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h3><a href="../project/cabinguard.html">CabinGuard-ADI</a></h3><span class="badge">Featured</span></div>
           <p class="clamp">An in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated CAN commands.</p>
@@ -76,14 +88,6 @@
           <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="wrap reveal">
-    <div class="cta">
-      <h2>Have a project in <span class="name">mind?</span></h2>
-      <p>I am open to research collaborations, engineering roles and IEEE initiatives.</p>
-      <a class="btn solid" href="../contact.html">Contact me</a>
     </div>
   </section>
 </main>
@@ -103,7 +107,7 @@
     <p id="status" class="sr" role="status"></p>
   </div>
 </footer>
-<a class="totop" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
 <script src="../script.js"></script>
 </body>
 </html>

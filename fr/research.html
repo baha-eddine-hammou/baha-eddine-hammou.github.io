@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche doctorale | Baha eddine Hammou</title>
+<meta name="description" content="Recherche doctorale de Baha eddine Hammou sur la commande robuste et la navigation sûre de robots mobiles, à l'ENIT et à l'Université Bourgogne Europe.">
+<meta name="theme-color" content="#0a1411">
+<meta property="og:title" content="Recherche doctorale | Baha eddine Hammou">
+<meta property="og:description" content="Recherche doctorale de Baha eddine Hammou sur la commande robuste et la navigation sûre de robots mobiles, à l'ENIT et à l'Université Bourgogne Europe.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://baha-eddine-hammou.github.io/assets/research/robot-track.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://baha-eddine-hammou.github.io/fr/research.html">
+<meta property="og:url" content="https://baha-eddine-hammou.github.io/fr/research.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/research.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/research.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/research.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<canvas id="flow" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html" aria-label="Baha eddine Hammou, accueil">B<span>H</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <nav id="links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="research.html" aria-current=page>Recherche</a>
+      <a href="projects.html">Projets</a>
+      <a href="highlights.html">Prix et distinctions</a>
+      <a href="skills.html">Compétences</a>
+      <a href="contact.html">Contact</a>
+      <a class="lang" href="../research.html" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap title-block">
+    <h1 class="title">Ma recherche doctorale</h1>
+    <p class="tagline">Des robots mobiles qui gardent leur trajectoire quand on les pousse, et qui évitent les zones où ils ne doivent pas entrer.</p>
+  </section>
+
+  <section class="wrap" aria-label="À propos de la thèse">
+    <figure class="fig"><img src="../assets/research/robot-track.jpg" alt="Un petit robot TurtleBot3 à deux roues au centre d'une piste en huit tracée au sol, avec un souffleur de feuilles pointé vers lui" width="1600" height="762" loading="lazy"><figcaption>Le TurtleBot3 sur sa piste en huit pendant un essai au vent. Le souffleur de feuilles le fait dévier.</figcaption></figure>
+    <div class="detail-in gap-top">
+      <div>
+        <h2>La question</h2>
+        <div class="about">
+          <p>Un robot qui suit parfaitement sa trajectoire en simulation peut dériver dans le monde réel. Les roues glissent, le sol est irrégulier et la charge change. À l'hôpital s'ajoute une deuxième difficulté : <b>certaines zones sont fermées par une règle, pas par un mur</b>, et le personnel peut en fermer une nouvelle pendant que le robot roule.</p>
+          <p>Ma thèse traite ces deux problèmes avec le même robot, un TurtleBot3 Burger. L'objectif à long terme est un robot capable de se déplacer en sécurité et avec peu d'énergie dans des lieux comme les hôpitaux.</p>
+        </div>
+      </div>
+      <aside class="card glance" aria-label="L'essentiel">
+        <p><span class="meta">Diplôme</span><br><b>Doctorat en cotutelle en génie électrique, 2025 - 2028 (prévu)</b></p>
+        <p><span class="meta">Universités</span><br><b>ENIT, Tunis (laboratoire LARA)</b><br><b>Université Bourgogne Europe, Dijon (laboratoire ImViA)</b></p>
+        <p><span class="meta">Encadrement</span><br><b>Imen Saidi et Toufik Bakir</b></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>Garder la trajectoire</h2>
+        <div class="about">
+          <p>Le robot a une commande principale qui ne change jamais. J'y ajoute différentes façons d'annuler les perturbations : un observateur qui estime la poussée, un réseau qui apprend en roulant, ou un <b>réseau de neurones profond entraîné à l'avance</b>. Comme seule cette partie change, je vois ce que chacune apporte vraiment.</p>
+          <p>Je les ai testées sous MATLAB, puis dans un simulateur de robot, puis sur le vrai robot.</p>
+        </div>
+        <ul class="nums"><li><strong>88 %</strong><span>d'erreur médiane de suivi en moins avec le réseau de neurones profond</span></li><li><strong>8 sur 12</strong><span>essais réels où le robot est resté sur sa trajectoire</span></li></ul>
+        <p><a class="see" href="index.html#research"><i class="ph ph-arrow-right" aria-hidden="true"></i> Essayer la simulation du robot</a></p>
+      </div>
+      <figure class="fig"><img src="../assets/research/robot-wind.jpg" alt="Un souffleur de feuilles posé sur un bloc orange, pointé le long d'une ligne au sol vers le robot TurtleBot3" width="1200" height="675" loading="lazy"><figcaption>Un essai au vent plus récent, distinct des résultats présentés ici.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip">
+      <figure class="fig"><img src="../assets/research/zone-replan.png" alt="Carte avec des zones interdites en violet. Le robot part en bas à gauche, une nouvelle zone apparaît sur sa route, et la trajectoire replanifiée en rouge la contourne jusqu'à l'arrivée en haut à droite" width="915" height="631" loading="lazy"><figcaption>Une nouvelle zone (7) apparaît sur la route. Le robot replanifie et la contourne (en rouge) au lieu de la traverser (en bleu).</figcaption></figure>
+      <div>
+        <h2>Éviter les zones fermées</h2>
+        <div class="about">
+          <p>J'ai adapté A*, une méthode classique de recherche de chemin, pour que le robot <b>garde ses distances avec les zones interdites</b>. Un opérateur peut ajouter une zone avec une seule commande, et le robot trouve un nouveau chemin depuis sa position.</p>
+          <p>La méthode a été testée sur 100 cartes aléatoires et sur un TurtleBot3 simulé. La prochaine étape est le vrai robot.</p>
+        </div>
+        <ul class="nums"><li><strong>100 sur 100</strong><span>cartes aléatoires où elle a trouvé un chemin sûr. La méthode standard a traversé une zone fermée sur 79.</span></li><li><strong>75 sur 75</strong><span>essais simulés où le robot a atteint l'arrivée sans entrer dans une zone fermée</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>Publications et communications</h2>
+    <article class="card talk">
+      <img src="../assets/research/cess-2026.jpg" alt="Baha eddine Hammou présentant l'article à CESS 2026, à côté d'un écran qui affiche son titre" width="990" height="740" loading="lazy">
+      <div class="pbody">
+        <h3>Adaptive A* Navigation Planning for Safe TurtleBot3 Operation Amid Obstacles in Medical Environments</h3>
+        <p class="horg">Article de conférence et communication orale, CESS 2026</p>
+        <p class="meta">28 - 30 octobre 2026, Hammamet, Tunisie</p>
+        <p>Baha eddine Hammou, Imen Saidi, Amine Abadi et Toufik Bakir. International Conference on Control, Energy, and Smart Systems.</p>
+      </div>
+    </article>
+    <p class="sub under-talk">Un article de revue sur la partie commande de la thèse a été soumis.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">L'e-mail est le meilleur moyen de me joindre.</p>
+    <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copier l'adresse e-mail"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copier le numéro de téléphone"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="meta also">Vous pouvez aussi me retrouver ici</p>
+    <p class="social">
+      <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+    </p>
+    <p class="copy">© 2026 Baha eddine Hammou</p>
+    <p id="status" class="sr" role="status"></p>
+  </div>
+</footer>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Haut de page</span></a>
+<script src="../script.js"></script>
+</body>
+</html>

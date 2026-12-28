@@ -13,11 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://baha-eddine-hammou.github.io/project/lumilearn.html">
 <meta property="og:url" content="https://baha-eddine-hammou.github.io/project/lumilearn.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/project/lumilearn.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/project/lumilearn.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/project/lumilearn.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" href="../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -25,16 +26,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="flow" aria-hidden="true"></canvas>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
     <nav id="links" aria-label="Main">
       <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
       <a href="../projects.html" aria-current=page>Projects</a>
-      <a href="../highlights.html">Highlights</a>
+      <a href="../highlights.html">Honors &amp; Awards</a>
       <a href="../skills.html">Skills</a>
       <a href="../contact.html">Contact</a>
+      <a class="lang" href="../fr/project/lumilearn.html" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
     </nav>
   </div>
 </header>
@@ -46,12 +49,21 @@
     <p class="meta">Siliana, Tunisia</p>
     <div class="gallery">
       <div class="stage"><span class="view"><img src="../assets/projects/lumilearn/1.jpg" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games"></span><span class="view" hidden><img src="../assets/projects/lumilearn/2.jpg" alt="Two solar panels on the school roof in Siliana, with a team member fixing the mount" loading=lazy></span><span class="view" hidden><img src="../assets/projects/lumilearn/3.jpg" alt="Solar inverter and electrical protection boxes on a wall in the school" loading=lazy></span><span class="view" hidden><img src="../assets/projects/lumilearn/4.jpg" alt="LumiLearn games page with a math puzzle and a memory card game" loading=lazy></span><span class="view" hidden><img src="../assets/projects/lumilearn/5.jpg" alt="3D render of the LumiLearn prototype: a solar panel, a power unit and a small screen" loading=lazy></span></div>
-      <div class="thumbs"><button data-view="0" aria-label="Show: LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" aria-current=true><img src="../assets/projects/lumilearn/1.jpg" alt=""></button><button data-view="1" aria-label="Show: Two solar panels on the school roof in Siliana, with a team member fixing the mount"><img src="../assets/projects/lumilearn/2.jpg" alt=""></button><button data-view="2" aria-label="Show: Solar inverter and electrical protection boxes on a wall in the school"><img src="../assets/projects/lumilearn/3.jpg" alt=""></button><button data-view="3" aria-label="Show: LumiLearn games page with a math puzzle and a memory card game"><img src="../assets/projects/lumilearn/4.jpg" alt=""></button><button data-view="4" aria-label="Show: 3D render of the LumiLearn prototype: a solar panel, a power unit and a small screen"><img src="../assets/projects/lumilearn/5.jpg" alt=""></button></div>
+      <div class="thumbs"><button data-view="0" aria-label="Show: LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" aria-current=true><img src="../assets/thumbs/projects-lumilearn-1.webp" alt=""></button><button data-view="1" aria-label="Show: Two solar panels on the school roof in Siliana, with a team member fixing the mount"><img src="../assets/thumbs/projects-lumilearn-2.webp" alt=""></button><button data-view="2" aria-label="Show: Solar inverter and electrical protection boxes on a wall in the school"><img src="../assets/thumbs/projects-lumilearn-3.webp" alt=""></button><button data-view="3" aria-label="Show: LumiLearn games page with a math puzzle and a memory card game"><img src="../assets/thumbs/projects-lumilearn-4.webp" alt=""></button><button data-view="4" aria-label="Show: 3D render of the LumiLearn prototype: a solar panel, a power unit and a small screen"><img src="../assets/thumbs/projects-lumilearn-5.webp" alt=""></button></div>
     </div>
     <p class="tags"><span>Raspberry Pi</span><span>Wi-Fi hotspot</span><span>Solar power</span><span>Offline first</span></p>
-    <h2>About the project</h2>
-    <div class="about"><p>LumiLearn brings digital lessons to <b>Sidi Moualla Primary School in rural Siliana, which has neither grid power nor internet</b>.</p><p>A Raspberry Pi 5 stores the learning material and shares it through its own Wi-Fi hotspot, and the whole hub runs on solar power. During the installation, children and teachers tried its games, quizzes, books and audio lessons on tablets.</p><p>I co-led the project with Moez Soltani, in a team of students from ENSIT and ENSI. It reached the <b>Top 3 at Tech4Good Tunisia-Lebanon</b>, and then secured the Tech4Good funding that turned the idea into a working installation.</p></div>
-    <div class="actions"><a class="btn solid" href="https://ensit.ieee.tn/chapters/cs/cs-game/Lumilearn-version-finale-lumilearn/Lumilearn-version-finale-lumilearn/public/apropos_en.html" target="_blank" rel="noopener">Visit website</a></div>
+    <div class="detail-in">
+      <div>
+        <h2>About the project</h2>
+        <div class="about"><p>LumiLearn brings digital lessons to <b>Sidi Moualla Primary School in rural Siliana, which has neither grid power nor internet</b>.</p><p>A Raspberry Pi 5 stores the learning material and shares it through its own Wi-Fi hotspot, and the whole hub runs on solar power. During the installation, children and teachers tried its games, quizzes, books and audio lessons on tablets.</p><p>I co-led the project with Moez Soltani, in a team of students from ENSIT and ENSI. It reached the <b>Top 3 at Tech4Good Tunisia-Lebanon</b>, and then secured the Tech4Good funding that turned the idea into a working installation.</p></div>
+        <div class="actions"><a class="btn solid" href="https://ensit.ieee.tn/chapters/cs/cs-game/Lumilearn-version-finale-lumilearn/Lumilearn-version-finale-lumilearn/public/apropos_en.html" target="_blank" rel="noopener">Visit website</a></div>
+      </div>
+      <aside class="card glance" aria-label="Key facts">
+        <ul><li><strong>25+</strong><span>users supported by the local Wi-Fi</span></li><li><strong>180</strong><span>quiz questions</span></li><li><strong>3</strong><span>languages: Arabic, French and English</span></li></ul>
+        <p><span class="meta">My role</span><br><b>Project co-lead</b></p>
+        <p class="meta">Awards</p><a class="won" href="../award/tech4good-funding.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>Project Funding, IEEE Tech4Good</span></a><a class="won" href="../award/tech4good.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>Finalist, Tech4Good Tunisia-Lebanon</span></a>
+      </aside>
+    </div>
   </article>
 
   <section class="wrap reveal">
@@ -68,7 +80,7 @@
         </div>
       </article>
       <article class="card pcard" data-cat="Embedded IoT" data-text="ball balancing table a table that tilts itself to keep a ball in place, using a camera, a raspberry pi, an stm32 and two servomotors. matlab simulink pid control stm32 raspberry pi opencv thingspeak embedded iot">
-        <span class="shot"><img src="../assets/projects/ball-balancing-table/1.jpg" alt="The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="../assets/thumbs/projects-ball-balancing-table-1.webp" alt="The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h3><a href="../project/ball-balancing-table.html">Ball Balancing Table</a></h3></div>
           <p class="clamp">A table that tilts itself to keep a ball in place, using a camera, a Raspberry Pi, an STM32 and two servomotors.</p>
@@ -76,14 +88,6 @@
           <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="wrap reveal">
-    <div class="cta">
-      <h2>Have a project in <span class="name">mind?</span></h2>
-      <p>I am open to research collaborations, engineering roles and IEEE initiatives.</p>
-      <a class="btn solid" href="../contact.html">Contact me</a>
     </div>
   </section>
 </main>
@@ -103,7 +107,7 @@
     <p id="status" class="sr" role="status"></p>
   </div>
 </footer>
-<a class="totop" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
 <script src="../script.js"></script>
 </body>
 </html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CabinGuard-ADI | Baha eddine Hammou</title>
+<meta name="description" content="Un système embarqué dans l'habitacle qui détecte un évanouissement ou une crise convulsive du conducteur, puis arrête la voiture en sécurité par des commandes CAN authentifiées.">
+<meta name="theme-color" content="#0a1411">
+<meta property="og:title" content="CabinGuard-ADI | Baha eddine Hammou">
+<meta property="og:description" content="Un système embarqué dans l'habitacle qui détecte un évanouissement ou une crise convulsive du conducteur, puis arrête la voiture en sécurité par des commandes CAN authentifiées.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://baha-eddine-hammou.github.io/assets/projects/cabinguard/1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://baha-eddine-hammou.github.io/fr/project/cabinguard.html">
+<meta property="og:url" content="https://baha-eddine-hammou.github.io/fr/project/cabinguard.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/project/cabinguard.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/project/cabinguard.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/project/cabinguard.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<canvas id="flow" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, accueil">B<span>H</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <nav id="links" aria-label="Navigation principale">
+      <a href="../index.html">Accueil</a>
+      <a href="../research.html">Recherche</a>
+      <a href="../projects.html" aria-current=page>Projets</a>
+      <a href="../highlights.html">Prix et distinctions</a>
+      <a href="../skills.html">Compétences</a>
+      <a href="../contact.html">Contact</a>
+      <a class="lang" href="../../project/cabinguard.html" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap detail">
+    <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Tous les projets</a></p>
+    <h1 class="title">CabinGuard-ADI</h1>
+    <p class="meta">IEEE VTS TSYP14, 2026</p>
+    <div class="gallery">
+      <div class="stage"><span class="view"><img src="../../assets/projects/cabinguard/1.jpg" alt="Rendu 3D du banc CabinGuard : siège conducteur avec capteurs, volant, deux nœuds ESP32 sur un bus CAN, ordinateur et téléphone"></span><span class="view" hidden><img src="../../assets/projects/cabinguard/2.jpg" alt="L'électronique de CabinGuard sur le banc : deux plaques d'essai avec des capteurs de force, un potentiomètre et un capteur de mouvement, câblés à des cartes ESP32" loading=lazy></span><video class="view" controls preload="none" playsinline poster="../../assets/video/cabinguard.jpg" aria-label="Vidéo de démonstration de deux minutes : une fausse commande de freinage est rejetée, puis un évanouissement simulé se termine par un arrêt en sécurité et un message d'urgence" hidden><source src="../../assets/video/cabinguard.mp4" type="video/mp4"></video><span class="view" hidden><img src="../../assets/figures/cabinguard-dashboard.webp" alt="Tableau de bord CabinGuard pendant une crise simulée, la voiture freinant vers la bande d'arrêt d'urgence" loading=lazy></span><span class="view" hidden><img src="../../assets/figures/cabinguard-architecture.webp" alt="Schéma d'architecture, des capteurs à la fusion, à la logique d'arrêt et à la passerelle CAN" loading=lazy></span><span class="view" hidden><img src="../../assets/figures/cabinguard-fault-matrix.webp" alt="Matrice de pannes et d'attaques avec 140 essais réussis sur 140" loading=lazy></span></div>
+      <div class="thumbs"><button data-view="0" aria-label="Afficher : Rendu 3D du banc CabinGuard : siège conducteur avec capteurs, volant, deux nœuds ESP32 sur un bus CAN, ordinateur et téléphone" aria-current=true><img src="../../assets/thumbs/projects-cabinguard-1.webp" alt=""></button><button data-view="1" aria-label="Afficher : L'électronique de CabinGuard sur le banc : deux plaques d'essai avec des capteurs de force, un potentiomètre et un capteur de mouvement, câblés à des cartes ESP32"><img src="../../assets/thumbs/projects-cabinguard-2.webp" alt=""></button><button data-view="2" aria-label="Afficher : Vidéo de démonstration de deux minutes : une fausse commande de freinage est rejetée, puis un évanouissement simulé se termine par un arrêt en sécurité et un message d'urgence"><img src="../../assets/video/cabinguard.jpg" alt=""><span class="play"><i class="ph ph-play" aria-hidden="true"></i></span></button><button data-view="3" aria-label="Afficher : Tableau de bord CabinGuard pendant une crise simulée, la voiture freinant vers la bande d'arrêt d'urgence"><img src="../../assets/thumbs/figures-cabinguard-dashboard.webp" alt=""></button><button data-view="4" aria-label="Afficher : Schéma d'architecture, des capteurs à la fusion, à la logique d'arrêt et à la passerelle CAN"><img src="../../assets/thumbs/figures-cabinguard-architecture.webp" alt=""></button><button data-view="5" aria-label="Afficher : Matrice de pannes et d'attaques avec 140 essais réussis sur 140"><img src="../../assets/thumbs/figures-cabinguard-fault-matrix.webp" alt=""></button></div>
+    </div>
+    <p class="tags"><span>Python</span><span>ESP32</span><span>CAN</span><span>Fusion de capteurs</span><span>Apprentissage automatique</span><span>MATLAB/Simulink</span><span>Cryptographie</span></p>
+    <div class="detail-in">
+      <div>
+        <h2>À propos du projet</h2>
+        <div class="about"><p>CabinGuard-ADI surveille <b>l'incapacité soudaine du conducteur</b>. Une caméra sur la colonne de direction, un capteur de mouvement dans l'appui-tête et des capteurs ESP32 dans le siège et le volant donnent chacun leur propre indice sur l'état du conducteur.</p><p>Aucun capteur ne peut déclencher seul une manœuvre : deux d'entre eux doivent être d'accord pendant 2 secondes. Le système alerte alors le conducteur, freine et arrête la voiture, avec une <b>commande CAN que la passerelle n'accepte que si elle est authentifiée</b>. Il envoie aussi un message chiffré au centre d'urgence.</p><p>Il a détecté <b>79 évanouissements sur 80</b>, avec 0 faux arrêt en 22,2 h de données de conduite, et réussi les 140 tests de pannes et d'attaques. Cette évaluation utilisait des jeux de données publics, avec certains canaux de capteurs modélisés.</p><p>Sur le banc, la passerelle <b>a rejeté les 265 trames d'attaque envoyées sur un vrai bus CAN</b>. Avec un acteur, le système a détecté 5 évanouissements simulés sur 6 et 4 crises simulées sur 5. Il n'a pas été testé dans un véhicule.</p></div>
+        <div class="actions"><a class="btn solid" href="https://baha-eddine-hammou.github.io/Cabin_Guard_TSYP14/" target="_blank" rel="noopener">Démo en ligne</a><a class="btn" href="https://github.com/baha-eddine-hammou/Cabin_Guard_TSYP14" target="_blank" rel="noopener">Code source</a></div>
+      </div>
+      <aside class="card glance" aria-label="L'essentiel">
+        <ul><li><strong>79/80</strong><span>évanouissements détectés</span></li><li><strong>0</strong><span>faux arrêt en 22,2 h de données de conduite</span></li><li><strong>140/140</strong><span>tests de pannes et d'attaques réussis</span></li></ul>
+        <p><span class="meta">Mon rôle</span><br><b>Chef de projet</b></p>
+        <p class="meta">Prix</p><a class="won" href="../award/tsyp14.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3e place, Challenge CABINGUARD-ADI, TSYP 14</span></a>
+      </aside>
+    </div>
+  </article>
+
+  <section class="wrap reveal">
+    <h2>Projets similaires</h2>
+    <p class="sub">Ils pourraient aussi vous intéresser.</p>
+    <div class="grid2">
+      <article class="card pcard" data-cat="AI Embedded" data-text="ia embarquée sur stm32 réduire un modèle de langage jusqu&#x27;à ce qu&#x27;il tienne sur un microcontrôleur qui lit la température et donne un conseil. stm32 tensorflow lite stm32cube.ai python quantification distillation ia embarqué edge ai on stm32 shrinking a language model until it fits on a microcontroller that reads the temperature and gives advice. stm32 tensorflow lite stm32cube.ai python quantization distillation ai embedded">
+        <span class="shot"><img src="../../assets/diagrams/fr/edge-ai-stm32.svg" alt="Schéma du système d'IA embarquée sur STM32" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/edge-ai-stm32.html">IA embarquée sur STM32</a></h3></div>
+          <p class="clamp">Réduire un modèle de langage jusqu'à ce qu'il tienne sur un microcontrôleur qui lit la température et donne un conseil.</p>
+          <p class="tags"><span>STM32</span><span>TensorFlow Lite</span><span>STM32Cube.AI</span><span>Python</span><span>Quantification</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="AI Embedded" data-text="dépistage des maladies cardiaques un modèle d&#x27;apprentissage automatique qui signale une maladie cardiaque probable, avec le schéma électronique d&#x27;un appareil pour prendre les mesures. python xgboost scikit-learn esp32 conception de pcb ia embarqué heart disease screening a machine learning model that flags likely heart disease, paired with the schematic of a device to take the measurements. python xgboost scikit-learn esp32 pcb design ai embedded">
+        <span class="shot"><img src="../../assets/diagrams/fr/heart-screening.svg" alt="Schéma du système de dépistage des maladies cardiaques" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/heart-screening.html">Dépistage des maladies cardiaques</a></h3></div>
+          <p class="clamp">Un modèle d'apprentissage automatique qui signale une maladie cardiaque probable, avec le schéma électronique d'un appareil pour prendre les mesures.</p>
+          <p class="tags"><span>Python</span><span>XGBoost</span><span>scikit-learn</span><span>ESP32</span><span>Conception de PCB</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">L'e-mail est le meilleur moyen de me joindre.</p>
+    <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copier l'adresse e-mail"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copier le numéro de téléphone"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="meta also">Vous pouvez aussi me retrouver ici</p>
+    <p class="social">
+      <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+    </p>
+    <p class="copy">© 2026 Baha eddine Hammou</p>
+    <p id="status" class="sr" role="status"></p>
+  </div>
+</footer>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Haut de page</span></a>
+<script src="../../script.js"></script>
+</body>
+</html>

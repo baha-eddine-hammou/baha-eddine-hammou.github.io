@@ -13,11 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://baha-eddine-hammou.github.io/project/network-coverage.html">
 <meta property="og:url" content="https://baha-eddine-hammou.github.io/project/network-coverage.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/project/network-coverage.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/project/network-coverage.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/project/network-coverage.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" href="../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -25,16 +26,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="flow" aria-hidden="true"></canvas>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
     <nav id="links" aria-label="Main">
       <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
       <a href="../projects.html" aria-current=page>Projects</a>
-      <a href="../highlights.html">Highlights</a>
+      <a href="../highlights.html">Honors &amp; Awards</a>
       <a href="../skills.html">Skills</a>
       <a href="../contact.html">Contact</a>
+      <a class="lang" href="../fr/project/network-coverage.html" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
     </nav>
   </div>
 </header>
@@ -49,9 +52,18 @@
       
     </div>
     <p class="tags"><span>Python</span><span>QGIS</span><span>pandas</span><span>Mapping</span></p>
-    <h2>About the project</h2>
-    <div class="about"><p>During my internship at Get Wireless I <b>automated the analysis of mobile coverage quality</b>, using only open-source tools.</p><p>One script converts the raw Excel measurements, a second builds the base map of Tunisia in QGIS, and a third places every measurement on it. Each point is coloured by comparing its signal level with a threshold.</p><p>The result is a map and report that show <b>where coverage is good and where it is not</b>.</p></div>
-    <div class="actions"><a class="btn solid" href="https://github.com/baha-eddine-hammou/Automating-the-analysis-of-mobile-network-coverage-quality-with-Python-and-QGIS" target="_blank" rel="noopener">Source code</a></div>
+    <div class="detail-in">
+      <div>
+        <h2>About the project</h2>
+        <div class="about"><p>During my internship at Get Wireless I <b>automated the analysis of mobile coverage quality</b>, using only open-source tools.</p><p>One script converts the raw Excel measurements, a second builds the base map of Tunisia in QGIS, and a third places every measurement on it. Each point is coloured by comparing its signal level with a threshold.</p><p>The result is a map and report that show <b>where coverage is good and where it is not</b>.</p></div>
+        <div class="actions"><a class="btn solid" href="https://github.com/baha-eddine-hammou/Automating-the-analysis-of-mobile-network-coverage-quality-with-Python-and-QGIS" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+      <aside class="card glance" aria-label="Key facts">
+        <ul><li><strong>3</strong><span>Python scripts, from Excel to map</span></li><li><strong>100%</strong><span>open-source tools</span></li></ul>
+        <p><span class="meta">My role</span><br><b>Engineering intern</b></p>
+        
+      </aside>
+    </div>
   </article>
 
   <section class="wrap reveal">
@@ -59,7 +71,7 @@
     <p class="sub">You might also be interested in these.</p>
     <div class="grid2">
       <article class="card pcard" data-cat="AI Software" data-text="cx pulse an app for telecom operators that shows which customers may leave, why they will call, and which network sites to fix first. python xgboost lightgbm catboost fastapi scikit-learn duckdb pandas leaflet aws ai software">
-        <span class="shot"><img src="../assets/projects/cx-pulse/1.webp" alt="CX Pulse title card with its map and customer screens, using invented demo data" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="../assets/thumbs/projects-cx-pulse-1.webp" alt="CX Pulse title card with its map and customer screens, using invented demo data" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h3><a href="../project/cx-pulse.html">CX Pulse</a></h3><span class="badge">Featured</span></div>
           <p class="clamp">An app for telecom operators that shows which customers may leave, why they will call, and which network sites to fix first.</p>
@@ -68,7 +80,7 @@
         </div>
       </article>
       <article class="card pcard" data-cat="Software" data-text="life saver chatbot a hackathon prototype of a chatbot that warns people about dangerous weather and guides them to help. typescript hexabot weather api docker software">
-        <span class="shot"><img src="../assets/figures/life-saver-workflow.webp" alt="Life Saver conversation flow in the Hexabot visual editor" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="../assets/thumbs/figures-life-saver-workflow.webp" alt="Life Saver conversation flow in the Hexabot visual editor" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h3><a href="../project/life-saver.html">Life Saver Chatbot</a></h3></div>
           <p class="clamp">A hackathon prototype of a chatbot that warns people about dangerous weather and guides them to help.</p>
@@ -76,14 +88,6 @@
           <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="wrap reveal">
-    <div class="cta">
-      <h2>Have a project in <span class="name">mind?</span></h2>
-      <p>I am open to research collaborations, engineering roles and IEEE initiatives.</p>
-      <a class="btn solid" href="../contact.html">Contact me</a>
     </div>
   </section>
 </main>
@@ -103,7 +107,7 @@
     <p id="status" class="sr" role="status"></p>
   </div>
 </footer>
-<a class="totop" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
 <script src="../script.js"></script>
 </body>
 </html>

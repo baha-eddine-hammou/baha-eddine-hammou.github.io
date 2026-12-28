@@ -13,11 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://baha-eddine-hammou.github.io/projects.html">
 <meta property="og:url" content="https://baha-eddine-hammou.github.io/projects.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/projects.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/projects.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/projects.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -25,16 +26,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="flow" aria-hidden="true"></canvas>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
     <nav id="links" aria-label="Main">
       <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
       <a href="projects.html" aria-current=page>Projects</a>
-      <a href="highlights.html">Highlights</a>
+      <a href="highlights.html">Honors &amp; Awards</a>
       <a href="skills.html">Skills</a>
       <a href="contact.html">Contact</a>
+      <a class="lang" href="fr/projects.html" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
     </nav>
   </div>
 </header>
@@ -50,7 +53,7 @@
     <div class="bar"><h2 class="count">All projects (<span>11</span>)</h2><div class="filters" role="group" aria-label="Filter projects"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Embedded" aria-pressed="false">Embedded</button><button data-filter="IoT" aria-pressed="false">IoT</button><button data-filter="AI" aria-pressed="false">AI</button><button data-filter="Software" aria-pressed="false">Software</button></div></div>
     <div class="grid2">
       <article class="card pcard" data-cat="IoT AI" data-text="hydrofirma a smart hydroponic farm: esp32 units measure and control each room, and report to a raspberry pi hub over long-range lora radio. esp32 raspberry pi lora mqtt node-red c++ computer vision iot ai">
-        <span class="shot"><img src="assets/projects/hydrofirma/1.jpg" alt="Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="assets/thumbs/projects-hydrofirma-1.webp" alt="Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h2><a href="project/hydrofirma.html">Hydrofirma</a></h2><span class="badge">Featured</span></div>
           <p class="clamp">A smart hydroponic farm: ESP32 units measure and control each room, and report to a Raspberry Pi hub over long-range LoRa radio.</p>
@@ -59,7 +62,7 @@
         </div>
       </article>
       <article class="card pcard" data-cat="AI Embedded" data-text="cabinguard-adi an in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated can commands. python esp32 can sensor fusion machine learning matlab/simulink cryptography ai embedded">
-        <span class="shot"><img src="assets/projects/cabinguard/1.jpg" alt="3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="assets/thumbs/projects-cabinguard-1.webp" alt="3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h2><a href="project/cabinguard.html">CabinGuard-ADI</a></h2><span class="badge">Featured</span></div>
           <p class="clamp">An in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated CAN commands.</p>
@@ -68,7 +71,7 @@
         </div>
       </article>
       <article class="card pcard" data-cat="IoT Embedded" data-text="lumilearn a solar-powered learning hub that serves lessons over local wi-fi to a rural school with no grid power or internet. raspberry pi wi-fi hotspot solar power offline first iot embedded">
-        <span class="shot"><img src="assets/projects/lumilearn/1.jpg" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="assets/thumbs/projects-lumilearn-1.webp" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h2><a href="project/lumilearn.html">LumiLearn</a></h2><span class="badge">Featured</span></div>
           <p class="clamp">A solar-powered learning hub that serves lessons over local Wi-Fi to a rural school with no grid power or internet.</p>
@@ -77,7 +80,7 @@
         </div>
       </article>
       <article class="card pcard" data-cat="AI Software" data-text="cx pulse an app for telecom operators that shows which customers may leave, why they will call, and which network sites to fix first. python xgboost lightgbm catboost fastapi scikit-learn duckdb pandas leaflet aws ai software">
-        <span class="shot"><img src="assets/projects/cx-pulse/1.webp" alt="CX Pulse title card with its map and customer screens, using invented demo data" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="assets/thumbs/projects-cx-pulse-1.webp" alt="CX Pulse title card with its map and customer screens, using invented demo data" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h2><a href="project/cx-pulse.html">CX Pulse</a></h2><span class="badge">Featured</span></div>
           <p class="clamp">An app for telecom operators that shows which customers may leave, why they will call, and which network sites to fix first.</p>
@@ -95,7 +98,7 @@
         </div>
       </article>
       <article class="card pcard" data-cat="Embedded IoT" data-text="ball balancing table a table that tilts itself to keep a ball in place, using a camera, a raspberry pi, an stm32 and two servomotors. matlab simulink pid control stm32 raspberry pi opencv thingspeak embedded iot">
-        <span class="shot"><img src="assets/projects/ball-balancing-table/1.jpg" alt="The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="assets/thumbs/projects-ball-balancing-table-1.webp" alt="The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h2><a href="project/ball-balancing-table.html">Ball Balancing Table</a></h2></div>
           <p class="clamp">A table that tilts itself to keep a ball in place, using a camera, a Raspberry Pi, an STM32 and two servomotors.</p>
@@ -113,7 +116,7 @@
         </div>
       </article>
       <article class="card pcard" data-cat="Software" data-text="life saver chatbot a hackathon prototype of a chatbot that warns people about dangerous weather and guides them to help. typescript hexabot weather api docker software">
-        <span class="shot"><img src="assets/figures/life-saver-workflow.webp" alt="Life Saver conversation flow in the Hexabot visual editor" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="assets/thumbs/figures-life-saver-workflow.webp" alt="Life Saver conversation flow in the Hexabot visual editor" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h2><a href="project/life-saver.html">Life Saver Chatbot</a></h2></div>
           <p class="clamp">A hackathon prototype of a chatbot that warns people about dangerous weather and guides them to help.</p>
@@ -131,7 +134,7 @@
         </div>
       </article>
       <article class="card pcard" data-cat="Embedded IoT" data-text="fan controller and robot a fan controller passes its readings over bluetooth to a four-motor robot, which relays them to the cloud. embedded c stm32 pwm bluetooth esp8266 usart exti thingspeak embedded iot">
-        <span class="shot"><img src="assets/projects/fan-robot/1.jpg" alt="The fan controller: three fans, two red motor driver boards and a breadboard with potentiometers" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="assets/thumbs/projects-fan-robot-1.webp" alt="The fan controller: three fans, two red motor driver boards and a breadboard with potentiometers" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h2><a href="project/fan-robot.html">Fan Controller and Robot</a></h2></div>
           <p class="clamp">A fan controller passes its readings over Bluetooth to a four-motor robot, which relays them to the cloud.</p>
@@ -151,14 +154,6 @@
     </div>
     <p class="none" hidden>No project matches. Try another word or choose All.</p>
   </section>
-
-  <section class="wrap reveal">
-    <div class="cta">
-      <h2>Have a project in <span class="name">mind?</span></h2>
-      <p>I am open to research collaborations, engineering roles and IEEE initiatives.</p>
-      <a class="btn solid" href="contact.html">Contact me</a>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -176,7 +171,7 @@
     <p id="status" class="sr" role="status"></p>
   </div>
 </footer>
-<a class="totop" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
 <script src="script.js"></script>
 </body>
 </html>

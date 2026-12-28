@@ -13,11 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://baha-eddine-hammou.github.io/skills.html">
 <meta property="og:url" content="https://baha-eddine-hammou.github.io/skills.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/skills.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/skills.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/skills.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -25,49 +26,43 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="flow" aria-hidden="true"></canvas>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
     <nav id="links" aria-label="Main">
       <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
       <a href="projects.html">Projects</a>
-      <a href="highlights.html">Highlights</a>
+      <a href="highlights.html">Honors &amp; Awards</a>
       <a href="skills.html" aria-current=page>Skills</a>
       <a href="contact.html">Contact</a>
+      <a class="lang" href="fr/skills.html" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
   <section class="wrap title-block">
-    <h1 class="title">My Skills</h1>
-    <p class="tagline">From bare-metal firmware to robot control.</p>
+    <h1 class="title">Certificates</h1>
+    <p class="tagline">Formal credentials in AI, deep learning and English.</p>
   </section>
 
-  <section class="wrap skillset" aria-label="Skill list">
-    <h3>Programming</h3>
-    <ul class="tiles"><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/c.svg)" aria-hidden="true"></i><span>C</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/cplusplus.svg)" aria-hidden="true"></i><span>C++</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/python.svg)" aria-hidden="true"></i><span>Python</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/matlab/matlab-plain.svg)" aria-hidden="true"></i><span>MATLAB / Simulink</span></li><li><i class="ph ph-wave-square" aria-hidden="true"></i><span>VHDL</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/arm.svg)" aria-hidden="true"></i><span>ARM Assembly</span></li></ul>
-    <h3>Embedded and Tools</h3>
-    <ul class="tiles"><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/stmicroelectronics.svg)" aria-hidden="true"></i><span>STM32 / CubeMX</span></li><li><i class="ph ph-timer" aria-hidden="true"></i><span>FreeRTOS</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/espressif.svg)" aria-hidden="true"></i><span>ESP32</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/raspberrypi.svg)" aria-hidden="true"></i><span>Raspberry Pi</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/ros.svg)" aria-hidden="true"></i><span>ROS 2</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/kicad.svg)" aria-hidden="true"></i><span>KiCad</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/labview.svg)" aria-hidden="true"></i><span>LabVIEW</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/git.svg)" aria-hidden="true"></i><span>Git</span></li></ul>
-    <h3>Protocols</h3>
-    <ul class="tiles"><li><i class="ph ph-car-profile" aria-hidden="true"></i><span>CAN</span></li><li><i class="ph ph-tree-structure" aria-hidden="true"></i><span>I2C</span></li><li><i class="ph ph-arrows-left-right" aria-hidden="true"></i><span>SPI</span></li><li><i class="ph ph-plugs-connected" aria-hidden="true"></i><span>UART</span></li><li><i class="ph ph-broadcast" aria-hidden="true"></i><span>LoRa</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/mqtt.svg)" aria-hidden="true"></i><span>MQTT</span></li><li><i class="logo-i" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/bluetooth.svg)" aria-hidden="true"></i><span>Bluetooth</span></li><li><i class="ph ph-wifi-high" aria-hidden="true"></i><span>Wi-Fi</span></li></ul>
-    <h3>Languages</h3>
-    <ul class="tiles"><li><strong>English</strong><span>C1</span></li><li><strong>French</strong><span>Bilingual</span></li><li><strong>Arabic</strong><span>Native</span></li></ul>
-  </section>
-
-  <section class="wrap">
-    <h2>Certificates</h2>
-    <p class="sub">Formal credentials in AI, deep learning and English.</p>
+  <section class="wrap" aria-label="Certificates">
     <ul class="certs"><li class="card"><img src="assets/logos/toeic.png" alt=""><b>TOEIC, C1 Level</b><span class="meta">English proficiency</span></li><li class="card"><img src="assets/logos/nvidia.svg" alt=""><b>Fundamentals of Deep Learning</b><span class="meta">NVIDIA</span></li><li class="card"><img src="assets/logos/microsoft.svg" alt=""><b>Azure AI Fundamentals</b><span class="meta">Microsoft</span></li></ul>
   </section>
 
-  <section class="wrap reveal">
-    <div class="cta">
-      <h2>Have a project in <span class="name">mind?</span></h2>
-      <p>I am open to research collaborations, engineering roles and IEEE initiatives.</p>
-      <a class="btn solid" href="contact.html">Contact me</a>
-    </div>
+  <section class="wrap skillset">
+    <h2>My Skills</h2>
+    <p class="tagline">From bare-metal firmware to robot control.</p>
+    <h3>Programming</h3>
+    <ul class="tiles"><li><i class="logo-i" style="--i:url(assets/icons/c.svg)" aria-hidden="true"></i><span>C</span></li><li><i class="logo-i" style="--i:url(assets/icons/cplusplus.svg)" aria-hidden="true"></i><span>C++</span></li><li><i class="logo-i" style="--i:url(assets/icons/python.svg)" aria-hidden="true"></i><span>Python</span></li><li><i class="logo-i" style="--i:url(assets/icons/matlab.svg)" aria-hidden="true"></i><span>MATLAB / Simulink</span></li><li><i class="ph ph-wave-square" aria-hidden="true"></i><span>VHDL</span></li><li><i class="logo-i" style="--i:url(assets/icons/arm.svg)" aria-hidden="true"></i><span>ARM Assembly</span></li></ul>
+    <h3>Embedded and Tools</h3>
+    <ul class="tiles"><li><i class="logo-i" style="--i:url(assets/icons/stmicroelectronics.svg)" aria-hidden="true"></i><span>STM32 / CubeMX</span></li><li><i class="ph ph-timer" aria-hidden="true"></i><span>FreeRTOS</span></li><li><i class="logo-i" style="--i:url(assets/icons/espressif.svg)" aria-hidden="true"></i><span>ESP32</span></li><li><i class="logo-i" style="--i:url(assets/icons/raspberrypi.svg)" aria-hidden="true"></i><span>Raspberry Pi</span></li><li><i class="logo-i" style="--i:url(assets/icons/ros.svg)" aria-hidden="true"></i><span>ROS 2</span></li><li><i class="logo-i" style="--i:url(assets/icons/kicad.svg)" aria-hidden="true"></i><span>KiCad</span></li><li><i class="logo-i" style="--i:url(assets/icons/labview.svg)" aria-hidden="true"></i><span>LabVIEW</span></li><li><i class="logo-i" style="--i:url(assets/icons/git.svg)" aria-hidden="true"></i><span>Git</span></li></ul>
+    <h3>Protocols</h3>
+    <ul class="tiles"><li><i class="ph ph-car-profile" aria-hidden="true"></i><span>CAN</span></li><li><i class="ph ph-tree-structure" aria-hidden="true"></i><span>I2C</span></li><li><i class="ph ph-arrows-left-right" aria-hidden="true"></i><span>SPI</span></li><li><i class="ph ph-plugs-connected" aria-hidden="true"></i><span>UART</span></li><li><i class="ph ph-broadcast" aria-hidden="true"></i><span>LoRa</span></li><li><i class="logo-i" style="--i:url(assets/icons/mqtt.svg)" aria-hidden="true"></i><span>MQTT</span></li><li><i class="logo-i" style="--i:url(assets/icons/bluetooth.svg)" aria-hidden="true"></i><span>Bluetooth</span></li><li><i class="ph ph-wifi-high" aria-hidden="true"></i><span>Wi-Fi</span></li></ul>
+    <h3>Languages</h3>
+    <ul class="tiles"><li><strong>English</strong><span>C1</span></li><li><strong>French</strong><span>Bilingual</span></li><li><strong>Arabic</strong><span>Native</span></li></ul>
   </section>
 </main>
 
@@ -86,7 +81,7 @@
     <p id="status" class="sr" role="status"></p>
   </div>
 </footer>
-<a class="totop" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
 <script src="script.js"></script>
 </body>
 </html>

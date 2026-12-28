@@ -13,11 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://baha-eddine-hammou.github.io/project/hydrofirma.html">
 <meta property="og:url" content="https://baha-eddine-hammou.github.io/project/hydrofirma.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/project/hydrofirma.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/project/hydrofirma.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/project/hydrofirma.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" href="../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -25,16 +26,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="flow" aria-hidden="true"></canvas>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
     <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
     <nav id="links" aria-label="Main">
       <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
       <a href="../projects.html" aria-current=page>Projects</a>
-      <a href="../highlights.html">Highlights</a>
+      <a href="../highlights.html">Honors &amp; Awards</a>
       <a href="../skills.html">Skills</a>
       <a href="../contact.html">Contact</a>
+      <a class="lang" href="../fr/project/hydrofirma.html" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
     </nav>
   </div>
 </header>
@@ -46,12 +49,21 @@
     <p class="meta">Orange Digital Center, 2025</p>
     <div class="gallery">
       <div class="stage"><span class="view"><img src="../assets/projects/hydrofirma/1.jpg" alt="Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid"></span><span class="view" hidden><img src="../assets/diagrams/hydrofirma.svg" alt="System diagram of Hydrofirma" loading=lazy></span><span class="view" hidden><img src="../assets/figures/hydrofirma-logo.webp" alt="Hydrofirma logo, a seedling growing in a drop of water" loading=lazy></span></div>
-      <div class="thumbs"><button data-view="0" aria-label="Show: Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid" aria-current=true><img src="../assets/projects/hydrofirma/1.jpg" alt=""></button><button data-view="1" aria-label="Show: System diagram of Hydrofirma"><img src="../assets/diagrams/hydrofirma.svg" alt=""></button><button data-view="2" aria-label="Show: Hydrofirma logo, a seedling growing in a drop of water"><img src="../assets/figures/hydrofirma-logo.webp" alt=""></button></div>
+      <div class="thumbs"><button data-view="0" aria-label="Show: Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid" aria-current=true><img src="../assets/thumbs/projects-hydrofirma-1.webp" alt=""></button><button data-view="1" aria-label="Show: System diagram of Hydrofirma"><img src="../assets/diagrams/hydrofirma.svg" alt=""></button><button data-view="2" aria-label="Show: Hydrofirma logo, a seedling growing in a drop of water"><img src="../assets/thumbs/figures-hydrofirma-logo.webp" alt=""></button></div>
     </div>
     <p class="tags"><span>ESP32</span><span>Raspberry Pi</span><span>LoRa</span><span>MQTT</span><span>Node-RED</span><span>C++</span><span>Computer vision</span></p>
-    <h2>About the project</h2>
-    <div class="about"><p>Hydrofirma began as my <b>end-of-studies project at Orange Digital Center</b>. Farms in dry, remote areas often have no reliable internet, so the design does not depend on it.</p><p>ESP32 room units read and calibrate the sensors and run in manual or automatic mode, scheduled with TaskScheduler. They talk to a Raspberry Pi hub over <b>LoRa P2P</b>. The hub passes the data to a Node-RED dashboard over MQTT and logs it to CSV.</p><p>I then founded the startup Hydrofirma and lead its team of seven. It placed <b>3rd at the IEEE R8 SYP Hackathon, Orange's Challenge PFE 2025 and the TSYP 13 P2E Challenge</b>. The competition version adds an optional camera module that checks leaves for early signs of disease.</p></div>
-    <div class="actions"><a class="btn solid" href="https://hydrofirma-launchpad.vercel.app/" target="_blank" rel="noopener">Visit website</a><a class="btn" href="https://github.com/baha-eddine-hammou/P2E-Challenge-TSYP-13" target="_blank" rel="noopener">Source code</a></div>
+    <div class="detail-in">
+      <div>
+        <h2>About the project</h2>
+        <div class="about"><p>Hydrofirma began as my <b>end-of-studies project at Orange Digital Center</b>. Farms in dry, remote areas often have no reliable internet, so the design does not depend on it.</p><p>ESP32 room units read and calibrate the sensors and run in manual or automatic mode, scheduled with TaskScheduler. They talk to a Raspberry Pi hub over <b>LoRa P2P</b>. The hub passes the data to a Node-RED dashboard over MQTT and logs it to CSV.</p><p>I then founded the startup Hydrofirma and lead its team of seven. It placed <b>3rd at the IEEE R8 SYP Hackathon, Orange's Challenge PFE 2025 and the TSYP 13 P2E Challenge</b>. The competition version adds an optional camera module that checks leaves for early signs of disease.</p></div>
+        <div class="actions"><a class="btn solid" href="https://hydrofirma-launchpad.vercel.app/" target="_blank" rel="noopener">Visit website</a><a class="btn" href="https://github.com/baha-eddine-hammou/P2E-Challenge-TSYP-13" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+      <aside class="card glance" aria-label="Key facts">
+        <ul><li><strong>3</strong><span>third places won</span></li><li><strong>7</strong><span>people on the team</span></li><li><strong>0</strong><span>internet needed on the farm</span></li></ul>
+        <p><span class="meta">My role</span><br><b>Founder and team lead</b></p>
+        <p class="meta">Awards</p><a class="won" href="../award/syp-hackathon.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3rd Place, IEEE R8 SYP Hackathon</span></a><a class="won" href="../award/orange-pfe.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3rd Place, Orange&#x27;s Challenge PFE</span></a><a class="won" href="../award/tsyp-p2e.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3rd Place, TSYP 13 P2E Challenge</span></a>
+      </aside>
+    </div>
   </article>
 
   <section class="wrap reveal">
@@ -59,7 +71,7 @@
     <p class="sub">You might also be interested in these.</p>
     <div class="grid2">
       <article class="card pcard" data-cat="AI Embedded" data-text="cabinguard-adi an in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated can commands. python esp32 can sensor fusion machine learning matlab/simulink cryptography ai embedded">
-        <span class="shot"><img src="../assets/projects/cabinguard/1.jpg" alt="3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="../assets/thumbs/projects-cabinguard-1.webp" alt="3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h3><a href="../project/cabinguard.html">CabinGuard-ADI</a></h3><span class="badge">Featured</span></div>
           <p class="clamp">An in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated CAN commands.</p>
@@ -68,7 +80,7 @@
         </div>
       </article>
       <article class="card pcard" data-cat="IoT Embedded" data-text="lumilearn a solar-powered learning hub that serves lessons over local wi-fi to a rural school with no grid power or internet. raspberry pi wi-fi hotspot solar power offline first iot embedded">
-        <span class="shot"><img src="../assets/projects/lumilearn/1.jpg" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" width="1200" height="750" loading=lazy></span>
+        <span class="shot"><img src="../assets/thumbs/projects-lumilearn-1.webp" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h3><a href="../project/lumilearn.html">LumiLearn</a></h3><span class="badge">Featured</span></div>
           <p class="clamp">A solar-powered learning hub that serves lessons over local Wi-Fi to a rural school with no grid power or internet.</p>
@@ -76,14 +88,6 @@
           <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section class="wrap reveal">
-    <div class="cta">
-      <h2>Have a project in <span class="name">mind?</span></h2>
-      <p>I am open to research collaborations, engineering roles and IEEE initiatives.</p>
-      <a class="btn solid" href="../contact.html">Contact me</a>
     </div>
   </section>
 </main>
@@ -103,7 +107,7 @@
     <p id="status" class="sr" role="status"></p>
   </div>
 </footer>
-<a class="totop" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
 <script src="../script.js"></script>
 </body>
 </html>

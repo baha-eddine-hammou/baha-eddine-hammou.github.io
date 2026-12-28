@@ -1,5 +1,6 @@
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
+const french = document.documentElement.lang === 'fr', say = (en, fr) => french ? fr : en;
 
 /* Mobile menu */
 const menu = $('.menu'), links = $('#links');
@@ -8,7 +9,7 @@ menu.onclick = () => setMenu(!links.classList.contains('open'));
 links.onclick = e => { if (e.target.closest('a')) setMenu(false); };
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-/* Search and filters (projects and highlights) */
+/* Search and filters (projects, honors and awards) */
 const list = $('.filterable');
 if (list) {
   const items = [...list.querySelectorAll('[data-cat]')], box = list.querySelector('.search input');
@@ -44,6 +45,21 @@ thumbs.forEach((b, i) => b.onclick = () => {
   thumbs.forEach(t => t === b ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
 });
 
+/* Click a photo or diagram to see it full screen */
+const pics = [...document.querySelectorAll('.view img, .award-pic img, .fig img')];
+if (pics.length) {
+  const box = document.createElement('dialog');
+  box.setAttribute('aria-label', say('Full-size picture', 'Image en plein écran'));
+  box.innerHTML = '<img alt=""><button><i class="ph ph-x" aria-hidden="true"></i></button>';
+  box.lastChild.setAttribute('aria-label', say('Close', 'Fermer'));
+  document.body.append(box); box.onclick = () => box.close();
+  pics.forEach(p => {
+    const open = () => { box.firstChild.src = p.src; box.firstChild.alt = p.alt; box.showModal(); };
+    p.classList.add('zoom'); p.tabIndex = 0; p.setAttribute('role', 'button'); p.setAttribute('aria-label', `${say('Enlarge:', 'Agrandir\u00a0:')} ${p.alt}`);
+    p.onclick = open; p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+  });
+}
+
 /* Contact form: composes an email, nothing is sent to a server */
 const form = $('#form');
 if (form) form.onsubmit = e => {
@@ -52,8 +68,20 @@ if (form) form.onsubmit = e => {
   location.href = `mailto:${form.dataset.to}?subject=${q(d.get('subject'))}&body=${q(`${d.get('message')}\n\n${d.get('name')}\n${d.get('email')}`)}`;
 };
 
-/* Back to top appears once the first section is out of view */
-new IntersectionObserver(([e]) => $('.totop').classList.toggle('on', !e.isIntersecting)).observe($('main').firstElementChild);
+if (form) $('#copy-msg').onclick = async e => {
+  if (!form.reportValidity()) return;
+  const d = new FormData(form), b = e.currentTarget;
+  try { await navigator.clipboard.writeText(`${d.get('subject')}\n\n${d.get('message')}\n\n${d.get('name')}\n${d.get('email')}`); b.textContent = say('Copied', 'Copié'); }
+  catch { b.textContent = say('Copy failed', 'Échec de la copie'); }
+  $('#status').textContent = b.textContent;
+  setTimeout(() => { b.textContent = say('Copy message', 'Copier le message'); $('#status').textContent = ''; }, 1800);
+};
+
+/* Back to top appears after a short scroll, on every page */
+const mark = document.createElement('div');
+mark.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:300px;pointer-events:none';
+document.body.append(mark);
+new IntersectionObserver(([e]) => $('.totop').classList.toggle('on', !e.isIntersecting)).observe(mark);
 
 /* Reveal on scroll */
 const seen = new IntersectionObserver(es => es.forEach(e => {
@@ -66,8 +94,8 @@ document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
   const icon = b.firstElementChild;
   try {
     await navigator.clipboard.writeText(b.dataset.copy);
-    icon.className = 'ph ph-check'; $('#status').textContent = 'Copied';
-  } catch { $('#status').textContent = 'Copy failed'; icon.className = 'ph ph-x'; }
+    icon.className = 'ph ph-check'; $('#status').textContent = say('Copied', 'Copié');
+  } catch { $('#status').textContent = say('Copy failed', 'Échec de la copie'); icon.className = 'ph ph-x'; }
   setTimeout(() => { icon.className = 'ph ph-copy'; $('#status').textContent = ''; }, 1600);
 });
 
@@ -97,7 +125,7 @@ function drawFlow(dt) {
   g.clearRect(0, 0, w, h); g.strokeStyle = '#8fd0b0'; g.lineWidth = 1.2; g.lineJoin = g.lineCap = 'round';
   for (let i = 0; i < n; i++) {
     const p = lines[i]; if (dt) advance(p, dt);
-    g.globalAlpha = .26 * Math.min(1, p.age / 2, (p.life - p.age) / 2);
+    g.globalAlpha = .16 * Math.min(1, p.age / 2, (p.life - p.age) / 2);
     g.beginPath(); p.pts.forEach(q => g.lineTo(w / 2 + q[0] * k, h / 2 - q[1] * k)); g.stroke();
   }
 }
@@ -137,11 +165,11 @@ function drawSim() {
   const b = .1 * k; g.fillStyle = '#d5ddd8'; g.fillRect(-b * .5, -b * 1.25, b, b * .4); g.fillRect(-b * .5, b * .85, b, b * .4);
   g.fillStyle = '#7fc4a4'; g.beginPath(); g.arc(0, 0, b, 0, 7); g.fill();
   g.fillStyle = '#0a1411'; g.beginPath(); g.arc(b * .5, 0, b * .25, 0, 7); g.fill(); g.restore();
-  err.textContent = `Error ${(shown * 100).toFixed(1)} cm`;
+  err.textContent = say(`Error ${(shown * 100).toFixed(1)} cm`, `Erreur ${(shown * 100).toFixed(1).replace('.', ',')} cm`);
 }
 const run = secs => { for (let i = 0; i < secs * 60; i++) step(1 / 60); };
 if (simCv) comp.onclick = () => {
-  on = !on; comp.setAttribute('aria-pressed', on); comp.textContent = `Compensation: ${on ? 'on' : 'off'}`;
+  on = !on; comp.setAttribute('aria-pressed', on); comp.textContent = say(`Compensation: ${on ? 'on' : 'off'}`, `Compensation\u00a0: ${on ? 'activée' : 'désactivée'}`);
   if (still) { run(8); drawSim(); }
 };
 if (simCv) $('#push').oninput = e => { push = +e.target.value; if (still) { run(8); drawSim(); } };
@@ -151,11 +179,11 @@ if (simCv) run(6);
 resize(); new ResizeObserver(resize).observe(document.documentElement);
 
 if (!still) {
-  let visible = false, last = performance.now();
+  let visible = false, last = performance.now(), wait = 0;
   if (simCv) new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(simCv);
   requestAnimationFrame(function loop(now) {
     const dt = Math.min((now - last) / 1000, .05); last = now;
-    drawFlow(dt);
+    wait += dt; if (wait > .03) { drawFlow(wait); wait = 0; }  /* the slow background needs only 30 frames a second */
     if (visible) { const n = Math.max(1, Math.round(dt * 120)); for (let i = 0; i < n; i++) step(dt / n); drawSim(); }
     requestAnimationFrame(loop);
   });

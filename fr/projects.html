@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets | Baha eddine Hammou</title>
+<meta name="description" content="Projets de Baha eddine Hammou en systèmes embarqués, IoT, robotique et IA.">
+<meta name="theme-color" content="#0a1411">
+<meta property="og:title" content="Projets | Baha eddine Hammou">
+<meta property="og:description" content="Projets de Baha eddine Hammou en systèmes embarqués, IoT, robotique et IA.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://baha-eddine-hammou.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://baha-eddine-hammou.github.io/fr/projects.html">
+<meta property="og:url" content="https://baha-eddine-hammou.github.io/fr/projects.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/projects.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/projects.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/projects.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<canvas id="flow" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html" aria-label="Baha eddine Hammou, accueil">B<span>H</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <nav id="links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="research.html">Recherche</a>
+      <a href="projects.html" aria-current=page>Projets</a>
+      <a href="highlights.html">Prix et distinctions</a>
+      <a href="skills.html">Compétences</a>
+      <a href="contact.html">Contact</a>
+      <a class="lang" href="../projects.html" lang="en" hreflang="en" aria-label="EN, English version">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap title-block">
+    <h1 class="title">Mes projets</h1>
+    <p class="tagline">Systèmes embarqués, objets connectés et IA embarquée, du prototype de compétition à l'installation sur le terrain.</p>
+  </section>
+
+  <section class="wrap filterable" aria-label="Liste des projets">
+    <label class="search"><span class="sr">Rechercher un projet</span><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="Rechercher par nom ou par technologie" autocomplete="off"></label>
+    <div class="bar"><h2 class="count">Tous les projets (<span>11</span>)</h2><div class="filters" role="group" aria-label="Filtrer les projets"><button data-filter="All" aria-pressed="true">Tous</button><button data-filter="Embedded" aria-pressed="false">Embarqué</button><button data-filter="IoT" aria-pressed="false">IoT</button><button data-filter="AI" aria-pressed="false">IA</button><button data-filter="Software" aria-pressed="false">Logiciel</button></div></div>
+    <div class="grid2">
+      <article class="card pcard" data-cat="IoT AI" data-text="hydrofirma une ferme hydroponique intelligente : des unités esp32 mesurent et pilotent chaque salle, et communiquent avec un hub raspberry pi par radio lora longue portée. esp32 raspberry pi lora mqtt node-red c++ vision par ordinateur iot ia hydrofirma a smart hydroponic farm: esp32 units measure and control each room, and report to a raspberry pi hub over long-range lora radio. esp32 raspberry pi lora mqtt node-red c++ computer vision iot ai">
+        <span class="shot"><img src="../assets/thumbs/projects-hydrofirma-1.webp" alt="Prototype de l'unité de salle Hydrofirma : un boîtier blanc imprimé en 3D avec deux pompes en façade, une carte pH, un capteur à ultrasons et le câblage sous un couvercle transparent" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h2><a href="project/hydrofirma.html">Hydrofirma</a></h2><span class="badge">À la une</span></div>
+          <p class="clamp">Une ferme hydroponique intelligente : des unités ESP32 mesurent et pilotent chaque salle, et communiquent avec un hub Raspberry Pi par radio LoRa longue portée.</p>
+          <p class="tags"><span>ESP32</span><span>Raspberry Pi</span><span>LoRa</span><span>MQTT</span><span>Node-RED</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="AI Embedded" data-text="cabinguard-adi un système embarqué dans l&#x27;habitacle qui détecte un évanouissement ou une crise convulsive du conducteur, puis arrête la voiture en sécurité par des commandes can authentifiées. python esp32 can fusion de capteurs apprentissage automatique matlab/simulink cryptographie ia embarqué cabinguard-adi an in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated can commands. python esp32 can sensor fusion machine learning matlab/simulink cryptography ai embedded">
+        <span class="shot"><img src="../assets/thumbs/projects-cabinguard-1.webp" alt="Rendu 3D du banc CabinGuard : siège conducteur avec capteurs, volant, deux nœuds ESP32 sur un bus CAN, ordinateur et téléphone" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h2><a href="project/cabinguard.html">CabinGuard-ADI</a></h2><span class="badge">À la une</span></div>
+          <p class="clamp">Un système embarqué dans l'habitacle qui détecte un évanouissement ou une crise convulsive du conducteur, puis arrête la voiture en sécurité par des commandes CAN authentifiées.</p>
+          <p class="tags"><span>Python</span><span>ESP32</span><span>CAN</span><span>Fusion de capteurs</span><span>Apprentissage automatique</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="IoT Embedded" data-text="lumilearn un hub d&#x27;apprentissage solaire qui diffuse des leçons par wi-fi local dans une école rurale sans électricité ni internet. raspberry pi point d&#x27;accès wi-fi énergie solaire hors ligne iot embarqué lumilearn a solar-powered learning hub that serves lessons over local wi-fi to a rural school with no grid power or internet. raspberry pi wi-fi hotspot solar power offline first iot embedded">
+        <span class="shot"><img src="../assets/thumbs/projects-lumilearn-1.webp" alt="Page d'accueil du site LumiLearn, avec un message de bienvenue, une recherche et des liens vers des livres audio, des histoires, des cours, des quiz et des jeux" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h2><a href="project/lumilearn.html">LumiLearn</a></h2><span class="badge">À la une</span></div>
+          <p class="clamp">Un hub d'apprentissage solaire qui diffuse des leçons par Wi-Fi local dans une école rurale sans électricité ni internet.</p>
+          <p class="tags"><span>Raspberry Pi</span><span>Point d'accès Wi-Fi</span><span>Énergie solaire</span><span>Hors ligne</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="AI Software" data-text="cx pulse une application pour les opérateurs télécoms : quels clients risquent de partir, pourquoi ils vont appeler et quels sites réseau réparer en premier. python xgboost lightgbm catboost fastapi scikit-learn duckdb pandas leaflet aws ia logiciel cx pulse an app for telecom operators that shows which customers may leave, why they will call, and which network sites to fix first. python xgboost lightgbm catboost fastapi scikit-learn duckdb pandas leaflet aws ai software">
+        <span class="shot"><img src="../assets/thumbs/projects-cx-pulse-1.webp" alt="Écran titre de CX Pulse avec sa carte et sa vue client, sur des données de démonstration inventées" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h2><a href="project/cx-pulse.html">CX Pulse</a></h2><span class="badge">À la une</span></div>
+          <p class="clamp">Une application pour les opérateurs télécoms : quels clients risquent de partir, pourquoi ils vont appeler et quels sites réseau réparer en premier.</p>
+          <p class="tags"><span>Python</span><span>XGBoost</span><span>LightGBM</span><span>CatBoost</span><span>FastAPI</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="Embedded IoT" data-text="surveillance de véhicule par can trois nœuds stm32 partagent leurs mesures de tension et de température sur un bus can, puis les envoient vers le cloud par gsm. stm32 can gsm thingspeak basse consommation c embarqué embarqué iot vehicle monitoring over can three stm32 nodes share voltage and temperature readings over a can bus, then send them to the cloud over gsm. stm32 can gsm thingspeak low power embedded c embedded iot">
+        <span class="shot"><img src="../assets/diagrams/fr/can-monitoring.svg" alt="Schéma du système de surveillance de véhicule par CAN" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h2><a href="project/can-monitoring.html">Surveillance de véhicule par CAN</a></h2></div>
+          <p class="clamp">Trois nœuds STM32 partagent leurs mesures de tension et de température sur un bus CAN, puis les envoient vers le cloud par GSM.</p>
+          <p class="tags"><span>STM32</span><span>CAN</span><span>GSM</span><span>ThingSpeak</span><span>Basse consommation</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="Embedded IoT" data-text="table d&#x27;équilibrage de balle une table qui s&#x27;incline toute seule pour garder une balle en place, avec une caméra, un raspberry pi, un stm32 et deux servomoteurs. matlab simulink commande pid stm32 raspberry pi opencv thingspeak embarqué iot ball balancing table a table that tilts itself to keep a ball in place, using a camera, a raspberry pi, an stm32 and two servomotors. matlab simulink pid control stm32 raspberry pi opencv thingspeak embedded iot">
+        <span class="shot"><img src="../assets/thumbs/projects-ball-balancing-table-1.webp" alt="La table d'équilibrage terminée : une balle bleue sur un plateau blanc porté par un pivot central et deux servomoteurs, avec une caméra et un Raspberry Pi sur un cadre en aluminium" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h2><a href="project/ball-balancing-table.html">Table d'équilibrage de balle</a></h2></div>
+          <p class="clamp">Une table qui s'incline toute seule pour garder une balle en place, avec une caméra, un Raspberry Pi, un STM32 et deux servomoteurs.</p>
+          <p class="tags"><span>MATLAB</span><span>Simulink</span><span>Commande PID</span><span>STM32</span><span>Raspberry Pi</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="AI Embedded" data-text="ia embarquée sur stm32 réduire un modèle de langage jusqu&#x27;à ce qu&#x27;il tienne sur un microcontrôleur qui lit la température et donne un conseil. stm32 tensorflow lite stm32cube.ai python quantification distillation ia embarqué edge ai on stm32 shrinking a language model until it fits on a microcontroller that reads the temperature and gives advice. stm32 tensorflow lite stm32cube.ai python quantization distillation ai embedded">
+        <span class="shot"><img src="../assets/diagrams/fr/edge-ai-stm32.svg" alt="Schéma du système d'IA embarquée sur STM32" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h2><a href="project/edge-ai-stm32.html">IA embarquée sur STM32</a></h2></div>
+          <p class="clamp">Réduire un modèle de langage jusqu'à ce qu'il tienne sur un microcontrôleur qui lit la température et donne un conseil.</p>
+          <p class="tags"><span>STM32</span><span>TensorFlow Lite</span><span>STM32Cube.AI</span><span>Python</span><span>Quantification</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="Software" data-text="chatbot life saver un prototype de hackathon : un chatbot qui prévient d&#x27;une météo dangereuse et guide vers de l&#x27;aide. typescript hexabot api météo docker logiciel life saver chatbot a hackathon prototype of a chatbot that warns people about dangerous weather and guides them to help. typescript hexabot weather api docker software">
+        <span class="shot"><img src="../assets/thumbs/figures-life-saver-workflow.webp" alt="Le déroulé de la conversation Life Saver dans l'éditeur visuel Hexabot" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h2><a href="project/life-saver.html">Chatbot Life Saver</a></h2></div>
+          <p class="clamp">Un prototype de hackathon : un chatbot qui prévient d'une météo dangereuse et guide vers de l'aide.</p>
+          <p class="tags"><span>TypeScript</span><span>Hexabot</span><span>API météo</span><span>Docker</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="AI Embedded" data-text="dépistage des maladies cardiaques un modèle d&#x27;apprentissage automatique qui signale une maladie cardiaque probable, avec le schéma électronique d&#x27;un appareil pour prendre les mesures. python xgboost scikit-learn esp32 conception de pcb ia embarqué heart disease screening a machine learning model that flags likely heart disease, paired with the schematic of a device to take the measurements. python xgboost scikit-learn esp32 pcb design ai embedded">
+        <span class="shot"><img src="../assets/diagrams/fr/heart-screening.svg" alt="Schéma du système de dépistage des maladies cardiaques" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h2><a href="project/heart-screening.html">Dépistage des maladies cardiaques</a></h2></div>
+          <p class="clamp">Un modèle d'apprentissage automatique qui signale une maladie cardiaque probable, avec le schéma électronique d'un appareil pour prendre les mesures.</p>
+          <p class="tags"><span>Python</span><span>XGBoost</span><span>scikit-learn</span><span>ESP32</span><span>Conception de PCB</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="Embedded IoT" data-text="contrôleur de ventilateurs et robot un contrôleur de ventilateurs transmet ses mesures par bluetooth à un robot à quatre moteurs, qui les relaie vers le cloud. c embarqué stm32 pwm bluetooth esp8266 usart exti thingspeak embarqué iot fan controller and robot a fan controller passes its readings over bluetooth to a four-motor robot, which relays them to the cloud. embedded c stm32 pwm bluetooth esp8266 usart exti thingspeak embedded iot">
+        <span class="shot"><img src="../assets/thumbs/projects-fan-robot-1.webp" alt="Le contrôleur de ventilateurs : trois ventilateurs, deux cartes de commande moteur rouges et une plaque d'essai avec des potentiomètres" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h2><a href="project/fan-robot.html">Contrôleur de ventilateurs et robot</a></h2></div>
+          <p class="clamp">Un contrôleur de ventilateurs transmet ses mesures par Bluetooth à un robot à quatre moteurs, qui les relaie vers le cloud.</p>
+          <p class="tags"><span>C embarqué</span><span>STM32</span><span>PWM</span><span>Bluetooth</span><span>ESP8266</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="Software" data-text="couverture d&#x27;un réseau mobile des scripts python qui transforment des mesures de terrain en cartes de couverture colorées dans qgis. python qgis pandas cartographie logiciel mobile network coverage python scripts that turn field measurements into colour-coded coverage maps in qgis. python qgis pandas mapping software">
+        <span class="shot crop"><img src="../assets/figures/network-coverage-map.webp" alt="Carte routière avec des points de mesure, verts pour un bon signal et rouges pour un signal faible" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h2><a href="project/network-coverage.html">Couverture d'un réseau mobile</a></h2></div>
+          <p class="clamp">Des scripts Python qui transforment des mesures de terrain en cartes de couverture colorées dans QGIS.</p>
+          <p class="tags"><span>Python</span><span>QGIS</span><span>pandas</span><span>Cartographie</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
+    </div>
+    <p class="none" hidden>Aucun projet ne correspond. Essayez un autre mot ou choisissez Tous.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">L'e-mail est le meilleur moyen de me joindre.</p>
+    <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copier l'adresse e-mail"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copier le numéro de téléphone"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="meta also">Vous pouvez aussi me retrouver ici</p>
+    <p class="social">
+      <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+    </p>
+    <p class="copy">© 2026 Baha eddine Hammou</p>
+    <p id="status" class="sr" role="status"></p>
+  </div>
+</footer>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Haut de page</span></a>
+<script src="../script.js"></script>
+</body>
+</html>
