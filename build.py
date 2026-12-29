@@ -401,6 +401,7 @@ def page(path, title, desc, body, current=None, image='assets/share.jpg'):
     url, url_fr = SITE + tail, f'{SITE}fr/{tail}'
     if not lost: BUILT.append((url, url_fr))
     find = '<meta name="robots" content="noindex">' if lost else f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n<link rel="alternate" hreflang="en" href="{url}">\n<link rel="alternate" hreflang="fr" href="{url_fr}">\n<link rel="alternate" hreflang="x-default" href="{url}">'
+    if path == 'index.html': find += '\n<meta name="google-site-verification" content="ZSlltGaHGwXauxsbGpPt99OqYfb8ODzkB6JurV2cy-k">'  # Google Search Console: keep, or the site is no longer verified
     full = f'{title} | {NAME}' if title else f'{NAME} | Embedded Systems & Control'
     nav = '\n'.join(f'      <a href="{r}{f}"{" aria-current=page" if f == (current or path) else ""}>{e(n)}</a>' for f, n in NAV)
     ld = '' if title else '''<script type="application/ld+json">
