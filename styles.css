@@ -271,6 +271,28 @@ figcaption{font-size:.92rem;color:var(--muted)}
 .fig img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
 .fig .shot{margin:0;aspect-ratio:1440/676}
 .fig figcaption{margin-top:12px}
+.hero-shot{margin-top:28px}
+.fig.hero-shot img{aspect-ratio:16/7.6;object-fit:cover}
+.demo{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:#0a1411}
+.pair{display:grid;grid-template-columns:1fr 1.29fr;gap:24px;margin-top:36px}
+.pair img{aspect-ratio:837/606;object-fit:cover}
+.pair .fig+.fig img{aspect-ratio:1500/844}
+.fixes{display:grid;gap:30px;margin-top:36px}
+.fixes div{display:grid;grid-template-columns:1fr 1.75fr;gap:56px;padding-top:28px;border-top:1px solid var(--line)}
+.fixes h3{font-size:1.35rem;line-height:1.25}
+.fixes p{max-width:62ch;font-size:1.12rem}
+.results{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;margin-top:36px}
+.results a{color:inherit;text-decoration:none}
+.results strong{display:block;margin:4px 0 6px;font:700 1.35rem/1.25 var(--display);color:var(--white)}
+.results a:hover strong{color:var(--accent)}
+.top{display:flex;flex-direction:column;overflow:hidden;transition:border-color .25s}
+.top:hover{border-color:var(--accent)}
+.top .hpic{flex:1;min-height:0;display:block;margin:0}
+.top img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.rbody{display:block;padding:22px 26px 26px}
+.rlist{display:grid;grid-auto-rows:1fr}
+.rlist a{display:flex;flex-direction:column;justify-content:center;padding:22px 0;border-top:1px solid var(--line)}
+.rlist a:first-child{border-top:0}
 .research-row{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
 .research-row.flip{grid-template-columns:1.15fr 1fr}
 .research-row h2,.detail-in h2{text-align:left}
@@ -374,6 +396,10 @@ footer .social{margin:8px 0 26px}
   .research-row,.research-row.flip,.talk{grid-template-columns:minmax(0,1fr);gap:28px}
   .talk{gap:0}
   .research-row.flip .fig{order:1}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .results{grid-template-columns:minmax(0,1fr);gap:14px}
+  .pair .fig+.fig img{aspect-ratio:auto}
+  .fixes div{grid-template-columns:minmax(0,1fr);gap:10px;padding-top:22px}
   dialog img{padding:8px}
   .facts div{grid-template-columns:120px 1fr}
   .totop{height:44px;padding:0 16px 0 13px;right:14px;bottom:14px;font-size:.92rem}

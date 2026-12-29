@@ -47,24 +47,79 @@
     <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Tous les projets</a></p>
     <h1 class="title">Hydrofirma</h1>
     <p class="meta">Orange Digital Center, 2025</p>
-    <div class="gallery">
-      <div class="stage"><span class="view"><img src="../../assets/projects/hydrofirma/1.jpg" alt="Prototype de l'unité de salle Hydrofirma : un boîtier blanc imprimé en 3D avec deux pompes en façade, une carte pH, un capteur à ultrasons et le câblage sous un couvercle transparent"></span><span class="view" hidden><img src="../../assets/diagrams/fr/hydrofirma.svg" alt="Schéma du système Hydrofirma" loading=lazy></span><span class="view" hidden><img src="../../assets/figures/hydrofirma-logo.webp" alt="Logo Hydrofirma, une jeune pousse dans une goutte d'eau" loading=lazy></span></div>
-      <div class="thumbs"><button data-view="0" aria-label="Afficher : Prototype de l'unité de salle Hydrofirma : un boîtier blanc imprimé en 3D avec deux pompes en façade, une carte pH, un capteur à ultrasons et le câblage sous un couvercle transparent" aria-current=true><img src="../../assets/thumbs/projects-hydrofirma-1.webp" alt=""></button><button data-view="1" aria-label="Afficher : Schéma du système Hydrofirma"><img src="../../assets/diagrams/fr/hydrofirma.svg" alt=""></button><button data-view="2" aria-label="Afficher : Logo Hydrofirma, une jeune pousse dans une goutte d'eau"><img src="../../assets/thumbs/figures-hydrofirma-logo.webp" alt=""></button></div>
-    </div>
+    <div class="fig hero-shot"><img src="../../assets/projects/hydrofirma/1.jpg" alt="Prototype de l'unité de salle Hydrofirma : un boîtier blanc imprimé en 3D avec deux pompes en façade, une carte pH, un capteur à ultrasons et le câblage sous un couvercle transparent" width="1600" height="900" fetchpriority="high"></div>
     <p class="tags"><span>ESP32</span><span>Raspberry Pi</span><span>LoRa</span><span>MQTT</span><span>Node-RED</span><span>C++</span><span>Vision par ordinateur</span></p>
     <div class="detail-in">
       <div>
-        <h2>À propos du projet</h2>
-        <div class="about"><p>Hydrofirma a commencé comme mon <b>projet de fin d'études à l'Orange Digital Center</b>. Dans les zones sèches et isolées, les fermes n'ont souvent pas d'internet fiable, donc le système n'en dépend pas.</p><p>Les unités ESP32 lisent et étalonnent les capteurs et fonctionnent en mode manuel ou automatique, avec TaskScheduler. Elles communiquent avec un hub Raspberry Pi en <b>LoRa P2P</b>. Le hub transmet les données à un tableau de bord Node-RED par MQTT et les enregistre en CSV.</p><p>J'ai ensuite fondé la startup Hydrofirma et je dirige son équipe de sept personnes. Elle a terminé <b>3e au hackathon IEEE R8 SYP, au Challenge des PFE 2025 d'Orange et au TSYP 13 P2E Challenge</b>. La version de compétition ajoute un module caméra optionnel qui cherche les premiers signes de maladie sur les feuilles.</p></div>
-        <div class="actions"><a class="btn solid" href="https://hydrofirma-launchpad.vercel.app/" target="_blank" rel="noopener">Visiter le site</a><a class="btn" href="https://github.com/baha-eddine-hammou/P2E-Challenge-TSYP-13" target="_blank" rel="noopener">Code source</a></div>
+        <h2>Le problème</h2>
+        <div class="about"><p>L'agriculture consomme jusqu'à <b>80 % de l'eau utilisée en Tunisie</b>. L'hydroponie, qui fait pousser les plantes dans l'eau plutôt que dans la terre, peut en consommer beaucoup moins, à condition de garder l'acidité et les nutriments au bon niveau toute la journée.</p><p>Les systèmes locaux que j'ai étudiés géraient une seule ferme à la fois et avaient besoin du Wi-Fi à proximité. Pour mon <b>projet de fin d'études à l'Orange Digital Center</b>, j'ai voulu en construire un qui gère plusieurs fermes sans internet.</p></div>
+        
       </div>
       <aside class="card glance" aria-label="L'essentiel">
-        <ul><li><strong>3</strong><span>troisièmes places remportées</span></li><li><strong>7</strong><span>personnes dans l'équipe</span></li><li><strong>0</strong><span>internet nécessaire à la ferme</span></li></ul>
-        <p><span class="meta">Mon rôle</span><br><b>Fondateur et chef d'équipe</b></p>
-        <p class="meta">Prix</p><a class="won" href="../award/syp-hackathon.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3e place, Hackathon IEEE R8 SYP</span></a><a class="won" href="../award/orange-pfe.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3e place, Challenge des PFE d'Orange</span></a><a class="won" href="../award/tsyp-p2e.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3e place, TSYP 13 P2E Challenge</span></a>
+        <ul><li><strong>4</strong><span>prix et finales, au niveau national et international</span></li><li><strong>7</strong><span>personnes dans l'équipe</span></li><li><strong>0</strong><span>internet nécessaire à la ferme</span></li></ul>
+        <p><span class="meta">Mon rôle</span><br><b>Chef de projet et d'équipe</b></p>
+        <p class="meta">Prix</p><a class="won" href="../award/syp-hackathon.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3e place, Hackathon IEEE R8 SYP</span></a><a class="won" href="../award/orange-pfe.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3e place, Challenge des PFE d'Orange</span></a><a class="won" href="../award/tsyp-p2e.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3e place, TSYP 13 P2E Challenge</span></a><a class="won" href="../award/tn2056.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>Finaliste, Challenge TN2056</span></a>
       </aside>
     </div>
   </article>
+
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>Comment ça marche</h2>
+        <div class="about">
+          <p>Chaque salle de culture a sa propre unité. Elle mesure l'acidité, les nutriments, le niveau d'eau, la température, le CO2 et la lumière, puis commande les pompes toute seule.</p>
+          <p>Les unités envoient leurs données par <b>radio LoRa longue portée</b> à un hub Raspberry Pi, qui les enregistre et les affiche sur un tableau de bord. L'agriculteur peut y changer les consignes ou commander les pompes à la main.</p>
+        </div>
+      </div>
+      <figure class="fig"><img src="../../assets/diagrams/fr/hydrofirma.svg" alt="Schéma du système Hydrofirma" width="1200" height="750" loading="lazy"><figcaption>Les unités communiquent avec le hub par radio : la ferme n'a pas besoin d'internet.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>Du dessin à l'unité qui fonctionne</h2>
+    <div class="pair">
+      <figure class="fig"><img src="../../assets/story/hydrofirma-case-3d.jpg" alt="Modèle 3D du boîtier de l'unité de salle, avec deux ouvertures rondes pour les pompes" width="837" height="606" loading="lazy"><figcaption>J'ai conçu le boîtier en 3D.</figcaption></figure>
+      <figure class="fig"><img src="../../assets/story/hydrofirma-unit.jpg" alt="Unité de salle terminée sur un bureau : un boîtier blanc imprimé en 3D avec deux pompes, des tubes transparents, les câbles des sondes et l'électronique sous un couvercle transparent" width="1500" height="844" loading="lazy"><figcaption>Je l'ai ensuite imprimé, câblé, puis relié aux pompes et aux sondes.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>Les difficultés, et comment je les ai résolues</h2>
+    <div class="fixes"><div><h3>Le Wi-Fi ne pouvait pas relier des fermes éloignées</h3><p>J'ai choisi la radio LoRa. Elle porte beaucoup plus loin, mais transporte très peu de données. J'ai donc <b>raccourci chaque message</b> à quelques lettres et chiffres.</p></div><div><h3>Les sondes donnaient des mesures instables</h3><p>Les mesures d'acidité et de nutriments changent avec la température de l'eau. À 15 °C, la mesure des nutriments demande une correction d'environ 23 %. L'unité mesure donc la température de l'eau, <b>corrige la valeur</b> et guide l'utilisateur pas à pas pendant l'étalonnage.</p></div><div><h3>Une tâche lente pouvait tout bloquer</h3><p>Le contrôleur exécute une tâche à la fois : attendre une pompe pouvait arrêter les mesures. J'ai découpé le programme en <b>petites tâches planifiées</b> qui s'exécutent à tour de rôle.</p></div></div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>La démonstration</h2>
+    <figure class="fig gap-top"><video class="demo" controls preload="none" playsinline poster="../../assets/video/hydrofirma-demo.jpg" width="1280" height="720" aria-label="Démonstration du prototype Hydrofirma : étalonnage des sondes, tableau de bord en direct et passage en mode manuel"><source src="../../assets/video/hydrofirma-demo.mp4" type="video/mp4"></video><figcaption>Étalonnage des sondes, valeurs en direct sur le tableau de bord, puis passage en mode manuel. 94 secondes, sans son.</figcaption></figure>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip">
+      <figure class="fig"><img src="../../assets/story/hydrofirma-pitch.jpg" alt="Baha eddine Hammou parlant sur scène avec un micro-casque au Challenge des PFE d'Orange" width="1305" height="707" loading="lazy"><figcaption>Présentation du projet au Challenge des PFE 2025 d'Orange.</figcaption></figure>
+      <div>
+        <h2>Du projet d'étudiant aux compétitions</h2>
+        <div class="about">
+          <p>Le prototype fonctionnait du capteur au tableau de bord et a remporté la <b>3e place nationale</b> au Challenge des PFE 2025 d'Orange. J'ai ensuite poursuivi Hydrofirma avec une équipe de sept personnes, que je dirige.</p>
+          <p>Nous avons depuis participé à <b>trois autres compétitions, nationales et internationales</b>. Pour celles-ci, nous avons ajouté une caméra optionnelle qui cherche les premiers signes de maladie sur les feuilles.</p>
+        </div>
+        <div class="actions"><a class="btn solid" href="https://hydrofirma-launchpad.vercel.app/" target="_blank" rel="noopener">Visiter le site</a><a class="btn" href="https://github.com/baha-eddine-hammou/P2E-Challenge-TSYP-13" target="_blank" rel="noopener">Code source</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>Résultats nationaux et internationaux</h2>
+    <div class="results">
+      <a class="card top" href="../award/syp-hackathon.html"><span class="hpic"><img src="../../assets/highlights/syp-hackathon.jpg" alt="Baha eddine Hammou sur scène avec le certificat de la troisième place, avec deux autres personnes" width="1280" height="854" loading="lazy"></span>
+        <span class="rbody"><span class="meta">International, 2026</span><strong>3e place, Hackathon IEEE R8 SYP</strong><span>Le hackathon des technologies humanitaires de la Région 8 de l'IEEE, qui couvre l'Europe, le Moyen-Orient et l'Afrique.</span></span></a>
+      <div class="rlist">
+        <a href="../award/orange-pfe.html"><span class="meta">National, 2025</span><strong>3e place, Challenge des PFE d'Orange</strong><span>Pour les projets de fin d'études des élèves ingénieurs de toute la Tunisie.</span></a>
+        <a href="../award/tsyp-p2e.html"><span class="meta">National</span><strong>3e place, TSYP 13 P2E Challenge</strong><span>Pour transformer un prototype en produit complet avec un modèle économique.</span></a>
+        <a href="../award/tn2056.html"><span class="meta">National, 2026</span><strong>Finaliste, Challenge TN2056</strong><span>Pour les étudiants et ingénieurs qui conçoivent des solutions à des problèmes réels.</span></a>
+      </div>
+    </div>
+  </section>
 
   <section class="wrap reveal">
     <h2>Projets similaires</h2>

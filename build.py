@@ -26,7 +26,7 @@ SITE = 'https://baha-eddine-hammou.github.io/'
 # diagram: columns of boxes ("Title|subtitle"); links: labels between columns
 PROJECTS = [
  dict(slug='hydrofirma', title='Hydrofirma', cats=['IoT', 'AI'], featured=True, meta='Orange Digital Center, 2025',
-  role='Founder and team lead', figures=[('3', 'third places won'), ('7', 'people on the team'), ('0', 'internet needed on the farm')],
+  role='Project and team lead', figures=[('4', 'prizes and finals, national and international'), ('7', 'people on the team'), ('0', 'internet needed on the farm')],
   short='A smart hydroponic farm: ESP32 units measure and control each room, and report to a Raspberry Pi hub over long-range LoRa radio.',
   tags=['ESP32', 'Raspberry Pi', 'LoRa', 'MQTT', 'Node-RED', 'C++', 'Computer vision'],
   alts=['Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid'],
@@ -34,7 +34,7 @@ PROJECTS = [
   media=[('assets/figures/hydrofirma-logo.webp', 'Hydrofirma logo, a seedling growing in a drop of water')],
   about=['Hydrofirma began as my <b>end-of-studies project at Orange Digital Center</b>. Farms in dry, remote areas often have no reliable internet, so the design does not depend on it.',
          'ESP32 room units read and calibrate the sensors and run in manual or automatic mode, scheduled with TaskScheduler. They talk to a Raspberry Pi hub over <b>LoRa P2P</b>. The hub passes the data to a Node-RED dashboard over MQTT and logs it to CSV.',
-         'I then founded the startup Hydrofirma and lead its team of seven. It placed <b>3rd at the IEEE R8 SYP Hackathon, Orange\'s Challenge PFE 2025 and the TSYP 13 P2E Challenge</b>. The competition version adds an optional camera module that checks leaves for early signs of disease.'],
+         'I then took Hydrofirma further with a team of seven. It placed <b>3rd at the IEEE R8 SYP Hackathon, Orange\'s Challenge PFE 2025 and the TSYP 13 P2E Challenge</b>, and was a finalist at TN2056. The competition version adds an optional camera module that checks leaves for early signs of disease.'],
   links=[('Visit website', 'https://hydrofirma-launchpad.vercel.app/'), ('Source code', GH + '/P2E-Challenge-TSYP-13')]),
  dict(slug='cabinguard', title='CabinGuard-ADI', cats=['AI', 'Embedded'], featured=True, meta='IEEE VTS TSYP14, 2026',
   role='Project lead', figures=[('79/80', 'fainting episodes detected'), ('0', 'false stops in 22.2 h of driving data'), ('140/140', 'fault and attack tests passed')],
@@ -157,9 +157,9 @@ HIGHLIGHTS = [  # shown in this order; the first two are also on the home page
   about=['The IEEE ENSIT Women in Engineering group was named the <b>2024 IEEE WIE Student Branch Affinity Group of the Year in Region 8</b>, which covers Europe, the Middle East and Africa. I was its Vice Chair and led the committee to the award.',
          'I also designed and led <b>WIEImpact</b>, funded by a 2024 IEEE Pre-University STEM Grant and featured by TryEngineering. With 32 volunteers, we worked with 160 students. The share who saw themselves as future engineers rose <b>from 20% to 82%</b>.']),
  dict(slug='syp-hackathon', alt='Baha eddine Hammou holding the third place certificate on stage with two other people', title='3rd Place', org='IEEE R8 SYP Hackathon', when='2026', cat='Hackathon', icon='medal',
-  text='Awarded to Hydrofirma, our smart hydroponic farming startup.', tags=['IoT', 'LoRa', 'Agritech'], project='hydrofirma',
+  text='Awarded to Hydrofirma, our smart hydroponic farm.', tags=['IoT', 'LoRa', 'Agritech'], project='hydrofirma',
   links=[('See the official results', 'https://ieeer8.org/member-activities/humanitarian-activities/hum-details/r8-humanitarian-technologies-hackathon/')],
-  facts=[('Project', 'Hydrofirma'), ('Team name', 'Aquafarmers'), ('My role', 'Founder and team lead'), ('Certificate date', '23 July 2026')],
+  facts=[('Project', 'Hydrofirma'), ('Team name', 'Aquafarmers'), ('My role', 'Project and team lead'), ('Certificate date', '23 July 2026')],
   about=['We took <b>3rd place in the 2026 IEEE Region 8 humanitarian technologies hackathon</b> with Hydrofirma, a smart hydroponic farm built for dry, remote areas.',
          'Farms in these places often have no reliable internet. Hydrofirma works without it: ESP32 units measure and control each room, and send their data to a Raspberry Pi hub over long-range LoRa radio.']),
  dict(slug='orange-pfe', pos='50% 27%', alt='Baha eddine Hammou on stage with the third place trophy and a cheque for 1,000 dinars from Challenge des PFE 2025', title='3rd Place', org="Orange's Challenge PFE", when='2025', cat='Challenge', icon='medal',
@@ -167,7 +167,7 @@ HIGHLIGHTS = [  # shown in this order; the first two are also on the home page
   facts=[('Organised by', 'Orange Tunisia'), ('Edition', '2nd'), ('Prize', '1,000 Tunisian dinars'), ('Cheque date', '20 June 2025, Tunis')],
   about=['The Challenge PFE rewards end-of-studies projects by engineering students. I represented ENSIT and won <b>3rd place nationally</b>.',
          'My project was a connected system for hydroponic farms, built during my internship at Orange Digital Center. ESP32 room units control the farm, talk to a Raspberry Pi hub over LoRa and show their data live on a Node-RED dashboard.',
-         'It later became the startup Hydrofirma.']),
+         'I later took it further with a team, under the name Hydrofirma.']),
  dict(slug='unesco-ambassador', pos='50% 87%', alt='Flyer of the webinar Connecting Communities to Sustainable Water Technologies, with Baha eddine Hammou as moderator beside the two speakers', title='2nd Place', org='UNESCO Chair EDE Ambassadors 2026', when='2026', cat='Challenge', icon='medal',
   text='Silver medal as an ambassador for sustainable cities, in the programme the UNESCO Chair runs with IEEE SIGHT.', tags=['Sustainable cities', 'Water', 'Outreach'],
   links=[('Read the article (in French)', 'https://plumeseconomiques.com/fr/communique/la-chaire-unesco-ede-mobilise-les-chercheurs-et-ingenieurs-autour-des-defis-urbains-lies-au-nexus/')],
@@ -185,10 +185,16 @@ HIGHLIGHTS = [  # shown in this order; the first two are also on the home page
   about=['The IEEE Darrel Chong award recognises student branch activities. Ours won <b>Bronze for Humanovators 1.0</b>, a social entrepreneurship event that turns social and environmental challenges into ideas for new ventures.',
          'I was the <b>Event Manager</b>. More than 100 people attended, and IEEE SIGHT featured the event. I then co-managed the second edition, Humanovators 2.0.']),
  dict(slug='tsyp-p2e', alt='The Hydrofirma farm unit with its pumps and tubing connected, as shown in the P2E Challenge presentation', title='3rd Place', org='TSYP 13 P2E Challenge', when='', cat='Challenge', icon='medal',
-  text='Hydrofirma again, this time presented as a full product with a business case.', tags=['Startup', 'Pitching'], project='hydrofirma',
-  facts=[('Event', 'TSYP 13'), ('Project', 'Hydrofirma'), ('My role', 'Founder and team lead')],
+  text='Hydrofirma again, this time presented as a full product with a business case.', tags=['Agritech', 'Pitching'], project='hydrofirma',
+  facts=[('Event', 'TSYP 13'), ('Project', 'Hydrofirma'), ('My role', 'Project and team lead')],
   about=['Hydrofirma took <b>3rd place in the P2E Challenge at TSYP 13</b>. This time we had to present more than a prototype: a full product with a business case.',
          'The competition version also added an optional camera module that checks leaves for early signs of disease.']),
+ dict(slug='tn2056', alt='Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid', title='Finalist', org='TN2056 Challenge', when='2026', cat='Challenge', icon='medal',
+  text='Hydrofirma reached the final of this national innovation challenge.', tags=['Agritech', 'Pitching'], project='hydrofirma',
+  links=[('Visit the challenge website', 'https://tn2056.ieee.tn/')],
+  facts=[('Challenge', 'TN2056'), ('Project', 'Hydrofirma'), ('My role', 'Project and team lead')],
+  about=['Hydrofirma was a <b>finalist in the TN2056 challenge</b>, a national competition where students and engineers build solutions to real problems.',
+         'We presented our smart hydroponic farm: units that measure and control each growing room, and report by long-range radio without needing the internet.']),
  dict(slug='tech4good-funding', alt='Two solar panels on the school roof in Siliana, with a team member fixing the mount', title='Project Funding', org='IEEE Tech4Good', when='2025', cat='IEEE', icon='sun',
   text='Awarded to build LumiLearn, our solar-powered offline learning hub, and install it in a rural school in Siliana.', tags=['Solar', 'Education'], project='lumilearn',
   facts=[('Awarded to', 'IEEE ENSIT SIGHT Group'), ('Project', 'LumiLearn'), ('My role', 'Project co-lead')],
@@ -230,7 +236,7 @@ LANGUAGES = [('English', 'C1'), ('French', 'Bilingual'), ('Arabic', 'Native')]
 
 JOBS = [
  dict(org='Orange Digital Center', logo='orange.svg', place='Lac 1, Tunis', title='IoT System for Hydroponic Farms', when='Feb 2025 - Jun 2025', role='Engineering intern, end-of-studies project',
-  points=['Designed a modular architecture of ESP32 room units linked to a Raspberry Pi hub over LoRa P2P.', 'Implemented sensor acquisition and calibration with TaskScheduler, in manual and automatic modes.', 'Built a Node-RED dashboard for real-time monitoring over MQTT, with CSV data logging.', 'Took it further as the startup Hydrofirma, which placed 3rd in three competitions and was a finalist at TN2056.'],
+  points=['Designed a modular architecture of ESP32 room units linked to a Raspberry Pi hub over LoRa P2P.', 'Implemented sensor acquisition and calibration with TaskScheduler, in manual and automatic modes.', 'Built a Node-RED dashboard for real-time monitoring over MQTT, with CSV data logging.', 'Took it further as Hydrofirma: 3rd at an international IEEE hackathon, 3rd in two national challenges and finalist at TN2056.'],
   tags=['ESP32', 'Raspberry Pi', 'LoRa', 'MQTT', 'Node-RED'], project='hydrofirma'),
  dict(org='Get Wireless', logo='get-wireless.svg', place='El Kram, Tunis', title='Mobile Network Coverage Analysis', when='Jul 2024 - Aug 2024', role='Engineering intern',
   points=['Automated coverage-quality analysis and reporting in Python and QGIS, using open-source tools.'], tags=['Python', 'QGIS'], project='network-coverage'),
@@ -719,6 +725,76 @@ page('projects.html', 'Projects', f'Embedded systems, IoT, robotics and AI proje
   </section>
 ''')
 
+# Projects told as a full story replace the gallery and the short text
+shot = lambda f, alt, cap, w, h, x='': f'<figure class="fig{x}"><img src="../{f}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+fixes = lambda xs: '<div class="fixes">' + ''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in xs) + '</div>'
+result = lambda slug, level, title, text: f'<a href="../award/{slug}.html"><span class="meta">{level}</span><strong>{e(title)}</strong><span>{text}</span></a>'
+STORY = {'hydrofirma': lambda btns: dict(
+  hero=('assets/projects/hydrofirma/1.jpg', 1600, 900),
+  first=('The problem', ['Farming takes up to <b>80% of the water used in Tunisia</b>. Hydroponics, growing plants in water instead of soil, can use much less, but only if acidity and nutrients stay at the right level all day.',
+         'The local systems I looked at managed one farm at a time and needed Wi-Fi close by. For my <b>end-of-studies project at Orange Digital Center</b>, I set out to build one that manages several farms and needs no internet.']),
+  rest=f'''
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>How it works</h2>
+        <div class="about">
+          <p>Each growing room has its own unit. It measures acidity, nutrients, water level, temperature, CO2 and light, then switches the pumps by itself.</p>
+          <p>The units report by <b>long-range LoRa radio</b> to a Raspberry Pi hub, which saves the data and shows it on a dashboard. The farmer can change the targets or run the pumps by hand from there.</p>
+        </div>
+      </div>
+      {shot('assets/diagrams/hydrofirma.svg', 'System diagram of Hydrofirma', 'Room units talk to the hub by radio, so the farm needs no internet.', 1200, 750)}
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>From drawing to working unit</h2>
+    <div class="pair">
+      {shot('assets/story/hydrofirma-case-3d.jpg', '3D model of the room unit case, with two round openings for the pumps', 'I designed the case in 3D.', 837, 606)}
+      {shot('assets/story/hydrofirma-unit.jpg', 'Finished room unit on a desk: a white 3D-printed case with two pumps, clear tubes, probe cables and electronics under a clear lid', 'Then I printed it, wired it and connected the pumps and probes.', 1500, 844)}
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>The hard parts, and how I solved them</h2>
+    {fixes([('Wi-Fi could not link distant farms', 'I switched to LoRa radio. It travels much further but carries very little data, so I <b>shortened every message</b> to a few letters and numbers.'),
+            ('The probes gave unstable readings', 'Acidity and nutrient readings change with water temperature. At 15 °C, the nutrient reading needs a correction of about 23%. The unit now measures the water temperature, <b>corrects the reading</b>, and guides the user through calibration step by step.'),
+            ('One slow task could block everything', 'The controller runs one task at a time, so waiting for a pump could stop the measurements. I split the program into <b>small scheduled tasks</b> that take turns.')])}
+  </section>
+
+  <section class="wrap reveal">
+    <h2>See it working</h2>
+    <figure class="fig gap-top"><video class="demo" controls preload="none" playsinline poster="../assets/video/hydrofirma-demo.jpg" width="1280" height="720" aria-label="Demo of the Hydrofirma prototype: probe calibration, live dashboard and switching to manual mode"><source src="../assets/video/hydrofirma-demo.mp4" type="video/mp4"></video><figcaption>Probe calibration, live values on the dashboard, then switching to manual mode. 94 seconds, no sound.</figcaption></figure>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip">
+      {shot('assets/story/hydrofirma-pitch.jpg', "Baha eddine Hammou speaking on stage with a headset microphone at Orange's Challenge PFE", "Presenting the project at Orange's Challenge PFE 2025.", 1305, 707)}
+      <div>
+        <h2>From student project to competitions</h2>
+        <div class="about">
+          <p>The prototype worked from sensor to dashboard and won <b>3rd place nationally</b> at Orange's Challenge PFE 2025. I then took Hydrofirma further with a team of seven, which I lead.</p>
+          <p>We have since entered <b>three more competitions, national and international</b>. For them, we added an optional camera that checks leaves for early signs of disease.</p>
+        </div>
+        <div class="actions">{btns}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>National and international results</h2>
+    <div class="results">
+      <a class="card top" href="../award/syp-hackathon.html"><span class="hpic"><img src="../assets/highlights/syp-hackathon.jpg" alt="Baha eddine Hammou holding the third place certificate on stage with two other people" width="1280" height="854" loading="lazy"></span>
+        <span class="rbody"><span class="meta">International, 2026</span><strong>3rd Place, IEEE R8 SYP Hackathon</strong><span>The humanitarian technologies hackathon of IEEE Region 8, which covers Europe, the Middle East and Africa.</span></span></a>
+      <div class="rlist">
+        {result('orange-pfe', 'National, 2025', "3rd Place, Orange's Challenge PFE", 'For end-of-studies projects by engineering students across Tunisia.')}
+        {result('tsyp-p2e', 'National', '3rd Place, TSYP 13 P2E Challenge', 'For turning a prototype into a full product with a business case.')}
+        {result('tn2056', 'National, 2026', 'Finalist, TN2056 Challenge', 'For students and engineers who build solutions to real problems.')}
+      </div>
+    </div>
+  </section>
+''')}
+
 # Project details
 for p in PROJECTS:
     ms = p['media_all']
@@ -738,20 +814,24 @@ for p in PROJECTS:
     btns = ''.join(f'<a class="btn{" solid" if i == 0 else ""}" href="{u}" {ext}>{t}</a>' for i, (t, u) in enumerate(p['links']))
     prizes = [h for h in HIGHLIGHTS if h.get('project') == p['slug']]
     won = '<p class="meta">Awards</p>' + ''.join(f'<a class="won" href="../award/{h["slug"]}.html">{ph("trophy")}<span>{e(h["title"])}, {e(h["org"])}</span></a>' for h in prizes) if prizes else ''
+    st = STORY[p['slug']](btns) if p['slug'] in STORY else None
+    first = st['first'] if st else ('About the project', p['about'])
+    if st: top = f'<div class="fig hero-shot"><img src="../{st["hero"][0]}" alt="{e(ms[0][1])}" width="{st["hero"][1]}" height="{st["hero"][2]}" fetchpriority="high"></div>'
+    else: top = f'''<div class="gallery{'' if thumbs else ' single'}">
+      <div class="stage">{''.join(stage(i, m) for i, m in enumerate(ms))}</div>
+      {thumbs}
+    </div>'''
     page(f'project/{p["slug"]}.html', p['title'], p['short'], f'''  <article class="wrap detail">
     <p class="back"><a href="../projects.html">{ph('arrow-left')} All projects</a></p>
     <h1 class="title">{e(p['title'])}</h1>
     <p class="meta">{e(p['meta'])}</p>
-    <div class="gallery{'' if thumbs else ' single'}">
-      <div class="stage">{''.join(stage(i, m) for i, m in enumerate(ms))}</div>
-      {thumbs}
-    </div>
+    {top}
     {tags(p['tags'])}
     <div class="detail-in">
       <div>
-        <h2>About the project</h2>
-        <div class="about">{''.join(f'<p>{x}</p>' for x in p['about'])}</div>
-        {f'<div class="actions">{btns}</div>' if btns else ''}
+        <h2>{first[0]}</h2>
+        <div class="about">{''.join(f'<p>{x}</p>' for x in first[1])}</div>
+        {f'<div class="actions">{btns}</div>' if btns and not st else ''}
       </div>
       <aside class="card glance" aria-label="Key facts">
         <ul>{''.join(f'<li><strong>{e(n)}</strong><span>{e(t)}</span></li>' for n, t in p['figures'])}</ul>
@@ -760,7 +840,7 @@ for p in PROJECTS:
       </aside>
     </div>
   </article>
-
+{st['rest'] if st else ''}
   <section class="wrap reveal">
     <h2>Similar projects</h2>
     <p class="sub">You might also be interested in these.</p>

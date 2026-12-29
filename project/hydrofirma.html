@@ -47,24 +47,79 @@
     <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> All projects</a></p>
     <h1 class="title">Hydrofirma</h1>
     <p class="meta">Orange Digital Center, 2025</p>
-    <div class="gallery">
-      <div class="stage"><span class="view"><img src="../assets/projects/hydrofirma/1.jpg" alt="Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid"></span><span class="view" hidden><img src="../assets/diagrams/hydrofirma.svg" alt="System diagram of Hydrofirma" loading=lazy></span><span class="view" hidden><img src="../assets/figures/hydrofirma-logo.webp" alt="Hydrofirma logo, a seedling growing in a drop of water" loading=lazy></span></div>
-      <div class="thumbs"><button data-view="0" aria-label="Show: Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid" aria-current=true><img src="../assets/thumbs/projects-hydrofirma-1.webp" alt=""></button><button data-view="1" aria-label="Show: System diagram of Hydrofirma"><img src="../assets/diagrams/hydrofirma.svg" alt=""></button><button data-view="2" aria-label="Show: Hydrofirma logo, a seedling growing in a drop of water"><img src="../assets/thumbs/figures-hydrofirma-logo.webp" alt=""></button></div>
-    </div>
+    <div class="fig hero-shot"><img src="../assets/projects/hydrofirma/1.jpg" alt="Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid" width="1600" height="900" fetchpriority="high"></div>
     <p class="tags"><span>ESP32</span><span>Raspberry Pi</span><span>LoRa</span><span>MQTT</span><span>Node-RED</span><span>C++</span><span>Computer vision</span></p>
     <div class="detail-in">
       <div>
-        <h2>About the project</h2>
-        <div class="about"><p>Hydrofirma began as my <b>end-of-studies project at Orange Digital Center</b>. Farms in dry, remote areas often have no reliable internet, so the design does not depend on it.</p><p>ESP32 room units read and calibrate the sensors and run in manual or automatic mode, scheduled with TaskScheduler. They talk to a Raspberry Pi hub over <b>LoRa P2P</b>. The hub passes the data to a Node-RED dashboard over MQTT and logs it to CSV.</p><p>I then founded the startup Hydrofirma and lead its team of seven. It placed <b>3rd at the IEEE R8 SYP Hackathon, Orange's Challenge PFE 2025 and the TSYP 13 P2E Challenge</b>. The competition version adds an optional camera module that checks leaves for early signs of disease.</p></div>
-        <div class="actions"><a class="btn solid" href="https://hydrofirma-launchpad.vercel.app/" target="_blank" rel="noopener">Visit website</a><a class="btn" href="https://github.com/baha-eddine-hammou/P2E-Challenge-TSYP-13" target="_blank" rel="noopener">Source code</a></div>
+        <h2>The problem</h2>
+        <div class="about"><p>Farming takes up to <b>80% of the water used in Tunisia</b>. Hydroponics, growing plants in water instead of soil, can use much less, but only if acidity and nutrients stay at the right level all day.</p><p>The local systems I looked at managed one farm at a time and needed Wi-Fi close by. For my <b>end-of-studies project at Orange Digital Center</b>, I set out to build one that manages several farms and needs no internet.</p></div>
+        
       </div>
       <aside class="card glance" aria-label="Key facts">
-        <ul><li><strong>3</strong><span>third places won</span></li><li><strong>7</strong><span>people on the team</span></li><li><strong>0</strong><span>internet needed on the farm</span></li></ul>
-        <p><span class="meta">My role</span><br><b>Founder and team lead</b></p>
-        <p class="meta">Awards</p><a class="won" href="../award/syp-hackathon.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3rd Place, IEEE R8 SYP Hackathon</span></a><a class="won" href="../award/orange-pfe.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3rd Place, Orange&#x27;s Challenge PFE</span></a><a class="won" href="../award/tsyp-p2e.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3rd Place, TSYP 13 P2E Challenge</span></a>
+        <ul><li><strong>4</strong><span>prizes and finals, national and international</span></li><li><strong>7</strong><span>people on the team</span></li><li><strong>0</strong><span>internet needed on the farm</span></li></ul>
+        <p><span class="meta">My role</span><br><b>Project and team lead</b></p>
+        <p class="meta">Awards</p><a class="won" href="../award/syp-hackathon.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3rd Place, IEEE R8 SYP Hackathon</span></a><a class="won" href="../award/orange-pfe.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3rd Place, Orange&#x27;s Challenge PFE</span></a><a class="won" href="../award/tsyp-p2e.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>3rd Place, TSYP 13 P2E Challenge</span></a><a class="won" href="../award/tn2056.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>Finalist, TN2056 Challenge</span></a>
       </aside>
     </div>
   </article>
+
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>How it works</h2>
+        <div class="about">
+          <p>Each growing room has its own unit. It measures acidity, nutrients, water level, temperature, CO2 and light, then switches the pumps by itself.</p>
+          <p>The units report by <b>long-range LoRa radio</b> to a Raspberry Pi hub, which saves the data and shows it on a dashboard. The farmer can change the targets or run the pumps by hand from there.</p>
+        </div>
+      </div>
+      <figure class="fig"><img src="../assets/diagrams/hydrofirma.svg" alt="System diagram of Hydrofirma" width="1200" height="750" loading="lazy"><figcaption>Room units talk to the hub by radio, so the farm needs no internet.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>From drawing to working unit</h2>
+    <div class="pair">
+      <figure class="fig"><img src="../assets/story/hydrofirma-case-3d.jpg" alt="3D model of the room unit case, with two round openings for the pumps" width="837" height="606" loading="lazy"><figcaption>I designed the case in 3D.</figcaption></figure>
+      <figure class="fig"><img src="../assets/story/hydrofirma-unit.jpg" alt="Finished room unit on a desk: a white 3D-printed case with two pumps, clear tubes, probe cables and electronics under a clear lid" width="1500" height="844" loading="lazy"><figcaption>Then I printed it, wired it and connected the pumps and probes.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>The hard parts, and how I solved them</h2>
+    <div class="fixes"><div><h3>Wi-Fi could not link distant farms</h3><p>I switched to LoRa radio. It travels much further but carries very little data, so I <b>shortened every message</b> to a few letters and numbers.</p></div><div><h3>The probes gave unstable readings</h3><p>Acidity and nutrient readings change with water temperature. At 15 °C, the nutrient reading needs a correction of about 23%. The unit now measures the water temperature, <b>corrects the reading</b>, and guides the user through calibration step by step.</p></div><div><h3>One slow task could block everything</h3><p>The controller runs one task at a time, so waiting for a pump could stop the measurements. I split the program into <b>small scheduled tasks</b> that take turns.</p></div></div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>See it working</h2>
+    <figure class="fig gap-top"><video class="demo" controls preload="none" playsinline poster="../assets/video/hydrofirma-demo.jpg" width="1280" height="720" aria-label="Demo of the Hydrofirma prototype: probe calibration, live dashboard and switching to manual mode"><source src="../assets/video/hydrofirma-demo.mp4" type="video/mp4"></video><figcaption>Probe calibration, live values on the dashboard, then switching to manual mode. 94 seconds, no sound.</figcaption></figure>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip">
+      <figure class="fig"><img src="../assets/story/hydrofirma-pitch.jpg" alt="Baha eddine Hammou speaking on stage with a headset microphone at Orange&#x27;s Challenge PFE" width="1305" height="707" loading="lazy"><figcaption>Presenting the project at Orange's Challenge PFE 2025.</figcaption></figure>
+      <div>
+        <h2>From student project to competitions</h2>
+        <div class="about">
+          <p>The prototype worked from sensor to dashboard and won <b>3rd place nationally</b> at Orange's Challenge PFE 2025. I then took Hydrofirma further with a team of seven, which I lead.</p>
+          <p>We have since entered <b>three more competitions, national and international</b>. For them, we added an optional camera that checks leaves for early signs of disease.</p>
+        </div>
+        <div class="actions"><a class="btn solid" href="https://hydrofirma-launchpad.vercel.app/" target="_blank" rel="noopener">Visit website</a><a class="btn" href="https://github.com/baha-eddine-hammou/P2E-Challenge-TSYP-13" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>National and international results</h2>
+    <div class="results">
+      <a class="card top" href="../award/syp-hackathon.html"><span class="hpic"><img src="../assets/highlights/syp-hackathon.jpg" alt="Baha eddine Hammou holding the third place certificate on stage with two other people" width="1280" height="854" loading="lazy"></span>
+        <span class="rbody"><span class="meta">International, 2026</span><strong>3rd Place, IEEE R8 SYP Hackathon</strong><span>The humanitarian technologies hackathon of IEEE Region 8, which covers Europe, the Middle East and Africa.</span></span></a>
+      <div class="rlist">
+        <a href="../award/orange-pfe.html"><span class="meta">National, 2025</span><strong>3rd Place, Orange&#x27;s Challenge PFE</strong><span>For end-of-studies projects by engineering students across Tunisia.</span></a>
+        <a href="../award/tsyp-p2e.html"><span class="meta">National</span><strong>3rd Place, TSYP 13 P2E Challenge</strong><span>For turning a prototype into a full product with a business case.</span></a>
+        <a href="../award/tn2056.html"><span class="meta">National, 2026</span><strong>Finalist, TN2056 Challenge</strong><span>For students and engineers who build solutions to real problems.</span></a>
+      </div>
+    </div>
+  </section>
 
   <section class="wrap reveal">
     <h2>Similar projects</h2>
