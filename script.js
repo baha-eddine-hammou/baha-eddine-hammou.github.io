@@ -26,17 +26,19 @@ if (list) {
   if (box) box.oninput = apply;
 }
 
-/* Featured projects carousel */
-const slides = $('.slides');
-if (slides) {
-  const all = [...slides.children], bars = [...document.querySelectorAll('.bars button')], arrows = [...document.querySelectorAll('[data-go]')]; let at = 0;
-  const go = i => slides.scrollTo({ left: all[Math.max(0, Math.min(all.length - 1, i))].offsetLeft - all[0].offsetLeft, behavior: still ? 'auto' : 'smooth' });
-  const mark = i => { at = i; bars.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); arrows[0].disabled = i === 0; arrows[1].disabled = i === all.length - 1; };
-  arrows.forEach(b => b.onclick = () => go(at + +b.dataset.go));
-  bars.forEach((b, i) => b.onclick = () => go(i));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(all.indexOf(e.target)); }), { root: slides, threshold: .6 });
-  all.forEach(s => io.observe(s)); mark(0);
-}
+/* Silent loops on cards: play only while on screen, with a pause button. They stay still if the visitor asked for less motion. */
+document.querySelectorAll('.clip').forEach(v => {
+  const b = document.createElement('button'); let wanted = !still, seen = false;
+  b.className = 'hold'; b.type = 'button';
+  const apply = () => {
+    if (wanted && seen) v.play().catch(() => {}); else v.pause();
+    b.innerHTML = wanted ? '<b></b>' : '<i class="ph ph-play" aria-hidden="true"></i>';
+    b.setAttribute('aria-label', wanted ? say('Pause the clip', 'Mettre la vidéo en pause') : say('Play the clip', 'Lire la vidéo'));
+  };
+  b.onclick = () => { wanted = !wanted; apply(); };
+  v.muted = true; v.after(b);
+  new IntersectionObserver(([x]) => { seen = x.isIntersecting; apply(); }, { threshold: .4 }).observe(v); apply();
+});
 
 /* Project gallery */
 const views = [...document.querySelectorAll('.view')], thumbs = [...document.querySelectorAll('.thumbs button')];

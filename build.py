@@ -22,6 +22,7 @@ SITE = 'https://baha-eddine-hammou.github.io/'
 
 # ------------------------------------------------------------------ projects
 # video: ('video:assets/video/name.mp4', 'description') needs a cover image name.jpg beside it
+# clip: (path without .mp4, description) a short silent loop shown on the cards, needs a cover image .jpg beside it
 # diagram: columns of boxes ("Title|subtitle"); links: labels between columns
 PROJECTS = [
  dict(slug='hydrofirma', title='Hydrofirma', cats=['IoT', 'AI'], featured=True, meta='Orange Digital Center, 2025',
@@ -37,6 +38,7 @@ PROJECTS = [
   links=[('Visit website', 'https://hydrofirma-launchpad.vercel.app/'), ('Source code', GH + '/P2E-Challenge-TSYP-13')]),
  dict(slug='cabinguard', title='CabinGuard-ADI', cats=['AI', 'Embedded'], featured=True, meta='IEEE VTS TSYP14, 2026',
   role='Project lead', figures=[('79/80', 'fainting episodes detected'), ('0', 'false stops in 22.2 h of driving data'), ('140/140', 'fault and attack tests passed')],
+  mini='Notices when a driver faints or has a seizure, then stops the car safely.',
   short='An in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated CAN commands.',
   tags=['Python', 'ESP32', 'CAN', 'Sensor fusion', 'Machine learning', 'MATLAB/Simulink', 'Cryptography'],
   alts=['3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone',
@@ -82,8 +84,9 @@ PROJECTS = [
   about=['This system monitors a vehicle remotely, in real time. <b>Three STM32 nodes on a CAN bus</b> sample voltage and temperature and exchange the readings.',
          'The data goes to the ThingSpeak cloud through a GSM module, where it can be followed live and logged.',
          'When the vehicle is inactive, the real-time clock drives a low-power sleep mode. That <b>cut power consumption by over 30%</b>.'], links=[]),
- dict(slug='ball-balancing-table', title='Ball Balancing Table', cats=['Embedded', 'IoT'], meta='ENSIT, 2024',
+ dict(slug='ball-balancing-table', title='Ball Balancing Table', cats=['Embedded', 'IoT'], clip=('assets/video/ball-table-loop', 'Silent clip of the real table tilting to keep a blue ball in the middle'), meta='ENSIT, 2024',
   role='Theory and MATLAB simulation', figures=[('4', 'controllers run on the real table'), ('4', 'people on the team')],
+  mini='A camera watches the ball and the table tilts to keep it in place.',
   short='A table that tilts itself to keep a ball in place, using a camera, a Raspberry Pi, an STM32 and two servomotors.',
   tags=['MATLAB', 'Simulink', 'PID control', 'STM32', 'Raspberry Pi', 'OpenCV', 'ThingSpeak'],
   alts=['The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame'],
@@ -155,6 +158,7 @@ HIGHLIGHTS = [  # shown in this order; the first two are also on the home page
          'I also designed and led <b>WIEImpact</b>, funded by a 2024 IEEE Pre-University STEM Grant and featured by TryEngineering. With 32 volunteers, we worked with 160 students. The share who saw themselves as future engineers rose <b>from 20% to 82%</b>.']),
  dict(slug='syp-hackathon', alt='Baha eddine Hammou holding the third place certificate on stage with two other people', title='3rd Place', org='IEEE R8 SYP Hackathon', when='2026', cat='Hackathon', icon='medal',
   text='Awarded to Hydrofirma, our smart hydroponic farming startup.', tags=['IoT', 'LoRa', 'Agritech'], project='hydrofirma',
+  links=[('See the official results', 'https://ieeer8.org/member-activities/humanitarian-activities/hum-details/r8-humanitarian-technologies-hackathon/')],
   facts=[('Project', 'Hydrofirma'), ('Team name', 'Aquafarmers'), ('My role', 'Founder and team lead'), ('Certificate date', '23 July 2026')],
   about=['We took <b>3rd place in the 2026 IEEE Region 8 humanitarian technologies hackathon</b> with Hydrofirma, a smart hydroponic farm built for dry, remote areas.',
          'Farms in these places often have no reliable internet. Hydrofirma works without it: ESP32 units measure and control each room, and send their data to a Raspberry Pi hub over long-range LoRa radio.']),
@@ -164,6 +168,12 @@ HIGHLIGHTS = [  # shown in this order; the first two are also on the home page
   about=['The Challenge PFE rewards end-of-studies projects by engineering students. I represented ENSIT and won <b>3rd place nationally</b>.',
          'My project was a connected system for hydroponic farms, built during my internship at Orange Digital Center. ESP32 room units control the farm, talk to a Raspberry Pi hub over LoRa and show their data live on a Node-RED dashboard.',
          'It later became the startup Hydrofirma.']),
+ dict(slug='unesco-ambassador', pos='50% 87%', alt='Flyer of the webinar Connecting Communities to Sustainable Water Technologies, with Baha eddine Hammou as moderator beside the two speakers', title='2nd Place', org='UNESCO Chair EDE Ambassadors 2026', when='2026', cat='Challenge', icon='medal',
+  text='Silver medal as an ambassador for sustainable cities, in the programme the UNESCO Chair runs with IEEE SIGHT.', tags=['Sustainable cities', 'Water', 'Outreach'],
+  links=[('Read the article (in French)', 'https://plumeseconomiques.com/fr/communique/la-chaire-unesco-ede-mobilise-les-chercheurs-et-ingenieurs-autour-des-defis-urbains-lies-au-nexus/')],
+  facts=[('Awarded by', 'UNESCO Chair EDE, ENIT'), ('Partner', 'IEEE SIGHT'), ('My role', 'Ambassador'), ('Awarded at', 'ICSRC 2026, Tunis')],
+  about=['The UNESCO Chair on water, waste and energy for sustainable cities chose its best ambassadors of 2026, and I won the <b>silver medal</b>. The results were announced at its international conference, ICSRC 2026, held in Tunis from 27 to 29 November.',
+         'Ambassadors promote the Sustainable Development Goals at their universities. Among other activities, I moderated a webinar on sustainable water technologies with an environmental engineer and an electrical engineer.']),
  dict(slug='tsyp14', alt='Four team members outdoors at night, holding the IEEE VTS certificate made out to ENSIT', title='3rd Place', org='CABINGUARD-ADI Challenge, TSYP 14', when='2026', cat='Challenge', icon='medal',
   text='For CabinGuard-ADI, a system that brings a car to a safe stop when the driver faints or has a seizure.', tags=['Driver safety', 'Sensor fusion', 'CAN'], project='cabinguard',
   facts=[('Challenge', 'CABINGUARD-ADI'), ('Organised by', 'IEEE VTS and EMBS, Tunisia Section'), ('Team', 'IEEE VTS ENSIT'), ('My role', 'Project lead')],
@@ -201,9 +211,11 @@ HIGHLIGHTS = [  # shown in this order; the first two are also on the home page
          'I represented the region in Grenoble, Kraków and Budapest, co-led the WIE ideathon at RTSI 2025 and ran its workshop at TSYP 13. I also co-lead <b>WIEPreneur</b>, a podcast about women founders and leaders in technology.']),
  dict(slug='sight', pos='50% 0%', alt='Baha eddine Hammou at the IEEE ENSIT SIGHT stand, beside large red SIGHT letters', title='Founder, IEEE ENSIT SIGHT', org='Higher National Engineering School of Tunis', when='2024 - 2025', cat='IEEE', icon='hand-heart',
   text='I founded the SIGHT group at ENSIT, which brings engineering students to humanitarian projects.', tags=['Humanitarian tech', 'Volunteering'],
+  links=[('Read the story on IEEE Region 8', 'https://ieeer8.org/member-activities/humanitarian-activities/hum-news-stories/recent-humanitarian-activities-across-region-8/')],
   facts=[('My role', 'Founder and Past Chair'), ('Recognition', 'SIGHT of the Month, April and May 2025')],
   about=['I founded the IEEE SIGHT group at ENSIT so that engineering students could work on <b>real humanitarian projects</b>, and chaired it from 2024 to 2025.',
-         'In that time the group ran Humanovators, started LumiLearn, and was named SIGHT of the Month in April and May 2025. I represented it at IHTC 2025 and PowerAfrica 2025. As past chair, I mentored the team that took 2nd place in its TSYP 14 challenge.']),
+         'In that time the group ran Humanovators, started LumiLearn, and was named SIGHT of the Month in April and May 2025. I represented it at IHTC 2025 and PowerAfrica 2025. As past chair, I mentored the team that took 2nd place in its TSYP 14 challenge.',
+         'With IEEE WIE ENSIT and the Tunisian Red Crescent, we also ran a first aid and sustainability day for <b>more than 150 pupils</b> in three primary schools. I co-wrote the story about it for IEEE Region 8.']),
 ]
 
 CERTS = [('TOEIC, C1 Level', 'English proficiency', 'toeic.png'), ('Fundamentals of Deep Learning', 'NVIDIA', 'nvidia.svg'), ('Azure AI Fundamentals', 'Microsoft', 'microsoft.svg')]
@@ -298,12 +310,18 @@ def picture(m, r, lazy=True):
     crop = s.startswith('crop:')
     return f'<span class="shot{" crop" if crop else ""}"><img src="{src(s[5:] if crop else small(s), r)}" alt="{e(alt)}" width="1200" height="750"{" loading=lazy" if lazy else ""}></span>'
 
+def cover(p, r):
+    """The picture on a project card: a short silent loop if there is one, else the first photo."""
+    if not p.get('clip'): return picture(p['media_all'][0], r)
+    f, alt = p['clip']
+    return f'<span class="shot"><video class="clip" muted loop playsinline preload="none" poster="{r}{f}.jpg" width="820" height="512" aria-label="{e(alt)}"><source src="{r}{f}.mp4" type="video/mp4"></video></span>'
+
 def project_card(p, r, cls='pcard', lvl='h2'):
     feat = '<span class="badge">Featured</span>' if p.get('featured') else ''
     text = e(' '.join([p['title'], p['short'], *p['tags'], *p['cats']]).lower())
     SEARCH_FR[html.unescape(text)] = ' '.join(html.unescape(fr_text(e(x))) for x in [p['title'], p['short'], *p['tags'], *p['cats']]).lower() + ' ' + html.unescape(text)
     return f'''<article class="card {cls}" data-cat="{' '.join(p['cats'])}" data-text="{text}">
-        {picture(p['media_all'][0], r)}
+        {cover(p, r)}
         <div class="pbody">
           <div class="phead"><{lvl}><a href="{r}project/{p['slug']}.html">{e(p['title'])}</a></{lvl}>{feat}</div>
           <p class="clamp">{e(p['short'])}</p>
@@ -386,6 +404,7 @@ def fr_page(h):
     h = ''.join(p if p.startswith('<script') else tag([p]) if re.match('<(?!/?b>)', p) else fr_text(p) if p.strip() else p for p in parts)
     # one folder deeper: shared files move up a level, page links stay inside /fr/
     h = re.sub(r'((?:src|href|poster)="|url\()((?:\.\./)*)(assets/|styles\.css|script\.js)', r'\1../\2\3', h)
+    h = re.sub(r'srcset="[^"]+"', lambda m: re.sub(r'((?:\.\./)*)assets/', r'../\1assets/', m[0]), h)
     h = h.replace('Hammou-CV.pdf', 'Hammou-CV-fr.pdf')
     return re.sub(r'assets/diagrams/(?=[\w-]+\.svg)', 'assets/diagrams/fr/', h)
 
@@ -491,21 +510,47 @@ def row(items, cls):
     one = ''.join(f'<div>{icon(i)}{e(n)}</div>' for i, n in items)
     return f'<div class="track {cls}">{one}<div class="dup">{one}</div></div>'
 
-jobs = ''.join(f'''
-    <article class="card job reveal">
-      <div class="org"><img src="assets/logos/{j['logo']}" alt="">{j['org']}<span>{j['place']}</span></div>
-      <div>
-        <div class="job-top"><h3>{j['title']}</h3><time>{j['when']}</time></div>
-        <p class="meta">{j['role']}</p>
-        <ul class="dots">{''.join(f'<li>{x}</li>' for x in j['points'])}</ul>
-        {tags(j['tags'])}
-        {f'<a class="see" href="project/{j["project"]}.html">{ph("arrow-square-out")} See the project</a>' if j.get('project') else ''}
-        {f'<a class="see" href="{j["link"][1]}" {ext}>{ph("arrow-square-out")} {j["link"][0]}</a>' if j.get('link') else ''}
-      </div>
-    </article>''' for j in JOBS)
+def job(j):
+    more = ''.join(f'<li>{x}</li>' for x in j['points'][1:])
+    links = (f'<a class="see" href="project/{j["project"]}.html">{ph("arrow-square-out")} See the project</a>' if j.get('project') else '') + (f'<a class="see" href="{j["link"][1]}" {ext}>{ph("arrow-square-out")} {j["link"][0]}</a>' if j.get('link') else '')
+    return f'''
+      <li class="job reveal">
+        <img src="assets/logos/{j['logo']}" alt="">
+        <div>
+          <div class="job-top"><h3>{j['title']}</h3><time>{j['when']}</time></div>
+          <p class="meta">{j['org']}, {j['place']}</p>
+          <p class="first">{j['points'][0]}</p>
+          {f'<details><summary><span class="more">Show more</span><span class="less">Show less</span></summary><ul class="dots">{more}</ul>{tags(j["tags"])}</details>' if more else ''}
+          {links}
+        </div>
+      </li>'''
 
-slides = '\n      '.join(project_card(p, '', 'slide', 'h3') for p in PROJECTS if p.get('featured'))
-nfeat = sum(1 for p in PROJECTS if p.get('featured'))
+# Home shows one big project and two smaller ones
+def tile(p, lead=False):
+    if lead:
+        s, alt = p['media_all'][0]
+        pic = f'<span class="shot"><img src="{small(s)}" srcset="{small(s)} 800w, {s} 1600w" sizes="(max-width:767px) 92vw, 700px" alt="{e(alt)}" width="1600" height="900" loading="lazy"></span>'
+    else: pic = cover(p, '')
+    n, t = p['figures'][0]
+    return f'''<article class="card tile{' lead-tile' if lead else ''}">
+        {pic}
+        <div class="tbody">
+          <div>
+            <h3 class="phead"><a href="project/{p['slug']}.html">{e(p['title'])}</a></h3>
+            <p>{e(p['short'] if lead else p['mini'])}</p>
+          </div>
+          {f'<p class="fact"><strong>{e(n)}</strong><span>{e(t)}</span></p>' if lead else ''}
+        </div>
+      </article>'''
+
+def duo(h):
+    pos = f' style="object-position:{h["pos"]}"' if h.get('pos') else ''
+    return f'''<article class="prize">
+        <img src="{small(award_photo(h))}" alt="{e(h.get('alt') or h['title'] + ', ' + h['org'])}" loading="lazy"{pos}>
+        <h3 class="phead"><a href="award/{h['slug']}.html">{e(h['title'])}</a></h3>
+        <p class="horg">{e(h['org'])}</p>
+        <p class="meta">{h['when']}</p>
+      </article>'''
 
 page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and PhD candidate in robust control of mobile robots, based in Tunis.', f'''  <section class="wrap hero">
     <div class="hero-text">
@@ -532,22 +577,28 @@ page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and
   </section>
 
   <section class="wrap reveal">
-    <h2>Skills</h2>
-    <p class="sub">The languages, boards, tools and protocols I work with.</p>
-    <div class="marquee" aria-hidden="true">{row(every[:11], '')}{row(every[11:], 'back')}</div>
-    <p class="all"><a href="skills.html">View all skills {ph('arrow-right')}</a></p>
-  </section>
-
-  <section class="wrap narrow">
-    <h2 class="reveal">Experience</h2>
-    <p class="sub reveal">Three engineering internships across IoT, telecom and machine learning.</p>{jobs}
+    <div class="head"><h2>Projects</h2><a class="see" href="projects.html">View all projects {ph('arrow-right')}</a></div>
+    <div class="bento">
+      {tile(BY['hydrofirma'], True)}
+      {tile(BY['cabinguard'])}
+      {tile(BY['ball-balancing-table'])}
+    </div>
   </section>
 
   <section class="wrap reveal" id="research">
-    <h2>Research</h2>
-    <p class="sub">Keeping a mobile robot on its path when the real world pushes back.</p>
     <div class="research">
+      <figure class="sim">
+        <canvas id="sim" role="img" aria-label="Animation of a robot following a figure-eight path while being pushed sideways"></canvas>
+        <div class="sim-bar">
+          <button class="btn small" id="comp" aria-pressed="true">Compensation: on</button>
+          <output id="err">Error 0.0 cm</output>
+        </div>
+        <label class="push" for="push">Sideways push <input type="range" id="push" min="0" max="2" step="0.1" value="1"></label>
+        <figcaption>Try it: switch compensation off, then push harder and watch the robot leave the path. This is a simplified browser simulation with a basic disturbance observer, not the thesis controller or its data.</figcaption>
+      </figure>
       <div>
+        <h2>Research</h2>
+        <p class="intro">Keeping a mobile robot on its path when the real world pushes back.</p>
         <h3>Joint PhD in Electrical Engineering</h3>
         <p class="meta">Robust control of mobile robots, 2025 - 2028 (expected)<br>National Engineering School of Tunis (ENIT) and Université Bourgogne Europe, Tunis and Dijon</p>
         <ul class="dots">
@@ -560,45 +611,36 @@ page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and
         <p><b>Electrical Engineering Degree</b>, Electronics and Embedded Systems<br><span class="meta">ENSIT, Tunis, 2022 - 2025, GPA 3.5</span></p>
         <p><b>Preparatory Cycle for Engineering Schools</b>, Physics and Technology<br><span class="meta">IPEI El Manar, 2020 - 2022</span></p>
       </div>
-      <figure class="sim">
-        <canvas id="sim" role="img" aria-label="Animation of a robot following a figure-eight path while being pushed sideways"></canvas>
-        <div class="sim-bar">
-          <button class="btn small" id="comp" aria-pressed="true">Compensation: on</button>
-          <output id="err">Error 0.0 cm</output>
-        </div>
-        <label class="push" for="push">Sideways push <input type="range" id="push" min="0" max="2" step="0.1" value="1"></label>
-        <figcaption>Try it: switch compensation off, then push harder and watch the robot leave the path. This is a simplified browser simulation with a basic disturbance observer, not the thesis controller or its data.</figcaption>
-      </figure>
     </div>
+  </section>
+
+  <section class="wrap work">
+    <div class="work-head reveal">
+      <h2>Experience</h2>
+      <p class="intro">Three engineering internships across IoT, telecom and machine learning.</p>
+    </div>
+    <ol class="jobs">{''.join(map(job, JOBS))}
+    </ol>
   </section>
 
   <section class="wrap reveal">
-    <h2>Honors and Awards</h2>
-    <p class="sub">Competitions, awards and volunteer leadership since 2022.</p>
-    <div class="grid2">
-      {(chr(10) + '      ').join(highlight_card(h, '', lvl='h3') for h in HIGHLIGHTS[:2])}
-    </div>
-    <p class="all"><a href="highlights.html">View all honors and awards {ph('arrow-right')}</a></p>
+    <h2>Skills</h2>
+    <p class="sub">The languages, boards, tools and protocols I work with.</p>
+    <div class="marquee" aria-hidden="true">{row(every[:11], '')}{row(every[11:], 'back')}</div>
+    <p class="all"><a href="skills.html">View all skills {ph('arrow-right')}</a></p>
   </section>
 
-  <section class="wrap reveal" aria-roledescription="carousel" aria-label="Featured projects">
-    <h2>Projects</h2>
-    <p class="sub">A selection of what I have designed and built.</p>
-    <div class="carousel">
-      <button class="arrow" data-go="-1" aria-label="Previous project">{ph('caret-left')}</button>
-      <div class="slides" tabindex="0">
-      {slides}
-      </div>
-      <button class="arrow" data-go="1" aria-label="Next project">{ph('caret-right')}</button>
+  <section class="wrap reveal">
+    <div class="head"><h2>Honors and Awards</h2><a class="see" href="highlights.html">View all honors and awards {ph('arrow-right')}</a></div>
+    <div class="duo">
+      {(chr(10) + '      ').join(map(duo, HIGHLIGHTS[:2]))}
     </div>
-    <div class="under"><div class="bars">{''.join(f'<button aria-label="Show project {i+1}"{" aria-current=true" if i == 0 else ""}></button>' for i in range(nfeat))}</div>
-    <a href="projects.html">View all projects {ph('arrow-right')}</a></div>
   </section>
 ''')
 
 # PhD research
 nums = lambda xs: '<ul class="nums">' + ''.join(f'<li><strong>{e(n)}</strong><span>{e(t)}</span></li>' for n, t in xs) + '</ul>'
-fig = lambda f, alt, cap, w, h, x='': f'<figure class="fig{x}"><img src="assets/research/{f}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+fig = lambda f, alt, cap, w, h, x='': f'<figure class="fig{x}"><img src="assets/research/{f}" alt="{e(alt)}" width="{w}" height="{h}" {'fetchpriority="high"' if f == 'robot-track.jpg' else 'loading="lazy"'}><figcaption>{cap}</figcaption></figure>'
 page('research.html', 'PhD Research', f'PhD research of {NAME} on robust control and safe navigation of mobile robots, at ENIT and Université Bourgogne Europe.', title('My PhD Research', 'Mobile robots that hold their path when something pushes them, and stay out of places they must not enter.') + f'''
   <section class="wrap" aria-label="About the thesis">
     {fig('robot-track.jpg', 'A small two-wheeled TurtleBot3 robot at the centre of a figure-eight track taped on the floor, with a leaf blower aimed at it', 'The TurtleBot3 on its figure-eight track during a wind test. The leaf blower pushes it off course.', 1600, 762)}
@@ -656,6 +698,7 @@ page('research.html', 'PhD Research', f'PhD research of {NAME} on robust control
         <p class="horg">Conference paper and talk, CESS 2026</p>
         <p class="meta">October 28 - 30, 2026, Hammamet, Tunisia</p>
         <p>Baha eddine Hammou, Imen Saidi, Amine Abadi and Toufik Bakir. International Conference on Control, Energy, and Smart Systems.</p>
+        <a class="see" href="https://www.researchgate.net/publication/417304208_Adaptive_A_Navigation_Planning_for_Safe_TurtleBot3_Operation_Amid_Obstacles_in_Medical_Environments" {ext}>{ph('arrow-square-out')} See it on ResearchGate</a>
       </div>
     </article>
     <p class="sub under-talk">A journal article on the control part of the thesis has been submitted.</p>
@@ -743,6 +786,7 @@ for n, h in enumerate(HIGHLIGHTS):
     second = f'assets/highlights/{h["slug"]}-2.jpg'
     if (ROOT / second).exists(): pic += f'<img src="../{second}" alt="{e(h["alt2"])}" loading="lazy">'
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in h['facts'])
+    acts = (f'<a class="btn solid" href="../project/{proj["slug"]}.html">See the {e(proj["title"])} project</a>' if proj else '') + ''.join(f'<a class="see" href="{u}" {ext}>{ph("arrow-square-out")} {t}</a>' for t, u in h.get('links', []))
     more = [HIGHLIGHTS[(n + k) % len(HIGHLIGHTS)] for k in (1, 2)]
     page(f'award/{h["slug"]}.html', f'{h["title"]}, {h["org"]}', h['text'], f'''  <article class="wrap detail award">
     <p class="back"><a href="../highlights.html">{ph('arrow-left')} All honors and awards</a></p>
@@ -754,7 +798,7 @@ for n, h in enumerate(HIGHLIGHTS):
         <div class="about">{''.join(f'<p>{x}</p>' for x in h['about'])}</div>
         <dl class="facts">{facts}</dl>
         {tags(h['tags'])}
-        {f'<div class="actions"><a class="btn solid" href="../project/{proj["slug"]}.html">See the {e(proj["title"])} project</a></div>' if proj else ''}
+        {f'<div class="actions">{acts}</div>' if acts else ''}
       </div>
     </div>
   </article>
