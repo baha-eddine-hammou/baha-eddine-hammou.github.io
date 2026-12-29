@@ -673,6 +673,7 @@ page('research.html', 'PhD Research', f'PhD research of {NAME} on robust control
       </div>
       {fig('robot-wind.jpg', 'A leaf blower on an orange block, aimed along a taped line at the TurtleBot3 robot', 'A newer wind test, separate from the results shown here.', 1200, 675)}
     </div>
+    <figure class="fig gap-top"><span class="shot"><video class="clip" muted loop playsinline preload="none" poster="assets/video/wind-test-loop.jpg" width="1440" height="676" aria-label="Silent clip of a wind test: a person aims a leaf blower at the TurtleBot3 while it drives a small loop on the lab floor"><source src="assets/video/wind-test-loop.mp4" type="video/mp4"></video></span><figcaption>Another newer wind test: the robot drives a small loop while a leaf blower is aimed at it. It is also separate from the results above.</figcaption></figure>
   </section>
 
   <section class="wrap reveal">

@@ -269,6 +269,7 @@ figcaption{font-size:.92rem;color:var(--muted)}
 .won:hover span{text-decoration:underline;text-underline-offset:4px}
 .glance p:first-child{margin-top:0}
 .fig img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.fig .shot{margin:0;aspect-ratio:1440/676}
 .fig figcaption{margin-top:12px}
 .research-row{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
 .research-row.flip{grid-template-columns:1.15fr 1fr}
