@@ -4,7 +4,7 @@ Photos are picked up automatically:
   assets/projects/<slug>/1.jpg, 2.jpg ...   shown first in that project's gallery
                                             (describe them in the project's alts=[...])
   assets/highlights/<slug>.jpg              replaces the icon on that award
-  assets/highlights/<slug>-2.jpg            second photo on its details page (alt2='...')
+  assets/highlights/<slug>-2.jpg            second and third (-3) photos on its details page (alt2='...', alt3='...')
                                             (describe it in the highlight's alt='...')
 """
 import html
@@ -110,6 +110,18 @@ PROJECTS = [
          'Getting it onto the chip was the hardest part: TensorFlow Lite kept changing, header files were missing, and the last step with STM32Cube.AI added its own problems. The result did not fully meet my expectations, but it taught me that <b>memory, more than accuracy, decides which model can run at the edge</b>.',
          'The project was supervised by Mrs. Ibtissem Malouche.'],
   links=[('Source code', GH + '/Data-Management-Systems-with-STM32-and-LLM')]),
+ dict(slug='waste-robots', title='Waste Collection Drone and Robot', cats=['AI', 'Embedded'], meta='TSYP 12, 2024',
+  role='Research and design', figures=[('4th', 'place at TSYP 12'), ('772', 'drone photos in the training dataset'), ('10', 'routes planned in one simulated run')],
+  short='Two prototypes designed to work together: a drone spots waste from the air, and a ground robot drives there, picks it up and sorts it.',
+  tags=['YOLOv8', 'Jetson Nano', 'Computer vision', 'Genetic algorithm', 'SLAM', 'GPS'],
+  diagram=[['Drone|finds the waste'], ['Cloud|plans the routes'], ['Ground robot|collects and sorts']], links_txt=['position', 'route'],
+  alts=['3D model of the ground robot: a four-wheeled base with a robotic arm, a camera and red, yellow and green sorting bins',
+        'A webcam test of the detection software, with boxes drawn around the objects it recognises on a computer screen',
+        'Plot of the routes planned for ten vehicles, each leaving a central depot and coming back to it',
+        'The project poster shown at TSYP 12, titled Climate Action through Robotics'],
+  about=['This was our answer to the <b>"Climate Action through Robotics" challenge at TSYP 12</b>. Many people still collect rubbish by hand, which puts their health at risk, and the trucks that follow them burn fuel. Our solution is a drone and a ground robot that share the work.',
+         'The drone spots the waste and sends its position to the cloud, which plans the routes. A robot then drives there, picks the waste up with its arm and sorts it. <b>GPS brings the robot close, and SLAM guides it</b> around obstacles for the last metres. Batteries charged from solar and other clean energy power the system.',
+         'I did the <b>research and the design of the solution</b>, and the team built prototypes of the drone and the robot. For the software, a <b>YOLOv8 detector trained on the public UAVWaste drone photos ran on a Jetson Nano</b>, and a genetic algorithm planned the routes of a robot fleet. The first picture is the 3D model of the robot.'], links=[]),
  dict(slug='life-saver', title='Life Saver Chatbot', cats=['Software'], meta='Hexabot plugin, 2024',
   role='Plugin development', figures=[('3', 'paths: danger, shelter, contacts'), ('2', 'people on the team')],
   short='A hackathon prototype of a chatbot that warns people about dangerous weather and guides them to help.',
@@ -184,15 +196,15 @@ HIGHLIGHTS = [  # shown in this order; the first two are also on the home page
   facts=[('Awarded to', 'IEEE ENSIT Student Branch'), ('Activity', 'Humanovators 1.0, 5 April 2025'), ('My role', 'Event Manager'), ('Attendance', '100+')],
   about=['The IEEE Darrel Chong award recognises student branch activities. Ours won <b>Bronze for Humanovators 1.0</b>, a social entrepreneurship event that turns social and environmental challenges into ideas for new ventures.',
          'I was the <b>Event Manager</b>. More than 100 people attended, and IEEE SIGHT featured the event. I then co-managed the second edition, Humanovators 2.0.']),
- dict(slug='tsyp-p2e', alt='The Hydrofirma farm unit with its pumps and tubing connected, as shown in the P2E Challenge presentation', title='3rd Place', org='TSYP 13 P2E Challenge', when='', cat='Challenge', icon='medal',
+ dict(slug='tsyp-p2e', alt='Baha eddine Hammou and three teammates at the IEEE ENSIT stand, holding the third place certificate and a small display with plants and a Global Goals sign', alt2='The teams on stage at TSYP 13 for the SIGHT and TEMS/SSIT challenge winners announcement', alt3='Team selfie at the TSYP 13 ceremony with the P2E third place certificate', title='3rd Place', org='TSYP 13 P2E Challenge', when='2025', cat='Challenge', icon='medal',
   text='Hydrofirma again, this time presented as a full product with a business case.', tags=['Agritech', 'Pitching'], project='hydrofirma',
-  facts=[('Event', 'TSYP 13'), ('Project', 'Hydrofirma'), ('My role', 'Project and team lead')],
+  facts=[('Challenge', 'P2E: Power To Empower'), ('Organised by', 'IEEE SIGHT and SSIT/TEMS, Tunisia Section'), ('Awarded to', 'IEEE ENSIT Student Branch'), ('Project', 'Hydrofirma'), ('My role', 'Project and team lead')],
   about=['Hydrofirma took <b>3rd place in the P2E Challenge at TSYP 13</b>. This time we had to present more than a prototype: a full product with a business case.',
          'The competition version also added an optional camera module that checks leaves for early signs of disease.']),
- dict(slug='tn2056', alt='Hydrofirma room unit prototype: a white 3D-printed case with two pumps on the front, a pH board, an ultrasonic sensor and wiring under a clear lid', title='Finalist', org='TN2056 Challenge', when='2026', cat='Challenge', icon='medal',
+ dict(slug='tn2056', pos='50% 30%', alt='Baha eddine Hammou and a teammate on stage holding the TN 2056 certificate made out to ENSIT', alt2='All the TN 2056 teams on stage at the TSYP 13 winners announcement', title='Finalist', org='TN2056 Challenge', when='2025', cat='Challenge', icon='medal',
   text='Hydrofirma reached the final of this national innovation challenge.', tags=['Agritech', 'Pitching'], project='hydrofirma',
   links=[('Visit the challenge website', 'https://tn2056.ieee.tn/')],
-  facts=[('Challenge', 'TN2056'), ('Project', 'Hydrofirma'), ('My role', 'Project and team lead')],
+  facts=[('Challenge', 'TN2056'), ('Announced at', 'TSYP 13'), ('Project', 'Hydrofirma'), ('My role', 'Project and team lead')],
   about=['Hydrofirma was a <b>finalist in the TN2056 challenge</b>, a national competition where students and engineers build solutions to real problems.',
          'We presented our smart hydroponic farm: units that measure and control each growing room, and report by long-range radio without needing the internet.']),
  dict(slug='tech4good-funding', alt='Two solar panels on the school roof in Siliana, with a team member fixing the mount', title='Project Funding', org='IEEE Tech4Good', when='2025', cat='IEEE', icon='sun',
@@ -210,6 +222,11 @@ HIGHLIGHTS = [  # shown in this order; the first two are also on the home page
   facts=[('Challenge', 'Non-Technical Challenge'), ('Team', 'IEEE ENSIT SIGHT')],
   about=['Our IEEE ENSIT SIGHT team won <b>2nd place in the Non-Technical Challenge</b> at the fourth SIGHT Day Congress.',
          'SIGHT is the IEEE programme that uses technology to help communities. I founded the ENSIT group.']),
+ dict(slug='tsyp12', pos='8% 50%', alt='Baha eddine Hammou on stage at TSYP 12 with the other challenge participants and organisers', alt2='Baha eddine Hammou in a yellow hoodie, pitching the project to a seated audience, with a drone on the table and the poster on the wall behind', alt3='Certificate of Achievement presented to ENSIT SB for 4th place in the TSYP 12 Technical Challenge, Climate Action through Robotics', title='4th Place', org='TSYP 12 Technical Challenge', when='2024', cat='Challenge', icon='medal',
+  text='For a drone and a ground robot, built as prototypes, that find, collect and sort waste together.', tags=['Robotics', 'Climate action'], project='waste-robots',
+  facts=[('Challenge', 'Climate Action through Robotics'), ('Organised by', 'IEEE PES, RAS and SIGHT, Tunisia Section'), ('Awarded to', 'IEEE ENSIT Student Branch'), ('My role', 'Research, design and pitch')],
+  about=['Our IEEE ENSIT team took <b>4th place in the TSYP 12 Technical Challenge, "Climate Action through Robotics"</b>. I researched and designed the solution, then pitched it at the congress.',
+         'In our solution, a drone spots waste from the air and a ground robot picks it up and sorts it, both running on clean energy. <b>We built a prototype of the drone and of the robot</b>, tested the detection software and simulated the routes.']),
  dict(slug='wie-r8', alt='Baha eddine Hammou on stage giving a keynote on WIE Region 8 opportunities', title='WIE Region 8 Collaborations', org='Corresponding Member, IEEE WIE Region 8', when='2025 - Present', cat='IEEE', icon='handshake',
   text='I lead the collaboration team, which has closed 14+ partnerships, and represented the region in Grenoble, Kraków and Budapest.', tags=['Partnerships', 'Team lead'],
   facts=[('My role', 'Corresponding Member, collaboration lead'), ('Region', 'Europe, Middle East and Africa'), ('Partnerships', '14+')],
@@ -576,7 +593,7 @@ page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and
   <section class="wrap" aria-label="Key figures">
     <ul class="stats">
       <li><strong>{len(PROJECTS)}</strong><span>engineering projects built</span></li>
-      <li><strong>{sum(h['slug'] not in ('wie-r8', 'sight') for h in HIGHLIGHTS)}</strong><span>awards and top 3 places</span></li>
+      <li><strong>{sum(h['slug'] not in ('wie-r8', 'sight') for h in HIGHLIGHTS)}</strong><span>awards, prizes and finals</span></li>
       <li><strong>14+</strong><span>IEEE partnerships closed</span></li>
       <li><strong>200+</strong><span>students reached in STEM outreach</span></li>
     </ul>
@@ -788,8 +805,8 @@ STORY = {'hydrofirma': lambda btns: dict(
         <span class="rbody"><span class="meta">International, 2026</span><strong>3rd Place, IEEE R8 SYP Hackathon</strong><span>The humanitarian technologies hackathon of IEEE Region 8, which covers Europe, the Middle East and Africa.</span></span></a>
       <div class="rlist">
         {result('orange-pfe', 'National, 2025', "3rd Place, Orange's Challenge PFE", 'For end-of-studies projects by engineering students across Tunisia.')}
-        {result('tsyp-p2e', 'National', '3rd Place, TSYP 13 P2E Challenge', 'For turning a prototype into a full product with a business case.')}
-        {result('tn2056', 'National, 2026', 'Finalist, TN2056 Challenge', 'For students and engineers who build solutions to real problems.')}
+        {result('tsyp-p2e', 'National, 2025', '3rd Place, TSYP 13 P2E Challenge', 'For turning a prototype into a full product with a business case.')}
+        {result('tn2056', 'National, 2025', 'Finalist, TN2056 Challenge', 'For students and engineers who build solutions to real problems.')}
       </div>
     </div>
   </section>
@@ -864,8 +881,9 @@ page('highlights.html', 'Honors and Awards', f'Honors, awards and IEEE leadershi
 for n, h in enumerate(HIGHLIGHTS):
     f, proj = award_photo(h), BY.get(h.get('project'))
     pic = f'<img src="../{f}" alt="{e(h["alt"])}">' if f else ''
-    second = f'assets/highlights/{h["slug"]}-2.jpg'
-    if (ROOT / second).exists(): pic += f'<img src="../{second}" alt="{e(h["alt2"])}" loading="lazy">'
+    for k in (2, 3):
+        extra = f'assets/highlights/{h["slug"]}-{k}.jpg'
+        if (ROOT / extra).exists(): pic += f'<img src="../{extra}" alt="{e(h[f"alt{k}"])}" loading="lazy">'
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in h['facts'])
     acts = (f'<a class="btn solid" href="../project/{proj["slug"]}.html">See the {e(proj["title"])} project</a>' if proj else '') + ''.join(f'<a class="see" href="{u}" {ext}>{ph("arrow-square-out")} {t}</a>' for t, u in h.get('links', []))
     more = [HIGHLIGHTS[(n + k) % len(HIGHLIGHTS)] for k in (1, 2)]

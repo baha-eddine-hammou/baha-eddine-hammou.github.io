@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waste Collection Drone and Robot | Baha eddine Hammou</title>
+<meta name="description" content="Two prototypes designed to work together: a drone spots waste from the air, and a ground robot drives there, picks it up and sorts it.">
+<meta name="theme-color" content="#0a1411">
+<meta property="og:title" content="Waste Collection Drone and Robot | Baha eddine Hammou">
+<meta property="og:description" content="Two prototypes designed to work together: a drone spots waste from the air, and a ground robot drives there, picks it up and sorts it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://baha-eddine-hammou.github.io/assets/projects/waste-robots/1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://baha-eddine-hammou.github.io/project/waste-robots.html">
+<meta property="og:url" content="https://baha-eddine-hammou.github.io/project/waste-robots.html">
+<link rel="alternate" hreflang="en" href="https://baha-eddine-hammou.github.io/project/waste-robots.html">
+<link rel="alternate" hreflang="fr" href="https://baha-eddine-hammou.github.io/fr/project/waste-robots.html">
+<link rel="alternate" hreflang="x-default" href="https://baha-eddine-hammou.github.io/project/waste-robots.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="flow" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="../index.html" aria-label="Baha eddine Hammou, home">B<span>H</span></a>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <nav id="links" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
+      <a href="../projects.html" aria-current=page>Projects</a>
+      <a href="../highlights.html">Honors &amp; Awards</a>
+      <a href="../skills.html">Skills</a>
+      <a href="../contact.html">Contact</a>
+      <a class="lang" href="../fr/project/waste-robots.html" lang="fr" hreflang="fr" aria-label="FR, version française">FR</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap detail">
+    <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> All projects</a></p>
+    <h1 class="title">Waste Collection Drone and Robot</h1>
+    <p class="meta">TSYP 12, 2024</p>
+    <div class="gallery">
+      <div class="stage"><span class="view"><img src="../assets/projects/waste-robots/1.jpg" alt="3D model of the ground robot: a four-wheeled base with a robotic arm, a camera and red, yellow and green sorting bins"></span><span class="view" hidden><img src="../assets/projects/waste-robots/2.jpg" alt="A webcam test of the detection software, with boxes drawn around the objects it recognises on a computer screen" loading=lazy></span><span class="view" hidden><img src="../assets/projects/waste-robots/3.png" alt="Plot of the routes planned for ten vehicles, each leaving a central depot and coming back to it" loading=lazy></span><span class="view" hidden><img src="../assets/projects/waste-robots/4.jpg" alt="The project poster shown at TSYP 12, titled Climate Action through Robotics" loading=lazy></span><span class="view" hidden><img src="../assets/diagrams/waste-robots.svg" alt="System diagram of Waste Collection Drone and Robot" loading=lazy></span></div>
+      <div class="thumbs"><button data-view="0" aria-label="Show: 3D model of the ground robot: a four-wheeled base with a robotic arm, a camera and red, yellow and green sorting bins" aria-current=true><img src="../assets/thumbs/projects-waste-robots-1.webp" alt=""></button><button data-view="1" aria-label="Show: A webcam test of the detection software, with boxes drawn around the objects it recognises on a computer screen"><img src="../assets/thumbs/projects-waste-robots-2.webp" alt=""></button><button data-view="2" aria-label="Show: Plot of the routes planned for ten vehicles, each leaving a central depot and coming back to it"><img src="../assets/thumbs/projects-waste-robots-3.webp" alt=""></button><button data-view="3" aria-label="Show: The project poster shown at TSYP 12, titled Climate Action through Robotics"><img src="../assets/thumbs/projects-waste-robots-4.webp" alt=""></button><button data-view="4" aria-label="Show: System diagram of Waste Collection Drone and Robot"><img src="../assets/diagrams/waste-robots.svg" alt=""></button></div>
+    </div>
+    <p class="tags"><span>YOLOv8</span><span>Jetson Nano</span><span>Computer vision</span><span>Genetic algorithm</span><span>SLAM</span><span>GPS</span></p>
+    <div class="detail-in">
+      <div>
+        <h2>About the project</h2>
+        <div class="about"><p>This was our answer to the <b>"Climate Action through Robotics" challenge at TSYP 12</b>. Many people still collect rubbish by hand, which puts their health at risk, and the trucks that follow them burn fuel. Our solution is a drone and a ground robot that share the work.</p><p>The drone spots the waste and sends its position to the cloud, which plans the routes. A robot then drives there, picks the waste up with its arm and sorts it. <b>GPS brings the robot close, and SLAM guides it</b> around obstacles for the last metres. Batteries charged from solar and other clean energy power the system.</p><p>I did the <b>research and the design of the solution</b>, and the team built prototypes of the drone and the robot. For the software, a <b>YOLOv8 detector trained on the public UAVWaste drone photos ran on a Jetson Nano</b>, and a genetic algorithm planned the routes of a robot fleet. The first picture is the 3D model of the robot.</p></div>
+        
+      </div>
+      <aside class="card glance" aria-label="Key facts">
+        <ul><li><strong>4th</strong><span>place at TSYP 12</span></li><li><strong>772</strong><span>drone photos in the training dataset</span></li><li><strong>10</strong><span>routes planned in one simulated run</span></li></ul>
+        <p><span class="meta">My role</span><br><b>Research and design</b></p>
+        <p class="meta">Awards</p><a class="won" href="../award/tsyp12.html"><i class="ph ph-trophy" aria-hidden="true"></i><span>4th Place, TSYP 12 Technical Challenge</span></a>
+      </aside>
+    </div>
+  </article>
+
+  <section class="wrap reveal">
+    <h2>Similar projects</h2>
+    <p class="sub">You might also be interested in these.</p>
+    <div class="grid2">
+      <article class="card pcard" data-cat="AI Embedded" data-text="cabinguard-adi an in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated can commands. python esp32 can sensor fusion machine learning matlab/simulink cryptography ai embedded">
+        <span class="shot"><img src="../assets/thumbs/projects-cabinguard-1.webp" alt="3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/cabinguard.html">CabinGuard-ADI</a></h3><span class="badge">Featured</span></div>
+          <p class="clamp">An in-cabin system that notices when a driver faints or has a seizure, then brings the car to a safe stop through authenticated CAN commands.</p>
+          <p class="tags"><span>Python</span><span>ESP32</span><span>CAN</span><span>Sensor fusion</span><span>Machine learning</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
+        </div>
+      </article>
+      <article class="card pcard" data-cat="AI Embedded" data-text="edge ai on stm32 shrinking a language model until it fits on a microcontroller that reads the temperature and gives advice. stm32 tensorflow lite stm32cube.ai python quantization distillation ai embedded">
+        <span class="shot"><img src="../assets/thumbs/projects-edge-ai-stm32-1.webp" alt="The STM32F4 Discovery board wired to a small blue LCD that shows a temperature reading" width="1200" height="750" loading=lazy></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/edge-ai-stm32.html">Edge AI on STM32</a></h3></div>
+          <p class="clamp">Shrinking a language model until it fits on a microcontroller that reads the temperature and gives advice.</p>
+          <p class="tags"><span>STM32</span><span>TensorFlow Lite</span><span>STM32Cube.AI</span><span>Python</span><span>Quantization</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="sub">Email is the best way to reach me.</p>
+    <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copy email address"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copy phone number"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
+    <p class="meta also">You can also find me here</p>
+    <p class="social">
+      <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+    </p>
+    <p class="copy">© 2026 Baha eddine Hammou</p>
+    <p id="status" class="sr" role="status"></p>
+  </div>
+</footer>
+<a class="totop" href="#top"><i class="ph ph-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
+<script src="../script.js"></script>
+</body>
+</html>
