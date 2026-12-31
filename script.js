@@ -48,7 +48,7 @@ thumbs.forEach((b, i) => b.onclick = () => {
 });
 
 /* Click a photo or diagram to see it full screen */
-const pics = [...document.querySelectorAll('.view img, .award-pic img, .fig img')];
+const pics = [...document.querySelectorAll('.view img, .award-pic img, .fig img')].filter(p => !p.closest('a'));
 if (pics.length) {
   const box = document.createElement('dialog');
   box.setAttribute('aria-label', say('Full-size picture', 'Image en plein écran'));

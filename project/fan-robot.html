@@ -55,7 +55,8 @@
     <div class="detail-in">
       <div>
         <h2>About the project</h2>
-        <div class="about"><p>My <b>first embedded systems project</b> grew into two STM32F4 systems that work as one connected setup.</p><p>The first controls the speed of three fans from three potentiometers. I programmed the STM32F4 <b>at register level</b>, with PWM to set the fan speeds and external interrupts (EXTI). The potentiometer readings go to a phone through a Bluetooth module connected over USART.</p><p>The second drives a four-motor robot. It receives the data from the fan hub and sends it to the <b>ThingSpeak cloud</b> through an ESP8266 Wi-Fi module.</p></div>
+        <div class="about"><p>My <b>first embedded systems project</b> grew into two STM32F4 systems that work as one connected setup.</p><p>The first controls the speed of three fans from three potentiometers. The potentiometer readings go to a phone through a Bluetooth module connected over USART.</p><p>The second drives a four-motor robot. It receives the data from the fan hub and sends it to the <b>ThingSpeak cloud</b> through an ESP8266 Wi-Fi module.</p></div>
+        <h2 class="next">What I did</h2><div class="about"><p>I programmed the STM32F4 <b>at register level</b>, without a ready-made driver library: PWM to set the fan speeds, external interrupts (EXTI), and serial links (USART) to the wireless modules. A timer starts each potentiometer reading, and DMA stores it in memory without using the processor.</p></div>
         <div class="actions"><a class="btn solid" href="https://www.linkedin.com/posts/baha-eddine-hammou_thrilled-to-share-my-first-embedded-systems-ugcPost-7164369594462285824-u0et/" target="_blank" rel="noopener">LinkedIn post</a></div>
       </div>
       <aside class="card glance" aria-label="Key facts">
@@ -70,21 +71,21 @@
     <h2>Similar projects</h2>
     <p class="sub">You might also be interested in these.</p>
     <div class="grid2">
+      <article class="card pcard" data-cat="Embedded IoT" data-text="ball balancing table a table that tilts itself to keep a ball in place, using a camera, a raspberry pi, an stm32 and two servomotors. matlab simulink pid control stm32 raspberry pi opencv thingspeak embedded iot">
+        <span class="shot"><video class="clip" muted loop playsinline preload="none" poster="../assets/video/ball-table-loop.jpg" width="820" height="512" aria-label="Silent clip of the real table tilting to keep a blue ball in the middle"><source src="../assets/video/ball-table-loop.mp4" type="video/mp4"></video></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/ball-balancing-table.html">Ball Balancing Table</a></h3><span class="badge">Featured</span></div>
+          <p class="clamp">A table that tilts itself to keep a ball in place, using a camera, a Raspberry Pi, an STM32 and two servomotors.</p>
+          <p class="tags"><span>MATLAB</span><span>Simulink</span><span>PID control</span><span>STM32</span><span>Raspberry Pi</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
+        </div>
+      </article>
       <article class="card pcard" data-cat="IoT Embedded" data-text="lumilearn a solar-powered learning hub that serves lessons over local wi-fi to a rural school with no grid power or internet. raspberry pi wi-fi hotspot solar power offline first iot embedded">
         <span class="shot"><img src="../assets/thumbs/projects-lumilearn-1.webp" alt="LumiLearn website home page, with a welcome message, a search box and links to audio books, stories, courses, quizzes and games" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h3><a href="../project/lumilearn.html">LumiLearn</a></h3><span class="badge">Featured</span></div>
           <p class="clamp">A solar-powered learning hub that serves lessons over local Wi-Fi to a rural school with no grid power or internet.</p>
           <p class="tags"><span>Raspberry Pi</span><span>Wi-Fi hotspot</span><span>Solar power</span><span>Offline first</span></p>
-          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
-        </div>
-      </article>
-      <article class="card pcard" data-cat="Embedded IoT" data-text="vehicle monitoring over can three stm32 nodes share voltage and temperature readings over a can bus, then send them to the cloud over gsm. stm32 can gsm thingspeak low power embedded c embedded iot">
-        <span class="shot"><img src="../assets/diagrams/can-monitoring.svg" alt="System diagram of Vehicle Monitoring over CAN" width="1200" height="750" loading=lazy></span>
-        <div class="pbody">
-          <div class="phead"><h3><a href="../project/can-monitoring.html">Vehicle Monitoring over CAN</a></h3></div>
-          <p class="clamp">Three STM32 nodes share voltage and temperature readings over a CAN bus, then send them to the cloud over GSM.</p>
-          <p class="tags"><span>STM32</span><span>CAN</span><span>GSM</span><span>ThingSpeak</span><span>Low power</span></p>
           <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> See more</span>
         </div>
       </article>

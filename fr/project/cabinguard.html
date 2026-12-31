@@ -47,16 +47,14 @@
     <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Tous les projets</a></p>
     <h1 class="title">CabinGuard-ADI</h1>
     <p class="meta">IEEE VTS TSYP14, 2026</p>
-    <div class="gallery">
-      <div class="stage"><span class="view"><img src="../../assets/projects/cabinguard/1.jpg" alt="Rendu 3D du banc CabinGuard : siège conducteur avec capteurs, volant, deux nœuds ESP32 sur un bus CAN, ordinateur et téléphone"></span><span class="view" hidden><img src="../../assets/projects/cabinguard/2.jpg" alt="L'électronique de CabinGuard sur le banc : deux plaques d'essai avec des capteurs de force, un potentiomètre et un capteur de mouvement, câblés à des cartes ESP32" loading=lazy></span><video class="view" controls preload="none" playsinline poster="../../assets/video/cabinguard.jpg" aria-label="Vidéo de démonstration de deux minutes : une fausse commande de freinage est rejetée, puis un évanouissement simulé se termine par un arrêt en sécurité et un message d'urgence" hidden><source src="../../assets/video/cabinguard.mp4" type="video/mp4"></video><span class="view" hidden><img src="../../assets/figures/cabinguard-dashboard.webp" alt="Tableau de bord CabinGuard pendant une crise simulée, la voiture freinant vers la bande d'arrêt d'urgence" loading=lazy></span><span class="view" hidden><img src="../../assets/figures/cabinguard-architecture.webp" alt="Schéma d'architecture, des capteurs à la fusion, à la logique d'arrêt et à la passerelle CAN" loading=lazy></span><span class="view" hidden><img src="../../assets/figures/cabinguard-fault-matrix.webp" alt="Matrice de pannes et d'attaques avec 140 essais réussis sur 140" loading=lazy></span></div>
-      <div class="thumbs"><button data-view="0" aria-label="Afficher : Rendu 3D du banc CabinGuard : siège conducteur avec capteurs, volant, deux nœuds ESP32 sur un bus CAN, ordinateur et téléphone" aria-current=true><img src="../../assets/thumbs/projects-cabinguard-1.webp" alt=""></button><button data-view="1" aria-label="Afficher : L'électronique de CabinGuard sur le banc : deux plaques d'essai avec des capteurs de force, un potentiomètre et un capteur de mouvement, câblés à des cartes ESP32"><img src="../../assets/thumbs/projects-cabinguard-2.webp" alt=""></button><button data-view="2" aria-label="Afficher : Vidéo de démonstration de deux minutes : une fausse commande de freinage est rejetée, puis un évanouissement simulé se termine par un arrêt en sécurité et un message d'urgence"><img src="../../assets/video/cabinguard.jpg" alt=""><span class="play"><i class="ph ph-play" aria-hidden="true"></i></span></button><button data-view="3" aria-label="Afficher : Tableau de bord CabinGuard pendant une crise simulée, la voiture freinant vers la bande d'arrêt d'urgence"><img src="../../assets/thumbs/figures-cabinguard-dashboard.webp" alt=""></button><button data-view="4" aria-label="Afficher : Schéma d'architecture, des capteurs à la fusion, à la logique d'arrêt et à la passerelle CAN"><img src="../../assets/thumbs/figures-cabinguard-architecture.webp" alt=""></button><button data-view="5" aria-label="Afficher : Matrice de pannes et d'attaques avec 140 essais réussis sur 140"><img src="../../assets/thumbs/figures-cabinguard-fault-matrix.webp" alt=""></button></div>
-    </div>
+    <div class="fig hero-shot"><img src="../../assets/projects/cabinguard/1.jpg" alt="Rendu 3D du banc CabinGuard : siège conducteur avec capteurs, volant, deux nœuds ESP32 sur un bus CAN, ordinateur et téléphone" width="1238" height="684" fetchpriority="high"></div>
     <p class="tags"><span>Python</span><span>ESP32</span><span>CAN</span><span>Fusion de capteurs</span><span>Apprentissage automatique</span><span>MATLAB/Simulink</span><span>Cryptographie</span></p>
     <div class="detail-in">
       <div>
-        <h2>À propos du projet</h2>
-        <div class="about"><p>CabinGuard-ADI surveille <b>l'incapacité soudaine du conducteur</b>. Une caméra sur la colonne de direction, un capteur de mouvement dans l'appui-tête et des capteurs ESP32 dans le siège et le volant donnent chacun leur propre indice sur l'état du conducteur.</p><p>Aucun capteur ne peut déclencher seul une manœuvre : deux d'entre eux doivent être d'accord pendant 2 secondes. Le système alerte alors le conducteur, freine et arrête la voiture, avec une <b>commande CAN que la passerelle n'accepte que si elle est authentifiée</b>. Il envoie aussi un message chiffré au centre d'urgence.</p><p>Il a détecté <b>79 évanouissements sur 80</b>, avec 0 faux arrêt en 22,2 h de données de conduite, et réussi les 140 tests de pannes et d'attaques. Cette évaluation utilisait des jeux de données publics, avec certains canaux de capteurs modélisés.</p><p>Sur le banc, la passerelle <b>a rejeté les 265 trames d'attaque envoyées sur un vrai bus CAN</b>. Avec un acteur, le système a détecté 5 évanouissements simulés sur 6 et 4 crises simulées sur 5. Il n'a pas été testé dans un véhicule.</p></div>
-        <div class="actions"><a class="btn solid" href="https://baha-eddine-hammou.github.io/Cabin_Guard_TSYP14/" target="_blank" rel="noopener">Démo en ligne</a><a class="btn" href="https://github.com/baha-eddine-hammou/Cabin_Guard_TSYP14" target="_blank" rel="noopener">Code source</a></div>
+        <h2>Le problème</h2>
+        <div class="about"><p>Un conducteur qui s'évanouit ou fait une crise convulsive ne peut ni freiner, ni diriger la voiture, ni appeler à l'aide. La voiture doit s'en rendre compte, s'arrêter en sécurité et <b>appeler les secours d'elle-même</b>.</p><p>Elle doit aussi éviter deux erreurs dangereuses : s'arrêter quand le conducteur va bien, et obéir à une <b>fausse commande de freinage</b> envoyée par un attaquant. Le challenge CABINGUARD-ADI demandait aux équipes de résoudre tout cela.</p></div>
+        <h2 class="next">Ce que j'ai fait</h2><div class="about"><p>J'ai <b>dirigé le projet et construit le système</b> : l'électronique sur le banc d'essai, le logiciel de détection et les contrôles qui protègent la commande de freinage.</p></div>
+        
       </div>
       <aside class="card glance" aria-label="L'essentiel">
         <ul><li><strong>79/80</strong><span>évanouissements détectés</span></li><li><strong>0</strong><span>faux arrêt en 22,2 h de données de conduite</span></li><li><strong>140/140</strong><span>tests de pannes et d'attaques réussis</span></li></ul>
@@ -65,6 +63,70 @@
       </aside>
     </div>
   </article>
+
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>Comment ça marche</h2>
+        <div class="about">
+          <p>Une caméra suit les yeux et la tête. Des capteurs dans l'appui-tête, le siège et le volant perçoivent les secousses, l'affaissement et la prise en main. Dix fois par seconde, l'ordinateur choisit entre <b>conduite normale, évanouissement et crise convulsive</b>.</p>
+          <p>S'il confirme une urgence, il déclenche une alerte que le conducteur peut annuler. Sans réponse, il envoie l'ordre d'arrêt sur le <b>bus CAN</b>, le réseau qui relie l'électronique d'une voiture, et un message chiffré au centre d'urgence.</p>
+        </div>
+      </div>
+      <figure class="fig"><img src="../../assets/diagrams/fr/cabinguard-system.svg" alt="Schéma du système CabinGuard-ADI" width="1200" height="750" loading="lazy"><figcaption>La passerelle vérifie chaque commande avant qu'elle n'atteigne la voiture simulée.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>L'électronique</h2>
+    <p class="sub">Deux cartes ESP32 communiquent sur un vrai bus CAN à 500 kbit/s. L'une lit les capteurs, l'autre sert de passerelle.</p>
+    <div class="gap-top"><figure class="fig"><img src="../../assets/story/cabinguard-bench.jpg" alt="L'électronique de CabinGuard sur le banc : deux plaques d'essai avec des capteurs de force, un potentiomètre et un capteur de mouvement, câblés à des cartes ESP32" width="1400" height="520" loading="lazy"><figcaption>Capteurs de force, bouton de direction, capteur de mouvement et transceivers CAN sur le banc.</figcaption></figure></div>
+    <figure class="fig gap-top"><a href="../../assets/story/cabinguard-wiring.webp" aria-label="Ouvrir le schéma de câblage en taille réelle"><img src="../../assets/story/cabinguard-wiring.webp" alt="Schéma de câblage : un capteur de mouvement, deux capteurs de force, un bouton de direction et deux zones tactiles sont reliés au premier ESP32, connecté à un second ESP32 par deux transceivers CAN MCP2551" width="2400" height="1105" loading="lazy"></a><figcaption>Le câblage complet, avec chaque broche et chaque résistance (en anglais). Sélectionnez-le pour le voir en taille réelle.</figcaption></figure>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>Les difficultés, et comment je les ai résolues</h2>
+    <div class="fixes"><div><h3>Un seul capteur défaillant pouvait arrêter la voiture</h3><p>Une caméra masquée ou un fil débranché ne doit pas provoquer un arrêt d'urgence. J'ai limité le poids de chaque capteur : <b>deux capteurs différents doivent être d'accord pendant 2 secondes</b> pour confirmer un évanouissement ou une crise.</p></div><div><h3>N'importe quel appareil sur un bus CAN peut envoyer un ordre de freinage</h3><p>Le CAN ne permet pas de vérifier qui a envoyé un message. Chaque commande porte désormais une <b>signature à clé secrète et un compteur</b>, et la passerelle rejette les messages falsifiés, modifiés ou rejoués.</p></div><div><h3>Une puce 5 V sur une carte 3,3 V</h3><p>Les transceivers CAN répondent en 5 V, ce qui est trop pour les broches de l'ESP32. Deux résistances ramènent le signal à 3,3 V. J'ai aussi écrit de petits <b>programmes de test qui trouvent les défauts de câblage</b> sans multimètre.</p></div><div><h3>Un octet corrompu bloquait la passerelle</h3><p>Sur le banc, un seul octet abîmé empêchait la passerelle de lire tous les messages suivants. Désormais, elle <b>ignore la ligne abîmée et continue sa lecture</b>.</p></div></div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>La démonstration</h2>
+    <figure class="fig gap-top"><video class="demo" controls preload="none" playsinline poster="../../assets/video/cabinguard.jpg" width="1920" height="1080" aria-label="Vidéo de démonstration de deux minutes : une fausse commande de freinage est rejetée, puis un évanouissement simulé se termine par un arrêt en sécurité et un message d'urgence"><source src="../../assets/video/cabinguard.mp4" type="video/mp4"></video><figcaption>Une fausse commande de freinage est rejetée, puis le conducteur s'évanouit et la voiture s'arrête sur la bande d'arrêt d'urgence. Les signaux des capteurs sont simulés dans cette séquence. Deux minutes, sans son.</figcaption></figure>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>Ce que les tests ont montré, et leurs limites</h2>
+        <div class="about">
+          <p>Le résultat de 79 sur 80 provient d'<b>enregistrements publics</b> de données cardiaques et de conduite, avec les signaux de la caméra et du siège modélisés.</p>
+          <p>Sur le banc, <b>une seule personne a mimé</b> chaque évanouissement et chaque crise, avec un pouls simulé. Cela montre que toute la chaîne fonctionne, pas qu'elle peut diagnostiquer de vrais patients.</p>
+          <p>Le système n'a produit aucune fausse détection en 27,7 minutes de conduite normale sur le banc. Une vérification de secours a toutefois arrêté la voiture 7 fois, à chaque fois avec le capteur de mouvement hors service et le volant immobile. Elle doit encore être réglée sur un vrai volant.</p>
+          <p>Une décision prenait en général 6,7 ms, mais quelques-unes ont dépassé la limite de 100 ms sur un ordinateur qui traitait aussi la vidéo. Une voiture aurait besoin d'un calculateur dédié. <b>Le système n'a pas été testé dans un véhicule.</b></p>
+        </div>
+      </div>
+      <div class="nums">
+        <div><strong>265/265</strong><span>messages d'attaque rejetés sur le vrai bus CAN</span></div>
+        <div><strong>5/6</strong><span>évanouissements mimés détectés, environ 5 secondes après leur début</span></div>
+        <div><strong>4/5</strong><span>crises mimées détectées, en 14 à 26 secondes</span></div>
+        <div><strong>53 s</strong><span>pour que le message d'urgence arrive malgré une panne du centre</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip">
+      <figure class="fig"><img src="../../assets/highlights/tsyp14.jpg" alt="Quatre membres de l'équipe dehors, de nuit, avec le certificat IEEE VTS au nom de l'ENSIT" width="1018" height="725" loading="lazy"><figcaption>L'équipe IEEE VTS ENSIT au TSYP 14.</figcaption></figure>
+      <div>
+        <h2>3e place au TSYP 14</h2>
+        <div class="about">
+          <p>J'ai réalisé et dirigé le projet pour l'<b>équipe IEEE VTS ENSIT</b>. Nous avons remporté la 3e place du challenge CABINGUARD-ADI, organisé par IEEE VTS et EMBS en Tunisie.</p>
+          <p>Vous pouvez lancer le tableau de bord dans votre navigateur, déclencher un évanouissement ou une attaque et observer la réaction du système. Tout le code et les résultats des tests sont publics.</p>
+        </div>
+        <div class="actions"><a class="btn solid" href="https://baha-eddine-hammou.github.io/Cabin_Guard_TSYP14/" target="_blank" rel="noopener">Démo en ligne</a><a class="btn" href="https://github.com/baha-eddine-hammou/Cabin_Guard_TSYP14" target="_blank" rel="noopener">Code source</a></div>
+      </div>
+    </div>
+  </section>
 
   <section class="wrap reveal">
     <h2>Projets similaires</h2>

@@ -55,7 +55,8 @@
     <div class="detail-in">
       <div>
         <h2>À propos du projet</h2>
-        <div class="about"><p>Mon <b>premier projet de systèmes embarqués</b> est devenu deux systèmes STM32F4 qui fonctionnent ensemble.</p><p>Le premier règle la vitesse de trois ventilateurs avec trois potentiomètres. J'ai programmé le STM32F4 <b>au niveau des registres</b>, avec la PWM pour la vitesse des ventilateurs et des interruptions externes (EXTI). Les valeurs des potentiomètres sont envoyées à un téléphone par un module Bluetooth connecté en USART.</p><p>Le second pilote un robot à quatre moteurs. Il reçoit les données du contrôleur de ventilateurs et les envoie vers le <b>cloud ThingSpeak</b> par un module Wi-Fi ESP8266.</p></div>
+        <div class="about"><p>Mon <b>premier projet de systèmes embarqués</b> est devenu deux systèmes STM32F4 qui fonctionnent ensemble.</p><p>Le premier règle la vitesse de trois ventilateurs à partir de trois potentiomètres. Les valeurs des potentiomètres sont envoyées à un téléphone par un module Bluetooth relié en USART.</p><p>Le second pilote un robot à quatre moteurs. Il reçoit les données du contrôleur de ventilateurs et les envoie vers le <b>cloud ThingSpeak</b> par un module Wi-Fi ESP8266.</p></div>
+        <h2 class="next">Ce que j'ai fait</h2><div class="about"><p>J'ai programmé le STM32F4 <b>au niveau des registres</b>, sans bibliothèque de pilotes toute faite : PWM pour régler la vitesse des ventilateurs, interruptions externes (EXTI) et liaisons série (USART) vers les modules sans fil. Un timer lance chaque lecture des potentiomètres, et le DMA la range en mémoire sans solliciter le processeur.</p></div>
         <div class="actions"><a class="btn solid" href="https://www.linkedin.com/posts/baha-eddine-hammou_thrilled-to-share-my-first-embedded-systems-ugcPost-7164369594462285824-u0et/" target="_blank" rel="noopener">Publication LinkedIn</a></div>
       </div>
       <aside class="card glance" aria-label="L'essentiel">
@@ -70,21 +71,21 @@
     <h2>Projets similaires</h2>
     <p class="sub">Ils pourraient aussi vous intéresser.</p>
     <div class="grid2">
+      <article class="card pcard" data-cat="Embedded IoT" data-text="table d&#x27;équilibrage de balle une table qui s&#x27;incline toute seule pour garder une balle en place, avec une caméra, un raspberry pi, un stm32 et deux servomoteurs. matlab simulink commande pid stm32 raspberry pi opencv thingspeak embarqué iot ball balancing table a table that tilts itself to keep a ball in place, using a camera, a raspberry pi, an stm32 and two servomotors. matlab simulink pid control stm32 raspberry pi opencv thingspeak embedded iot">
+        <span class="shot"><video class="clip" muted loop playsinline preload="none" poster="../../assets/video/ball-table-loop.jpg" width="820" height="512" aria-label="Courte vidéo sans son de la vraie table qui s'incline pour garder une balle bleue au centre"><source src="../../assets/video/ball-table-loop.mp4" type="video/mp4"></video></span>
+        <div class="pbody">
+          <div class="phead"><h3><a href="../project/ball-balancing-table.html">Table d'équilibrage de balle</a></h3><span class="badge">À la une</span></div>
+          <p class="clamp">Une table qui s'incline toute seule pour garder une balle en place, avec une caméra, un Raspberry Pi, un STM32 et deux servomoteurs.</p>
+          <p class="tags"><span>MATLAB</span><span>Simulink</span><span>Commande PID</span><span>STM32</span><span>Raspberry Pi</span></p>
+          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
+        </div>
+      </article>
       <article class="card pcard" data-cat="IoT Embedded" data-text="lumilearn un hub d&#x27;apprentissage solaire qui diffuse des leçons par wi-fi local dans une école rurale sans électricité ni internet. raspberry pi point d&#x27;accès wi-fi énergie solaire hors ligne iot embarqué lumilearn a solar-powered learning hub that serves lessons over local wi-fi to a rural school with no grid power or internet. raspberry pi wi-fi hotspot solar power offline first iot embedded">
         <span class="shot"><img src="../../assets/thumbs/projects-lumilearn-1.webp" alt="Page d'accueil du site LumiLearn, avec un message de bienvenue, une recherche et des liens vers des livres audio, des histoires, des cours, des quiz et des jeux" width="1200" height="750" loading=lazy></span>
         <div class="pbody">
           <div class="phead"><h3><a href="../project/lumilearn.html">LumiLearn</a></h3><span class="badge">À la une</span></div>
           <p class="clamp">Un hub d'apprentissage solaire qui diffuse des leçons par Wi-Fi local dans une école rurale sans électricité ni internet.</p>
           <p class="tags"><span>Raspberry Pi</span><span>Point d'accès Wi-Fi</span><span>Énergie solaire</span><span>Hors ligne</span></p>
-          <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
-        </div>
-      </article>
-      <article class="card pcard" data-cat="Embedded IoT" data-text="surveillance de véhicule par can trois nœuds stm32 partagent leurs mesures de tension et de température sur un bus can, puis les envoient vers le cloud par gsm. stm32 can gsm thingspeak basse consommation c embarqué embarqué iot vehicle monitoring over can three stm32 nodes share voltage and temperature readings over a can bus, then send them to the cloud over gsm. stm32 can gsm thingspeak low power embedded c embedded iot">
-        <span class="shot"><img src="../../assets/diagrams/fr/can-monitoring.svg" alt="Schéma du système de surveillance de véhicule par CAN" width="1200" height="750" loading=lazy></span>
-        <div class="pbody">
-          <div class="phead"><h3><a href="../project/can-monitoring.html">Surveillance de véhicule par CAN</a></h3></div>
-          <p class="clamp">Trois nœuds STM32 partagent leurs mesures de tension et de température sur un bus CAN, puis les envoient vers le cloud par GSM.</p>
-          <p class="tags"><span>STM32</span><span>CAN</span><span>GSM</span><span>ThingSpeak</span><span>Basse consommation</span></p>
           <span class="see"><i class="ph ph-arrow-square-out" aria-hidden="true"></i> En savoir plus</span>
         </div>
       </article>

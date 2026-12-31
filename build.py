@@ -23,6 +23,7 @@ SITE = 'https://baha-eddine-hammou.github.io/'
 # ------------------------------------------------------------------ projects
 # video: ('video:assets/video/name.mp4', 'description') needs a cover image name.jpg beside it
 # clip: (path without .mp4, description) a short silent loop shown on the cards, needs a cover image .jpg beside it
+# did / wrong: my own part, and what went wrong; both optional
 # diagram: columns of boxes ("Title|subtitle"); links: labels between columns
 PROJECTS = [
  dict(slug='hydrofirma', title='Hydrofirma', cats=['IoT', 'AI'], featured=True, meta='Orange Digital Center, 2025',
@@ -35,6 +36,7 @@ PROJECTS = [
   about=['Hydrofirma began as my <b>end-of-studies project at Orange Digital Center</b>. Farms in dry, remote areas often have no reliable internet, so the design does not depend on it.',
          'ESP32 room units read and calibrate the sensors and run in manual or automatic mode, scheduled with TaskScheduler. They talk to a Raspberry Pi hub over <b>LoRa P2P</b>. The hub passes the data to a Node-RED dashboard over MQTT and logs it to CSV.',
          'I then took Hydrofirma further with a team of seven. It placed <b>3rd at the IEEE R8 SYP Hackathon, Orange\'s Challenge PFE 2025 and the TSYP 13 P2E Challenge</b>, and was a finalist at TN2056. The competition version adds an optional camera module that checks leaves for early signs of disease.'],
+  did=['For my end-of-studies project, I built the first version: the room unit and its 3D-printed case, the program that runs it, the radio link and the hub. I now <b>lead the team of seven</b> that takes it further.'],
   links=[('Visit website', 'https://hydrofirma-launchpad.vercel.app/'), ('Source code', GH + '/P2E-Challenge-TSYP-13')]),
  dict(slug='cabinguard', title='CabinGuard-ADI', cats=['AI', 'Embedded'], featured=True, meta='IEEE VTS TSYP14, 2026',
   role='Project lead', figures=[('79/80', 'fainting episodes detected'), ('0', 'false stops in 22.2 h of driving data'), ('140/140', 'fault and attack tests passed')],
@@ -51,7 +53,56 @@ PROJECTS = [
          'No single sensor can trigger a manoeuvre: two of them must agree for 2 seconds. When they do, the system alerts the driver, brakes and stops the car, using a <b>CAN command the gateway accepts only if it is authenticated</b>. It also sends an encrypted message to the emergency centre.',
          'It detected <b>79 of 80 fainting episodes</b> with 0 false stops in 22.2 h of driving data, and passed all 140 fault and attack tests. That evaluation used public datasets with some sensor channels modelled.',
          'On the bench, the gateway <b>rejected all 265 attack frames sent over a real CAN bus</b>. With one actor, the system detected 5 of 6 simulated faints and 4 of 5 simulated seizures. It has not been tested in a vehicle.'],
+  did=['I <b>led the project and built the system</b>: the electronics on the bench, the detection software and the checks that protect the brake command.'],
   links=[('Live demo', 'https://baha-eddine-hammou.github.io/Cabin_Guard_TSYP14/'), ('Source code', GH + '/Cabin_Guard_TSYP14')]),
+ dict(slug='ball-balancing-table', title='Ball Balancing Table', cats=['Embedded', 'IoT'], featured=True, clip=('assets/video/ball-table-loop', 'Silent clip of the real table tilting to keep a blue ball in the middle'), meta='ENSIT, 2024',
+  role='Theory and MATLAB simulation', figures=[('4', 'controllers run on the real table'), ('4', 'people on the team')],
+  mini='A camera watches the ball and the table tilts to keep it in place.',
+  short='A table that tilts itself to keep a ball in place, using a camera, a Raspberry Pi, an STM32 and two servomotors.',
+  tags=['MATLAB', 'Simulink', 'PID control', 'STM32', 'Raspberry Pi', 'OpenCV', 'ThingSpeak'],
+  alts=['The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame'],
+  media=[('video:assets/video/ball-balancing-table.mp4', 'Project video, 2 minutes 24 seconds: the MATLAB simulation, the camera tracking the ball, the web page, the table in action and the team presenting its work'),
+         ('assets/diagrams/ball-balancing-system.svg', 'System diagram: a camera above the table sends images to a Raspberry Pi 4 B, which finds the ball and sends its position to an STM32F4 that computes the tilt and drives the two servomotors. The Raspberry Pi also exchanges data with a web page through ThingSpeak'),
+         ('assets/diagrams/ball-balancing-response.svg', 'Simulated ball position over three seconds: with a P controller the ball keeps swinging around the target, while with PD and PV controllers it settles in under a second')],
+  about=['This was our <b>end-of-year project in the 2nd year of Electrical Engineering at ENSIT</b>. A camera watches the ball, and the table tilts to bring it back to where it should be.',
+         'The plate rests on a centre pivot, and two servomotors tilt it. A camera above it films the ball, and a Raspberry Pi 4 B finds the ball in the image and sends its position to an <b>STM32F4</b>, which computes the tilt and drives the motors. We ran <b>all four controllers on the real table</b>. <b>ThingSpeak</b> links the table to a web page.',
+         'I built it with Nizar Hamza (Raspberry Pi programming and mechanical design), Haifa Achir (image processing) and Tasnim Chourabi (web interface). It was supervised by Mr. Abdou Zaafouri and evaluated by Mr. Fethi Farhani.'],
+  did=['I did the <b>theoretical study and the MATLAB simulation</b>. I modelled the ball, the table and the servomotors, then compared P, PD, PV and PID controllers in Simulink before the build.'],
+  wrong=['The simplest controller was not enough. In simulation, <b>a P controller alone left the ball swinging around the target</b>. PD and PV controllers, which also react to how fast the ball moves, brought it to rest in under a second.'],
+  links=[('Source code', 'https://github.com/nizarhamza/ball_balancing_table'), ('LinkedIn post', 'https://www.linkedin.com/posts/baha-eddine-hammou_project-collaboration-webdevelopment-ugcPost-7203098306560851968-cLar/')]),
+ dict(slug='edge-ai-stm32', title='Edge AI on STM32', cats=['AI', 'Embedded'], meta='STM32F407, 2025',
+  role='', figures=[('900 KB', 'final model size'), ('3', 'routes tried to fit the chip'), ('24 h', 'challenge hosted by ACTIA')],
+  short='Shrinking a language model until it fits on a microcontroller that reads the temperature and gives advice.',
+  tags=['STM32', 'TensorFlow Lite', 'STM32Cube.AI', 'Python', 'Quantization', 'Distillation'],
+  diagram=[['Sensor|DS1621'], ['STM32F407|seq2seq, 900 KB'], ['Advice|2x16 LCD']], links_txt=['', ''],
+  alts=['The STM32F4 Discovery board wired to a small blue LCD that shows a temperature reading',
+        'Schematic of the circuit: an STM32 connected to a DS1621 temperature sensor and a 2x16 LCD, with the language model running on the chip'],
+  about=['I built this during a <b>24-hour challenge hosted by ACTIA Engineering Services</b>, on edge AI for diagnostics. The goal was to run a language model directly on an STM32F407 microcontroller. It reads a DS1621 temperature sensor and recommends heating, cooling or no change on a small LCD.',
+         'The project was supervised by Mrs. Ibtissem Malouche.'],
+  did=['I tried three ways to make a language model small enough, all in Python with TensorFlow Lite: shrinking T5-small with knowledge distillation, quantizing MobileBERT, and training my own small model. <b>The custom sequence-to-sequence model came down to about 900 KB</b>, small enough for the chip.'],
+  wrong=['<b>The first two models did not fit.</b> T5-small stayed too big, and MobileBERT gave better results but still exceeded the memory.',
+         'Moving the third one onto the chip was the hardest part. TensorFlow Lite kept changing, header files were missing, and STM32Cube.AI added its own problems. The result did not fully meet my expectations, but it taught me that <b>memory, more than accuracy, decides which model can run at the edge</b>.'],
+  links=[('Source code', GH + '/Data-Management-Systems-with-STM32-and-LLM')]),
+ dict(slug='can-monitoring', title='Vehicle Monitoring over CAN', cats=['Embedded', 'IoT'], meta='ENSIT, 2024',
+  role='', figures=[('3', 'STM32 nodes on one CAN bus'), ('30%+', 'less power used when inactive')],
+  short='Three STM32 nodes share voltage and temperature readings over a CAN bus, then send them to the cloud over GSM.',
+  tags=['STM32', 'CAN', 'GSM', 'ThingSpeak', 'Low power', 'Embedded C'],
+  diagram=[['Node 1|STM32', 'Node 2|STM32', 'Node 3|STM32'], ['GSM module|mobile network'], ['ThingSpeak|cloud logging']], links_txt=['CAN', ''],
+  about=['This system monitors a vehicle remotely, in real time. <b>Three STM32 nodes on a CAN bus</b> sample voltage and temperature and exchange the readings.',
+         'The data goes to the ThingSpeak cloud through a GSM module, where it can be followed live and logged.',
+         'When the vehicle is inactive, the real-time clock drives a low-power sleep mode.'],
+  did=['I built the <b>communication between the three STM32 boards</b> over CAN and connected the GSM module that sends the data to the cloud. I also added the sleep mode, which <b>cut power consumption by over 30%</b>.'], links=[]),
+ dict(slug='fan-robot', title='Fan Controller and Robot', cats=['Embedded', 'IoT'], meta='STM32F4, 2024',
+  role='STM32F4 programming', figures=[('2', 'STM32F4 systems working together'), ('3', 'fans controlled'), ('4', 'motors on the robot')],
+  short='A fan controller passes its readings over Bluetooth to a four-motor robot, which relays them to the cloud.',
+  tags=['Embedded C', 'STM32', 'PWM', 'Bluetooth', 'ESP8266', 'USART', 'EXTI', 'ThingSpeak'],
+  alts=['The fan controller: three fans, two red motor driver boards and a breadboard with potentiometers'],
+  media=[('assets/diagrams/fan-controller-wiring.svg', 'Wiring diagram: three potentiometers feed an STM32F4 that drives three fans through two motor drivers and sends readings over Bluetooth to a phone and to a robot, which uploads them to ThingSpeak over Wi-Fi'),
+         ('video:assets/video/fan-controller.mp4', '42-second demo video: turning the potentiometers changes the fans, and the readings appear live on a phone over Bluetooth')],
+  about=['My <b>first embedded systems project</b> grew into two STM32F4 systems that work as one connected setup.',
+         'The first controls the speed of three fans from three potentiometers. The potentiometer readings go to a phone through a Bluetooth module connected over USART.',
+         'The second drives a four-motor robot. It receives the data from the fan hub and sends it to the <b>ThingSpeak cloud</b> through an ESP8266 Wi-Fi module.'],
+  did=['I programmed the STM32F4 <b>at register level</b>, without a ready-made driver library: PWM to set the fan speeds, external interrupts (EXTI), and serial links (USART) to the wireless modules. A timer starts each potentiometer reading, and DMA stores it in memory without using the processor.'], links=[('LinkedIn post', 'https://www.linkedin.com/posts/baha-eddine-hammou_thrilled-to-share-my-first-embedded-systems-ugcPost-7164369594462285824-u0et/')]),
  dict(slug='lumilearn', title='LumiLearn', cats=['IoT', 'Embedded'], featured=True, meta='Siliana, Tunisia',
   role='Project co-lead', figures=[('25+', 'users supported by the local Wi-Fi'), ('180', 'quiz questions'), ('3', 'languages: Arabic, French and English')],
   short='A solar-powered learning hub that serves lessons over local Wi-Fi to a rural school with no grid power or internet.',
@@ -62,54 +113,10 @@ PROJECTS = [
         '3D render of the LumiLearn prototype: a solar panel, a power unit and a small screen'],
   about=['LumiLearn brings digital lessons to <b>Sidi Moualla Primary School in rural Siliana, which has neither grid power nor internet</b>.',
          'A Raspberry Pi 5 stores the learning material and shares it through its own Wi-Fi hotspot, and the whole hub runs on solar power. During the installation, children and teachers tried its games, quizzes, books and audio lessons on tablets.',
-         'I co-led the project with Moez Soltani, in a team of students from ENSIT and ENSI. It reached the <b>Top 3 at Tech4Good Tunisia-Lebanon</b>, and then secured the Tech4Good funding that turned the idea into a working installation.'],
+         'It was built by a team of students from ENSIT and ENSI. It reached the <b>Top 3 at Tech4Good Tunisia-Lebanon</b>, and then secured the Tech4Good funding that turned the idea into a working installation.'],
+  did=['I <b>co-led the project with Moez Soltani</b>, from the competition to the installation at the school. I also worked on the Raspberry Pi server that shares the lessons over its own Wi-Fi.'],
+  wrong=["The Raspberry Pi's own Wi-Fi was limited, so we <b>added a router</b> to reach further and serve more users."],
   links=[('Visit website', 'https://ensit.ieee.tn/chapters/cs/cs-game/Lumilearn-version-finale-lumilearn/Lumilearn-version-finale-lumilearn/public/apropos_en.html')]),
- dict(slug='cx-pulse', title='CX Pulse', cats=['AI', 'Software'], featured=True, meta='Orange AI Hackathon, 2026',
-  role='Member of team ENSINOVA', figures=[('45', 'teams in the hackathon'), ('30+', 'contact reasons predicted'), ('0.48', 'PR-AUC for churn, cross-validated')],
-  short='An app for telecom operators that shows which customers may leave, why they will call, and which network sites to fix first.',
-  tags=['Python', 'XGBoost', 'LightGBM', 'CatBoost', 'FastAPI', 'scikit-learn', 'DuckDB', 'pandas', 'Leaflet', 'AWS'],
-  alts=['CX Pulse title card with its map and customer screens, using invented demo data',
-        'Map of Tunisia with network sites coloured by quality of experience, using invented demo data',
-        'CX Pulse assistant ranking the sites to fix first and citing its source, using invented demo data'],
-  about=['Telecom operators often see churn, support contacts and network quality in separate tools. CX Pulse brings them together. I built it with team ENSINOVA at the <b>Orange AI Hackathon 2026, among 45 teams</b>.',
-         '<b>Churn prediction</b> uses gradient boosting on monthly customer history, where few customers leave. CatBoost reached a cross-validated PR-AUC of 0.48.',
-         '<b>Next contact reason</b> is a classifier with more than 30 classes that blends XGBoost and LightGBM. Its weighted F1 was 0.372 in cross-validation and 0.370 on the public leaderboard, so the offline test could be trusted.',
-         '<b>Quality of experience</b> is an open formula from 0 to 100, built from call and data-session measurements. Over successive versions its correlation with churn rose from 0.05 to 0.29, with weights calibrated on public leaderboard feedback.',
-         'The web app has a map, a customer view, ranked actions and an assistant that <b>answers only from computed results and cites its source</b>. The main lesson: when a service fails can matter more than how often. The screens shown here use invented demo data.'], links=[]),
- dict(slug='can-monitoring', title='Vehicle Monitoring over CAN', cats=['Embedded', 'IoT'], meta='ENSIT, 2024',
-  role='', figures=[('3', 'STM32 nodes on one CAN bus'), ('30%+', 'less power used when inactive')],
-  short='Three STM32 nodes share voltage and temperature readings over a CAN bus, then send them to the cloud over GSM.',
-  tags=['STM32', 'CAN', 'GSM', 'ThingSpeak', 'Low power', 'Embedded C'],
-  diagram=[['Node 1|STM32', 'Node 2|STM32', 'Node 3|STM32'], ['GSM module|mobile network'], ['ThingSpeak|cloud logging']], links_txt=['CAN', ''],
-  about=['This system monitors a vehicle remotely, in real time. <b>Three STM32 nodes on a CAN bus</b> sample voltage and temperature and exchange the readings.',
-         'The data goes to the ThingSpeak cloud through a GSM module, where it can be followed live and logged.',
-         'When the vehicle is inactive, the real-time clock drives a low-power sleep mode. That <b>cut power consumption by over 30%</b>.'], links=[]),
- dict(slug='ball-balancing-table', title='Ball Balancing Table', cats=['Embedded', 'IoT'], clip=('assets/video/ball-table-loop', 'Silent clip of the real table tilting to keep a blue ball in the middle'), meta='ENSIT, 2024',
-  role='Theory and MATLAB simulation', figures=[('4', 'controllers run on the real table'), ('4', 'people on the team')],
-  mini='A camera watches the ball and the table tilts to keep it in place.',
-  short='A table that tilts itself to keep a ball in place, using a camera, a Raspberry Pi, an STM32 and two servomotors.',
-  tags=['MATLAB', 'Simulink', 'PID control', 'STM32', 'Raspberry Pi', 'OpenCV', 'ThingSpeak'],
-  alts=['The finished ball balancing table: a blue ball on a white plate held by a centre pivot and two servomotors, with a camera and a Raspberry Pi mounted on an aluminium frame'],
-  media=[('video:assets/video/ball-balancing-table.mp4', 'Project video, 2 minutes 24 seconds: the MATLAB simulation, the camera tracking the ball, the web page, the table in action and the team presenting its work'),
-         ('assets/diagrams/ball-balancing-system.svg', 'System diagram: a camera above the table sends images to a Raspberry Pi 4 B, which finds the ball and sends its position to an STM32F4 that computes the tilt and drives the two servomotors. The Raspberry Pi also exchanges data with a web page through ThingSpeak'),
-         ('assets/diagrams/ball-balancing-response.svg', 'Simulated ball position over three seconds: with a P controller the ball keeps swinging around the target, while with PD and PV controllers it settles in under a second')],
-  about=['This was our <b>end-of-year project in the 2nd year of Electrical Engineering at ENSIT</b>. A camera watches the ball, and the table tilts to bring it back to where it should be.',
-         'I did the <b>theoretical study and the MATLAB simulation</b>. I modelled the ball, the table and the servomotors, then compared P, PD, PV and PID controllers in Simulink before the build. In simulation, a P controller alone leaves the ball swinging around the target, while PD and PV bring it to rest.',
-         'The plate rests on a centre pivot, and two servomotors tilt it. A camera above it films the ball, and a Raspberry Pi 4 B finds the ball in the image and sends its position to an <b>STM32F4</b>, which computes the tilt and drives the motors. We ran <b>all four controllers on the real table</b>. <b>ThingSpeak</b> links the table to a web page.',
-         'I built it with Nizar Hamza (Raspberry Pi programming and mechanical design), Haifa Achir (image processing) and Tasnim Chourabi (web interface). It was supervised by Mr. Abdou Zaafouri and evaluated by Mr. Fethi Farhani.'],
-  links=[('Source code', 'https://github.com/nizarhamza/ball_balancing_table'), ('LinkedIn post', 'https://www.linkedin.com/posts/baha-eddine-hammou_project-collaboration-webdevelopment-ugcPost-7203098306560851968-cLar/')]),
- dict(slug='edge-ai-stm32', title='Edge AI on STM32', cats=['AI', 'Embedded'], meta='STM32F407, 2025',
-  role='', figures=[('900 KB', 'final model size'), ('3', 'routes tried to fit the chip'), ('24 h', 'challenge hosted by ACTIA')],
-  short='Shrinking a language model until it fits on a microcontroller that reads the temperature and gives advice.',
-  tags=['STM32', 'TensorFlow Lite', 'STM32Cube.AI', 'Python', 'Quantization', 'Distillation'],
-  diagram=[['Sensor|DS1621'], ['STM32F407|seq2seq, 900 KB'], ['Advice|2x16 LCD']], links_txt=['', ''],
-  alts=['The STM32F4 Discovery board wired to a small blue LCD that shows a temperature reading',
-        'Schematic of the circuit: an STM32 connected to a DS1621 temperature sensor and a 2x16 LCD, with the language model running on the chip'],
-  about=['I built this during a <b>24-hour challenge hosted by ACTIA Engineering Services</b>, on edge AI for diagnostics. The goal was to run a language model directly on an STM32F407 microcontroller. It reads a DS1621 temperature sensor and recommends heating, cooling or no change on a small LCD.',
-         'I tried three routes. T5-small, shrunk with knowledge distillation and a larger dataset, stayed too big. A quantized MobileBERT gave better results but still exceeded the memory. A <b>custom sequence-to-sequence model came down to about 900 KB</b>, small enough for the chip.',
-         'Getting it onto the chip was the hardest part: TensorFlow Lite kept changing, header files were missing, and the last step with STM32Cube.AI added its own problems. The result did not fully meet my expectations, but it taught me that <b>memory, more than accuracy, decides which model can run at the edge</b>.',
-         'The project was supervised by Mrs. Ibtissem Malouche.'],
-  links=[('Source code', GH + '/Data-Management-Systems-with-STM32-and-LLM')]),
  dict(slug='waste-robots', title='Waste Collection Drone and Robot', cats=['AI', 'Embedded'], meta='TSYP 12, 2024',
   role='Research and design', figures=[('4th', 'place at TSYP 12'), ('772', 'drone photos in the training dataset'), ('10', 'routes planned in one simulated run')],
   short='Two prototypes designed to work together: a drone spots waste from the air, and a ground robot drives there, picks it up and sorts it.',
@@ -121,35 +128,32 @@ PROJECTS = [
         'The project poster shown at TSYP 12, titled Climate Action through Robotics'],
   about=['This was our answer to the <b>"Climate Action through Robotics" challenge at TSYP 12</b>. Many people still collect rubbish by hand, which puts their health at risk, and the trucks that follow them burn fuel. Our solution is a drone and a ground robot that share the work.',
          'The drone spots the waste and sends its position to the cloud, which plans the routes. A robot then drives there, picks the waste up with its arm and sorts it. <b>GPS brings the robot close, and SLAM guides it</b> around obstacles for the last metres. Batteries charged from solar and other clean energy power the system.',
-         'I did the <b>research and the design of the solution</b>, and the team built prototypes of the drone and the robot. For the software, a <b>YOLOv8 detector trained on the public UAVWaste drone photos ran on a Jetson Nano</b>, and a genetic algorithm planned the routes of a robot fleet. The first picture is the 3D model of the robot.'], links=[]),
+         'The team built prototypes of the drone and the robot. For the software, a <b>YOLOv8 detector trained on the public UAVWaste drone photos ran on a Jetson Nano</b>, and a genetic algorithm planned the routes of a robot fleet. The first picture is the 3D model of the robot.'],
+  did=['I did the <b>research and the design of the solution</b>, then pitched it at TSYP 12.'], links=[]),
+ dict(slug='cx-pulse', title='CX Pulse', cats=['AI', 'Software'], meta='Orange AI Hackathon, 2026',
+  role='Member of team ENSINOVA', figures=[('45', 'teams in the hackathon'), ('30+', 'contact reasons predicted'), ('0.48', 'PR-AUC for churn, cross-validated')],
+  short='An app for telecom operators that shows which customers may leave, why they will call, and which network sites to fix first.',
+  tags=['Python', 'XGBoost', 'LightGBM', 'CatBoost', 'FastAPI', 'scikit-learn', 'DuckDB', 'pandas', 'Leaflet', 'AWS'],
+  alts=['CX Pulse title card with its map and customer screens, using invented demo data',
+        'Map of Tunisia with network sites coloured by quality of experience, using invented demo data',
+        'CX Pulse assistant ranking the sites to fix first and citing its source, using invented demo data'],
+  about=['Telecom operators often see churn, support contacts and network quality in separate tools. CX Pulse brings them together. I built it with team ENSINOVA at the <b>Orange AI Hackathon 2026, among 45 teams</b>.',
+         '<b>Churn prediction</b> uses gradient boosting on monthly customer history, where few customers leave. CatBoost reached a cross-validated PR-AUC of 0.48.',
+         '<b>Next contact reason</b> is a classifier with more than 30 classes that blends XGBoost and LightGBM. Its weighted F1 was 0.372 in cross-validation and 0.370 on the public leaderboard, so the offline test could be trusted.',
+         '<b>Quality of experience</b> is an open formula from 0 to 100, built from call and data-session measurements.',
+         'The web app has a map, a customer view, ranked actions and an assistant that <b>answers only from computed results and cites its source</b>. The screens shown here use invented demo data.'],
+  wrong=['<b>Our first experience score barely explained why customers leave</b>: its correlation with churn was only 0.05. We tested each measurement on its own, kept the useful ones and weighted them using the public leaderboard. The correlation rose to 0.29.',
+         'The lesson: when a service fails can matter more than how often.'], links=[]),
  dict(slug='life-saver', title='Life Saver Chatbot', cats=['Software'], meta='Hexabot plugin, 2024',
   role='Plugin development', figures=[('3', 'paths: danger, shelter, contacts'), ('2', 'people on the team')],
   short='A hackathon prototype of a chatbot that warns people about dangerous weather and guides them to help.',
   tags=['TypeScript', 'Hexabot', 'Weather API', 'Docker'],
   media=[('assets/figures/life-saver-workflow.webp', 'Life Saver conversation flow in the Hexabot visual editor')],
   about=['Life Saver is a chatbot for people caught in <b>extreme weather</b>. The conversation offers three paths: check for danger, find shelter and reach emergency contacts.',
-         'I built it on the open-source Hexabot platform with a <b>custom TypeScript plugin</b> that reads temperature and wind from a live weather service and replies with a warning or an all-clear.',
+         'It runs on the open-source Hexabot platform. A <b>custom TypeScript plugin</b> reads temperature and wind from a live weather service, then the chatbot replies with a warning or an all-clear.',
          'It is a prototype, and its weather check currently uses one fixed test location. Built with Molka Weslati.'],
+  did=['I developed the <b>TypeScript plugin</b> that checks the weather.'],
   links=[('Source code', GH + '/Life_Saver_Hexabot_Plugin')]),
- dict(slug='heart-screening', title='Heart Disease Screening', cats=['AI', 'Embedded'], meta='IEEE EMBS challenge, 2023',
-  role='', figures=[('918', 'patient records used for training'), ('11', 'measurements per patient')],
-  short='A machine learning model that flags likely heart disease, paired with the schematic of a device to take the measurements.',
-  tags=['Python', 'XGBoost', 'scikit-learn', 'ESP32', 'PCB design'],
-  diagram=[['Measurements|11 per patient'], ['Classifier|XGBoost'], ['Result|risk flag']], links_txt=['', ''],
-  about=['Built for the IEEE EMBS challenge at TSYP, this project explores <b>early screening for chronic disease</b>, starting with the heart.',
-         'An XGBoost classifier was trained on a public dataset of <b>918 patient records</b> with 11 measurements each, such as resting blood pressure, cholesterol and maximum heart rate.',
-         'Alongside the model, the team drew the schematic of an ESP32 device to take readings and prototyped a dashboard and an app. It is a student prototype, not a medical device.'],
-  links=[('Source code', GH + '/EMBS_Challengee')]),
- dict(slug='fan-robot', title='Fan Controller and Robot', cats=['Embedded', 'IoT'], meta='STM32F4, 2024',
-  role='STM32F4 programming', figures=[('2', 'STM32F4 systems working together'), ('3', 'fans controlled'), ('4', 'motors on the robot')],
-  short='A fan controller passes its readings over Bluetooth to a four-motor robot, which relays them to the cloud.',
-  tags=['Embedded C', 'STM32', 'PWM', 'Bluetooth', 'ESP8266', 'USART', 'EXTI', 'ThingSpeak'],
-  alts=['The fan controller: three fans, two red motor driver boards and a breadboard with potentiometers'],
-  media=[('assets/diagrams/fan-controller-wiring.svg', 'Wiring diagram: three potentiometers feed an STM32F4 that drives three fans through two motor drivers and sends readings over Bluetooth to a phone and to a robot, which uploads them to ThingSpeak over Wi-Fi'),
-         ('video:assets/video/fan-controller.mp4', '42-second demo video: turning the potentiometers changes the fans, and the readings appear live on a phone over Bluetooth')],
-  about=['My <b>first embedded systems project</b> grew into two STM32F4 systems that work as one connected setup.',
-         'The first controls the speed of three fans from three potentiometers. I programmed the STM32F4 <b>at register level</b>, with PWM to set the fan speeds and external interrupts (EXTI). The potentiometer readings go to a phone through a Bluetooth module connected over USART.',
-         'The second drives a four-motor robot. It receives the data from the fan hub and sends it to the <b>ThingSpeak cloud</b> through an ESP8266 Wi-Fi module.'], links=[('LinkedIn post', 'https://www.linkedin.com/posts/baha-eddine-hammou_thrilled-to-share-my-first-embedded-systems-ugcPost-7164369594462285824-u0et/')]),
  dict(slug='network-coverage', title='Mobile Network Coverage', cats=['Software'], meta='Get Wireless, 2024',
   role='Engineering intern', figures=[('3', 'Python scripts, from Excel to map'), ('100%', 'open-source tools')],
   short='Python scripts that turn field measurements into colour-coded coverage maps in QGIS.',
@@ -396,7 +400,8 @@ BUILT = []  # every page, for sitemap.xml
 # Every page is also written to /fr/ with its text looked up in fr.json (English -> French).
 # The build stops if a text has no French version, so the two languages cannot drift apart.
 FR = json.loads((ROOT / 'fr.json').read_text(encoding='utf8'))
-FR_SVG = {'P: keeps swinging': 'P : oscille sans cesse', 'PD: settles': 'PD : stable', 'PV: settles': 'PV : stable', 'Position (target = 1)': 'Position (cible = 1)',
+FR_SVG = {'Camera': 'Caméra', 'eyes, head': 'yeux, tête', 'Sensors': 'Capteurs', 'headrest, seat, wheel': 'appui-tête, siège, volant', 'Laptop': 'Ordinateur', 'detects and decides': 'détecte et décide', 'cabin node': 'nœud habitacle', 'gateway node': 'nœud passerelle', 'Phone': 'Téléphone', 'emergency centre': "centre d'urgence", 'Car': 'Voiture', 'simulated': 'simulée', 'CAN bus': 'bus CAN', 'encrypted message': 'message chiffré',
+          'P: keeps swinging': 'P : oscille sans cesse', 'PD: settles': 'PD : stable', 'PV: settles': 'PV : stable', 'Position (target = 1)': 'Position (cible = 1)',
     'Simulated ball response': 'Réponse simulée de la balle', 'Time (s)': 'Temps (s)', 'Time to reach a new target position with each controller': 'Temps pour atteindre une nouvelle position cible avec chaque correcteur',
     'Ball position': 'Position balle', 'Camera': 'Caméra', 'Computes the tilt': "Calcule l'angle", 'Finds the ball': 'Trouve la balle', 'Servomotor': 'Servomoteur', 'Web page': 'Page web', 'Wired': 'Filaire', 'Wireless': 'Sans fil',
     'GSM module': 'Module GSM', 'Node 1': 'Nœud 1', 'Node 2': 'Nœud 2', 'Node 3': 'Nœud 3', 'cloud logging': 'données cloud', 'mobile network': 'réseau mobile',
@@ -575,6 +580,13 @@ def duo(h):
         <p class="meta">{h['when']}</p>
       </article>'''
 
+# Newest first: when, page, title, one sentence
+LATEST = [
+ ('Now', 'research.html', 'PhD: journal article submitted', 'It covers the control part of my thesis. I have also run new tests with the robot in wind.'),
+ ('December 2026', 'award/tsyp14.html', '3rd place for CabinGuard at TSYP 14', 'A system that stops the car safely when the driver faints or has a seizure.'),
+ ('November 2026', 'award/unesco-ambassador.html', 'Silver medal from the UNESCO Chair EDE', 'As an ambassador for sustainable cities, announced at ICSRC 2026 in Tunis.'),
+ ('October 2026', 'research.html#talks', 'Conference talk at CESS 2026', 'My paper on safe robot navigation in medical environments.'),
+]
 page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and PhD candidate in robust control of mobile robots, based in Tunis.', f'''  <section class="wrap hero">
     <div class="hero-text">
       <h1><span class="hi">Hello, I'm</span> <span class="name">{NAME}</span></h1>
@@ -605,6 +617,14 @@ page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and
       {tile(BY['hydrofirma'], True)}
       {tile(BY['cabinguard'])}
       {tile(BY['ball-balancing-table'])}
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="latest">
+    <h2 class="left">Latest</h2>
+    <div class="latest">
+      <ol>{''.join(f'<li><p class="meta">{w}</p><h3><a href="{u}">{t}</a></h3><p>{x}</p></li>' for w, u, t, x in LATEST)}</ol>
+      <figure class="fig"><img src="assets/research/cess-2026.jpg" alt="Baha eddine Hammou presenting the paper at CESS 2026, next to a screen showing its title" width="990" height="740" loading="lazy"><figcaption>Presenting my paper at CESS 2026 in Hammamet.</figcaption></figure>
     </div>
   </section>
 
@@ -713,7 +733,7 @@ page('research.html', 'PhD Research', f'PhD research of {NAME} on robust control
     </div>
   </section>
 
-  <section class="wrap reveal">
+  <section class="wrap reveal" id="talks">
     <h2>Publications and talks</h2>
     <article class="card talk">
       <img src="assets/research/cess-2026.jpg" alt="Baha eddine Hammou presenting the paper at CESS 2026, next to a screen showing its title" width="990" height="740" loading="lazy">
@@ -810,6 +830,78 @@ STORY = {'hydrofirma': lambda btns: dict(
       </div>
     </div>
   </section>
+'''),
+'cabinguard': lambda btns: dict(
+  hero=('assets/projects/cabinguard/1.jpg', 1238, 684),
+  first=('The problem', ['A driver who faints or has a seizure cannot brake, steer or call for help. The car has to notice, stop safely and <b>send for help by itself</b>.',
+         'It also has to avoid two dangerous mistakes: stopping when the driver is fine, and obeying a <b>fake brake command</b> sent by an attacker. The CABINGUARD-ADI challenge asked teams to solve all of this.']),
+  rest=f'''
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>How it works</h2>
+        <div class="about">
+          <p>A camera follows the eyes and head. Sensors in the headrest, seat and wheel feel shaking, slumping and grip. Ten times a second, the laptop decides between <b>normal driving, fainting and seizure</b>.</p>
+          <p>If it confirms an emergency, it sounds an alert the driver can cancel. With no response, it sends the stop command over the <b>CAN bus</b>, the network that links a car's electronics, and an encrypted message to the emergency centre.</p>
+        </div>
+      </div>
+      {shot('assets/diagrams/cabinguard-system.svg', 'System diagram of CabinGuard-ADI', 'The gateway checks every command before it reaches the simulated car.', 1200, 750)}
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>The electronics</h2>
+    <p class="sub">Two ESP32 boards talk over a real 500 kbit/s CAN bus. One reads the sensors, the other acts as the gateway.</p>
+    <div class="gap-top">{shot('assets/story/cabinguard-bench.jpg', 'CabinGuard electronics on the bench: two breadboards with force sensors, a potentiometer and a motion sensor, wired to ESP32 boards', 'Force sensors, steering knob, motion sensor and CAN transceivers on the bench.', 1400, 520)}</div>
+    <figure class="fig gap-top"><a href="../assets/story/cabinguard-wiring.webp" aria-label="Open the wiring diagram in full size"><img src="../assets/story/cabinguard-wiring.webp" alt="Wiring diagram: a motion sensor, two force sensors, a steering knob and two touch pads connect to the first ESP32, which is linked to a second ESP32 through two MCP2551 CAN transceivers" width="2400" height="1105" loading="lazy"></a><figcaption>The full wiring, with every pin and resistor. Select it to see it in full size.</figcaption></figure>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>The hard parts, and how I solved them</h2>
+    {fixes([('One bad sensor could stop the car', 'A covered camera or a loose wire must not cause an emergency stop. I limited how much each sensor can count, so <b>two different sensors must agree for 2 seconds</b> to confirm a faint or a seizure.'),
+            ('Any device on a CAN bus can send a brake command', 'CAN has no built-in way to check who sent a message. Each command now carries a <b>secret-key signature and a counter</b>, so the gateway rejects forged, altered and replayed messages.'),
+            ('A 5 V chip on a 3.3 V board', 'The CAN transceivers answer at 5 V, which is too much for the ESP32 pins. Two resistors bring the signal down to 3.3 V. I also wrote small <b>test programs that find wiring faults</b> without a multimeter.'),
+            ('One corrupted byte silenced the gateway', 'On the bench, a single damaged byte stopped the gateway from reading every message after it. It now <b>drops the damaged line and keeps reading</b>.')])}
+  </section>
+
+  <section class="wrap reveal">
+    <h2>See it working</h2>
+    <figure class="fig gap-top"><video class="demo" controls preload="none" playsinline poster="../assets/video/cabinguard.jpg" width="1920" height="1080" aria-label="Two-minute demo video: a forged brake command is rejected, then a simulated fainting episode ends in a safe stop and an emergency message"><source src="../assets/video/cabinguard.mp4" type="video/mp4"></video><figcaption>A fake brake command is rejected, then the driver faints and the car stops on the hard shoulder. The sensor signals in this run are simulated. Two minutes, no sound.</figcaption></figure>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>What the tests showed, and what they did not</h2>
+        <div class="about">
+          <p>The 79 of 80 result comes from <b>public recordings</b> of heart and driving data, with the camera and seat signals modelled.</p>
+          <p>On the bench, <b>one person acted out</b> each faint and seizure, with a simulated pulse. This shows that the whole chain works, not that it can diagnose real patients.</p>
+          <p>The system raised no false detection in 27.7 minutes of normal driving on the bench. A backup check did stop the car 7 times, each time with the motion sensor offline and the wheel still. That check still needs tuning on a real steering wheel.</p>
+          <p>A decision usually took 6.7 ms, but a few went past the 100 ms limit on a laptop that was also processing video. A car would need a dedicated computer. <b>It has not been tested in a vehicle.</b></p>
+        </div>
+      </div>
+      <div class="nums">
+        <div><strong>265/265</strong><span>attack messages rejected on the real CAN bus</span></div>
+        <div><strong>5/6</strong><span>acted faints detected, about 5 seconds after they began</span></div>
+        <div><strong>4/5</strong><span>acted seizures detected, in 14 to 26 seconds</span></div>
+        <div><strong>53 s</strong><span>for the emergency message to get through when the centre was offline</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip">
+      {shot('assets/highlights/tsyp14.jpg', 'Four team members outdoors at night, holding the IEEE VTS certificate made out to ENSIT', 'The IEEE VTS ENSIT team at TSYP 14.', 1018, 725)}
+      <div>
+        <h2>3rd place at TSYP 14</h2>
+        <div class="about">
+          <p>I built and led the project for the <b>IEEE VTS ENSIT team</b>. We won 3rd place in the CABINGUARD-ADI challenge, organised by IEEE VTS and EMBS in Tunisia.</p>
+          <p>You can run the dashboard in your browser, trigger a faint or an attack, and watch how the system responds. All the code and test results are public.</p>
+        </div>
+        <div class="actions">{btns}</div>
+      </div>
+    </div>
+  </section>
 ''')}
 
 # Project details
@@ -848,6 +940,7 @@ for p in PROJECTS:
       <div>
         <h2>{first[0]}</h2>
         <div class="about">{''.join(f'<p>{x}</p>' for x in first[1])}</div>
+        {''.join(f'<h2 class="next">{t}</h2><div class="about">{"".join(f"<p>{x}</p>" for x in p[k])}</div>' for k, t in (('did', 'What I did'), ('wrong', 'What went wrong')) if p.get(k))}
         {f'<div class="actions">{btns}</div>' if btns and not st else ''}
       </div>
       <aside class="card glance" aria-label="Key facts">

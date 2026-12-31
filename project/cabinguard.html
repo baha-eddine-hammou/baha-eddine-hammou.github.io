@@ -47,16 +47,14 @@
     <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> All projects</a></p>
     <h1 class="title">CabinGuard-ADI</h1>
     <p class="meta">IEEE VTS TSYP14, 2026</p>
-    <div class="gallery">
-      <div class="stage"><span class="view"><img src="../assets/projects/cabinguard/1.jpg" alt="3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone"></span><span class="view" hidden><img src="../assets/projects/cabinguard/2.jpg" alt="CabinGuard electronics on the bench: two breadboards with force sensors, a potentiometer and a motion sensor, wired to ESP32 boards" loading=lazy></span><video class="view" controls preload="none" playsinline poster="../assets/video/cabinguard.jpg" aria-label="Two-minute demo video: a forged brake command is rejected, then a simulated fainting episode ends in a safe stop and an emergency message" hidden><source src="../assets/video/cabinguard.mp4" type="video/mp4"></video><span class="view" hidden><img src="../assets/figures/cabinguard-dashboard.webp" alt="CabinGuard dashboard during a simulated seizure, with the car braking toward the hard shoulder" loading=lazy></span><span class="view" hidden><img src="../assets/figures/cabinguard-architecture.webp" alt="Architecture diagram from sensors to fusion, safe-stop logic and the CAN gateway" loading=lazy></span><span class="view" hidden><img src="../assets/figures/cabinguard-fault-matrix.webp" alt="Fault and attack matrix with 140 of 140 runs passed" loading=lazy></span></div>
-      <div class="thumbs"><button data-view="0" aria-label="Show: 3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone" aria-current=true><img src="../assets/thumbs/projects-cabinguard-1.webp" alt=""></button><button data-view="1" aria-label="Show: CabinGuard electronics on the bench: two breadboards with force sensors, a potentiometer and a motion sensor, wired to ESP32 boards"><img src="../assets/thumbs/projects-cabinguard-2.webp" alt=""></button><button data-view="2" aria-label="Show: Two-minute demo video: a forged brake command is rejected, then a simulated fainting episode ends in a safe stop and an emergency message"><img src="../assets/video/cabinguard.jpg" alt=""><span class="play"><i class="ph ph-play" aria-hidden="true"></i></span></button><button data-view="3" aria-label="Show: CabinGuard dashboard during a simulated seizure, with the car braking toward the hard shoulder"><img src="../assets/thumbs/figures-cabinguard-dashboard.webp" alt=""></button><button data-view="4" aria-label="Show: Architecture diagram from sensors to fusion, safe-stop logic and the CAN gateway"><img src="../assets/thumbs/figures-cabinguard-architecture.webp" alt=""></button><button data-view="5" aria-label="Show: Fault and attack matrix with 140 of 140 runs passed"><img src="../assets/thumbs/figures-cabinguard-fault-matrix.webp" alt=""></button></div>
-    </div>
+    <div class="fig hero-shot"><img src="../assets/projects/cabinguard/1.jpg" alt="3D concept render of the CabinGuard bench: driver seat with sensors, steering wheel, two ESP32 nodes on a CAN bus, laptop and phone" width="1238" height="684" fetchpriority="high"></div>
     <p class="tags"><span>Python</span><span>ESP32</span><span>CAN</span><span>Sensor fusion</span><span>Machine learning</span><span>MATLAB/Simulink</span><span>Cryptography</span></p>
     <div class="detail-in">
       <div>
-        <h2>About the project</h2>
-        <div class="about"><p>CabinGuard-ADI watches for <b>sudden driver incapacitation</b>. A steering-column camera, a headrest motion sensor and ESP32 seat and wheel sensors each give their own evidence about the state of the driver.</p><p>No single sensor can trigger a manoeuvre: two of them must agree for 2 seconds. When they do, the system alerts the driver, brakes and stops the car, using a <b>CAN command the gateway accepts only if it is authenticated</b>. It also sends an encrypted message to the emergency centre.</p><p>It detected <b>79 of 80 fainting episodes</b> with 0 false stops in 22.2 h of driving data, and passed all 140 fault and attack tests. That evaluation used public datasets with some sensor channels modelled.</p><p>On the bench, the gateway <b>rejected all 265 attack frames sent over a real CAN bus</b>. With one actor, the system detected 5 of 6 simulated faints and 4 of 5 simulated seizures. It has not been tested in a vehicle.</p></div>
-        <div class="actions"><a class="btn solid" href="https://baha-eddine-hammou.github.io/Cabin_Guard_TSYP14/" target="_blank" rel="noopener">Live demo</a><a class="btn" href="https://github.com/baha-eddine-hammou/Cabin_Guard_TSYP14" target="_blank" rel="noopener">Source code</a></div>
+        <h2>The problem</h2>
+        <div class="about"><p>A driver who faints or has a seizure cannot brake, steer or call for help. The car has to notice, stop safely and <b>send for help by itself</b>.</p><p>It also has to avoid two dangerous mistakes: stopping when the driver is fine, and obeying a <b>fake brake command</b> sent by an attacker. The CABINGUARD-ADI challenge asked teams to solve all of this.</p></div>
+        <h2 class="next">What I did</h2><div class="about"><p>I <b>led the project and built the system</b>: the electronics on the bench, the detection software and the checks that protect the brake command.</p></div>
+        
       </div>
       <aside class="card glance" aria-label="Key facts">
         <ul><li><strong>79/80</strong><span>fainting episodes detected</span></li><li><strong>0</strong><span>false stops in 22.2 h of driving data</span></li><li><strong>140/140</strong><span>fault and attack tests passed</span></li></ul>
@@ -65,6 +63,70 @@
       </aside>
     </div>
   </article>
+
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>How it works</h2>
+        <div class="about">
+          <p>A camera follows the eyes and head. Sensors in the headrest, seat and wheel feel shaking, slumping and grip. Ten times a second, the laptop decides between <b>normal driving, fainting and seizure</b>.</p>
+          <p>If it confirms an emergency, it sounds an alert the driver can cancel. With no response, it sends the stop command over the <b>CAN bus</b>, the network that links a car's electronics, and an encrypted message to the emergency centre.</p>
+        </div>
+      </div>
+      <figure class="fig"><img src="../assets/diagrams/cabinguard-system.svg" alt="System diagram of CabinGuard-ADI" width="1200" height="750" loading="lazy"><figcaption>The gateway checks every command before it reaches the simulated car.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>The electronics</h2>
+    <p class="sub">Two ESP32 boards talk over a real 500 kbit/s CAN bus. One reads the sensors, the other acts as the gateway.</p>
+    <div class="gap-top"><figure class="fig"><img src="../assets/story/cabinguard-bench.jpg" alt="CabinGuard electronics on the bench: two breadboards with force sensors, a potentiometer and a motion sensor, wired to ESP32 boards" width="1400" height="520" loading="lazy"><figcaption>Force sensors, steering knob, motion sensor and CAN transceivers on the bench.</figcaption></figure></div>
+    <figure class="fig gap-top"><a href="../assets/story/cabinguard-wiring.webp" aria-label="Open the wiring diagram in full size"><img src="../assets/story/cabinguard-wiring.webp" alt="Wiring diagram: a motion sensor, two force sensors, a steering knob and two touch pads connect to the first ESP32, which is linked to a second ESP32 through two MCP2551 CAN transceivers" width="2400" height="1105" loading="lazy"></a><figcaption>The full wiring, with every pin and resistor. Select it to see it in full size.</figcaption></figure>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>The hard parts, and how I solved them</h2>
+    <div class="fixes"><div><h3>One bad sensor could stop the car</h3><p>A covered camera or a loose wire must not cause an emergency stop. I limited how much each sensor can count, so <b>two different sensors must agree for 2 seconds</b> to confirm a faint or a seizure.</p></div><div><h3>Any device on a CAN bus can send a brake command</h3><p>CAN has no built-in way to check who sent a message. Each command now carries a <b>secret-key signature and a counter</b>, so the gateway rejects forged, altered and replayed messages.</p></div><div><h3>A 5 V chip on a 3.3 V board</h3><p>The CAN transceivers answer at 5 V, which is too much for the ESP32 pins. Two resistors bring the signal down to 3.3 V. I also wrote small <b>test programs that find wiring faults</b> without a multimeter.</p></div><div><h3>One corrupted byte silenced the gateway</h3><p>On the bench, a single damaged byte stopped the gateway from reading every message after it. It now <b>drops the damaged line and keeps reading</b>.</p></div></div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>See it working</h2>
+    <figure class="fig gap-top"><video class="demo" controls preload="none" playsinline poster="../assets/video/cabinguard.jpg" width="1920" height="1080" aria-label="Two-minute demo video: a forged brake command is rejected, then a simulated fainting episode ends in a safe stop and an emergency message"><source src="../assets/video/cabinguard.mp4" type="video/mp4"></video><figcaption>A fake brake command is rejected, then the driver faints and the car stops on the hard shoulder. The sensor signals in this run are simulated. Two minutes, no sound.</figcaption></figure>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row">
+      <div>
+        <h2>What the tests showed, and what they did not</h2>
+        <div class="about">
+          <p>The 79 of 80 result comes from <b>public recordings</b> of heart and driving data, with the camera and seat signals modelled.</p>
+          <p>On the bench, <b>one person acted out</b> each faint and seizure, with a simulated pulse. This shows that the whole chain works, not that it can diagnose real patients.</p>
+          <p>The system raised no false detection in 27.7 minutes of normal driving on the bench. A backup check did stop the car 7 times, each time with the motion sensor offline and the wheel still. That check still needs tuning on a real steering wheel.</p>
+          <p>A decision usually took 6.7 ms, but a few went past the 100 ms limit on a laptop that was also processing video. A car would need a dedicated computer. <b>It has not been tested in a vehicle.</b></p>
+        </div>
+      </div>
+      <div class="nums">
+        <div><strong>265/265</strong><span>attack messages rejected on the real CAN bus</span></div>
+        <div><strong>5/6</strong><span>acted faints detected, about 5 seconds after they began</span></div>
+        <div><strong>4/5</strong><span>acted seizures detected, in 14 to 26 seconds</span></div>
+        <div><strong>53 s</strong><span>for the emergency message to get through when the centre was offline</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip">
+      <figure class="fig"><img src="../assets/highlights/tsyp14.jpg" alt="Four team members outdoors at night, holding the IEEE VTS certificate made out to ENSIT" width="1018" height="725" loading="lazy"><figcaption>The IEEE VTS ENSIT team at TSYP 14.</figcaption></figure>
+      <div>
+        <h2>3rd place at TSYP 14</h2>
+        <div class="about">
+          <p>I built and led the project for the <b>IEEE VTS ENSIT team</b>. We won 3rd place in the CABINGUARD-ADI challenge, organised by IEEE VTS and EMBS in Tunisia.</p>
+          <p>You can run the dashboard in your browser, trigger a faint or an attack, and watch how the system responds. All the code and test results are public.</p>
+        </div>
+        <div class="actions"><a class="btn solid" href="https://baha-eddine-hammou.github.io/Cabin_Guard_TSYP14/" target="_blank" rel="noopener">Live demo</a><a class="btn" href="https://github.com/baha-eddine-hammou/Cabin_Guard_TSYP14" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+    </div>
+  </section>
 
   <section class="wrap reveal">
     <h2>Similar projects</h2>
