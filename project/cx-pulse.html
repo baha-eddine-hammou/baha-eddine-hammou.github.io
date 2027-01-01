@@ -47,25 +47,19 @@
     <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> All projects</a></p>
     <h1 class="title">CX Pulse</h1>
     <p class="meta">Orange AI Hackathon, 2026</p>
-    <div class="gallery">
-      <div class="stage"><span class="view"><img src="../assets/projects/cx-pulse/1.webp" alt="CX Pulse title card with its map and customer screens, using invented demo data"></span><span class="view" hidden><img src="../assets/projects/cx-pulse/2.webp" alt="Map of Tunisia with network sites coloured by quality of experience, using invented demo data" loading=lazy></span><span class="view" hidden><img src="../assets/projects/cx-pulse/3.webp" alt="CX Pulse assistant ranking the sites to fix first and citing its source, using invented demo data" loading=lazy></span></div>
-      <div class="thumbs"><button data-view="0" aria-label="Show: CX Pulse title card with its map and customer screens, using invented demo data" aria-current=true><img src="../assets/thumbs/projects-cx-pulse-1.webp" alt=""></button><button data-view="1" aria-label="Show: Map of Tunisia with network sites coloured by quality of experience, using invented demo data"><img src="../assets/thumbs/projects-cx-pulse-2.webp" alt=""></button><button data-view="2" aria-label="Show: CX Pulse assistant ranking the sites to fix first and citing its source, using invented demo data"><img src="../assets/thumbs/projects-cx-pulse-3.webp" alt=""></button></div>
-    </div>
+    <div class="fig hero-shot"><img src="../assets/projects/cx-pulse/1.webp" alt="CX Pulse title card with its map and customer screens, using invented demo data" width="1600" height="760" fetchpriority="high" style="object-position:50% 100%"></div>
+    <ul class="stats keys" aria-label="Key facts"><li><strong>45</strong><span>teams in the hackathon</span></li><li><strong>30+</strong><span>contact reasons predicted</span></li><li><strong>0.48</strong><span>PR-AUC for churn, cross-validated</span></li><li class="role"><span>My role</span><b>Member of team ENSINOVA</b></li></ul>
+    
     <p class="tags"><span>Python</span><span>XGBoost</span><span>LightGBM</span><span>CatBoost</span><span>FastAPI</span><span>scikit-learn</span><span>DuckDB</span><span>pandas</span><span>Leaflet</span><span>AWS</span></p>
-    <div class="detail-in">
-      <div>
-        <h2>About the project</h2>
-        <div class="about"><p>Telecom operators often see churn, support contacts and network quality in separate tools. CX Pulse brings them together. I built it with team ENSINOVA at the <b>Orange AI Hackathon 2026, among 45 teams</b>.</p><p><b>Churn prediction</b> uses gradient boosting on monthly customer history, where few customers leave. CatBoost reached a cross-validated PR-AUC of 0.48.</p><p><b>Next contact reason</b> is a classifier with more than 30 classes that blends XGBoost and LightGBM. Its weighted F1 was 0.372 in cross-validation and 0.370 on the public leaderboard, so the offline test could be trusted.</p><p><b>Quality of experience</b> is an open formula from 0 to 100, built from call and data-session measurements.</p><p>The web app has a map, a customer view, ranked actions and an assistant that <b>answers only from computed results and cites its source</b>. The screens shown here use invented demo data.</p></div>
-        <h2 class="next">What went wrong</h2><div class="about"><p><b>Our first experience score barely explained why customers leave</b>: its correlation with churn was only 0.05. We tested each measurement on its own, kept the useful ones and weighted them using the public leaderboard. The correlation rose to 0.29.</p><p>The lesson: when a service fails can matter more than how often.</p></div>
-        
-      </div>
-      <aside class="card glance" aria-label="Key facts">
-        <ul><li><strong>45</strong><span>teams in the hackathon</span></li><li><strong>30+</strong><span>contact reasons predicted</span></li><li><strong>0.48</strong><span>PR-AUC for churn, cross-validated</span></li></ul>
-        <p><span class="meta">My role</span><br><b>Member of team ENSINOVA</b></p>
-        
-      </aside>
-    </div>
   </article>
+
+  <section class="wrap reveal">
+    <div class="research-row top-row"><div><h2>About the project</h2><div class="about"><p>Telecom operators often see churn, support contacts and network quality in separate tools. CX Pulse brings them together. I built it with team ENSINOVA at the <b>Orange AI Hackathon 2026, among 45 teams</b>.</p><p><b>Churn prediction</b> uses gradient boosting on monthly customer history, where few customers leave. CatBoost reached a cross-validated PR-AUC of 0.48.</p><p><b>Next contact reason</b> is a classifier with more than 30 classes that blends XGBoost and LightGBM. Its weighted F1 was 0.372 in cross-validation and 0.370 on the public leaderboard, so the offline test could be trusted.</p><p><b>Quality of experience</b> is an open formula from 0 to 100, built from call and data-session measurements.</p><p>The web app has a map, a customer view, ranked actions and an assistant that <b>answers only from computed results and cites its source</b>. The screens shown here use invented demo data.</p></div></div><figure class="fig"><img src="../assets/projects/cx-pulse/2.webp" alt="Map of Tunisia with network sites coloured by quality of experience, using invented demo data" width="1600" height="900" loading="lazy"><figcaption>The map view, with invented demo data.</figcaption></figure></div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip"><figure class="fig"><img src="../assets/projects/cx-pulse/3.webp" alt="CX Pulse assistant ranking the sites to fix first and citing its source, using invented demo data" width="1600" height="900" loading="lazy"><figcaption>The assistant cites its source. Invented demo data.</figcaption></figure><div class="parts"><div><h2>What went wrong</h2><div class="about"><p><b>Our first experience score barely explained why customers leave</b>: its correlation with churn was only 0.05. We tested each measurement on its own, kept the useful ones and weighted them using the public leaderboard. The correlation rose to 0.29.</p><p>The lesson: when a service fails can matter more than how often.</p></div></div></div></div>
+  </section>
 
   <section class="wrap reveal">
     <h2>Similar projects</h2>
@@ -98,7 +92,6 @@
     <h2>Get in touch</h2>
     <p class="sub">Email is the best way to reach me.</p>
     <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copy email address"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
-    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copy phone number"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
     <p class="meta also">You can also find me here</p>
     <p class="social">
       <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>

@@ -1,7 +1,7 @@
 """Builds the whole site. Edit the content below, then run:  python build.py
 
 Photos are picked up automatically:
-  assets/projects/<slug>/1.jpg, 2.jpg ...   shown first in that project's gallery
+  assets/projects/<slug>/1.jpg, 2.jpg ...   the first one opens the project's page; PLAN places the others
                                             (describe them in the project's alts=[...])
   assets/highlights/<slug>.jpg              replaces the icon on that award
   assets/highlights/<slug>-2.jpg            second and third (-3) photos on its details page (alt2='...', alt3='...')
@@ -216,7 +216,7 @@ HIGHLIGHTS = [  # shown in this order; the first two are also on the home page
   facts=[('Awarded to', 'IEEE ENSIT SIGHT Group'), ('Project', 'LumiLearn'), ('My role', 'Project co-lead')],
   about=['After reaching the Tech4Good Tunisia-Lebanon final, we improved our proposal and applied again. This time we <b>won the IEEE Tech4Good funding to build LumiLearn</b>.',
          'It turned the idea into a working installation at Sidi Moualla Primary School in Siliana: solar panels on the roof, and a Raspberry Pi 5 that shares lessons over its own Wi-Fi.']),
- dict(slug='tech4good', pos='50% 0%', alt='Baha eddine Hammou on stage holding the finalist certificate and trophy, with two teammates', alt2='Certificate of Achievement and trophy naming the IEEE ENSIT SIGHT Group a finalist in the Tech4Good Lebanon/Tunisia Competition', title='Finalist', org='Tech4Good Tunisia-Lebanon', when='', cat='Challenge', icon='sun',
+ dict(slug='tech4good', pos='50% 0%', alt='Baha eddine Hammou on stage holding the finalist certificate and trophy, with two teammates', alt2='Certificate of Achievement and trophy naming the IEEE ENSIT SIGHT Group a finalist in the Tech4Good Lebanon/Tunisia Competition', title='Finalist', org='Tech4Good Tunisia-Lebanon', when='', year='2025', cat='Challenge', icon='sun',
   text='Our IEEE ENSIT SIGHT group reached the final with LumiLearn, a solar-powered offline learning hub for a rural school in Siliana.', tags=['Solar', 'Education'], project='lumilearn',
   facts=[('Awarded to', 'IEEE ENSIT SIGHT Group'), ('Project', 'LumiLearn'), ('My role', 'Project co-lead'), ('Deployed at', 'Sidi Moualla Primary School, Siliana')],
   about=['The IEEE ENSIT SIGHT group was <b>one of the three finalists in the IEEE Tech4Good Tunisia-Lebanon competition</b> with LumiLearn. We then improved the proposal, applied again and won the Tech4Good funding to build it.',
@@ -400,7 +400,7 @@ BUILT = []  # every page, for sitemap.xml
 # Every page is also written to /fr/ with its text looked up in fr.json (English -> French).
 # The build stops if a text has no French version, so the two languages cannot drift apart.
 FR = json.loads((ROOT / 'fr.json').read_text(encoding='utf8'))
-FR_SVG = {'Camera': 'Caméra', 'eyes, head': 'yeux, tête', 'Sensors': 'Capteurs', 'headrest, seat, wheel': 'appui-tête, siège, volant', 'Laptop': 'Ordinateur', 'detects and decides': 'détecte et décide', 'cabin node': 'nœud habitacle', 'gateway node': 'nœud passerelle', 'Phone': 'Téléphone', 'emergency centre': "centre d'urgence", 'Car': 'Voiture', 'simulated': 'simulée', 'CAN bus': 'bus CAN', 'encrypted message': 'message chiffré',
+FR_SVG = {'finds the waste': 'repère les déchets', 'plans the routes': 'planifie les trajets', 'route': 'trajet', 'Ground robot': 'Robot au sol', 'collects and sorts': 'ramasse et trie', 'Camera': 'Caméra', 'eyes, head': 'yeux, tête', 'Sensors': 'Capteurs', 'headrest, seat, wheel': 'appui-tête, siège, volant', 'Laptop': 'Ordinateur', 'detects and decides': 'détecte et décide', 'cabin node': 'nœud habitacle', 'gateway node': 'nœud passerelle', 'Phone': 'Téléphone', 'emergency centre': "centre d'urgence", 'Car': 'Voiture', 'simulated': 'simulée', 'CAN bus': 'bus CAN', 'encrypted message': 'message chiffré',
           'P: keeps swinging': 'P : oscille sans cesse', 'PD: settles': 'PD : stable', 'PV: settles': 'PV : stable', 'Position (target = 1)': 'Position (cible = 1)',
     'Simulated ball response': 'Réponse simulée de la balle', 'Time (s)': 'Temps (s)', 'Time to reach a new target position with each controller': 'Temps pour atteindre une nouvelle position cible avec chaque correcteur',
     'Ball position': 'Position balle', 'Camera': 'Caméra', 'Computes the tilt': "Calcule l'angle", 'Finds the ball': 'Trouve la balle', 'Servomotor': 'Servomoteur', 'Web page': 'Page web', 'Wired': 'Filaire', 'Wireless': 'Sans fil',
@@ -499,7 +499,6 @@ def page(path, title, desc, body, current=None, image='assets/share.jpg'):
     <h2>Get in touch</h2>
     <p class="sub">Email is the best way to reach me.</p>
     <p class="reach">{ph('envelope-simple')}<a href="mailto:{EMAIL}">{EMAIL}</a><button data-copy="{EMAIL}" aria-label="Copy email address">{ph('copy')}</button></p>
-    <p class="reach">{ph('phone')}<a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copy phone number">{ph('copy')}</button></p>
     <p class="meta also">You can also find me here</p>
     {SOCIAL}
     <p class="copy">© 2026 {NAME}</p>
@@ -553,39 +552,38 @@ def job(j):
         </div>
       </li>'''
 
-# Home shows one big project and two smaller ones
-def tile(p, lead=False):
-    if lead:
+# Home shows four projects as large panels that stack while scrolling
+def panel(i, p):
+    if p.get('clip'): pic = cover(p, '')
+    else:
         s, alt = p['media_all'][0]
-        pic = f'<span class="shot"><img src="{small(s)}" srcset="{small(s)} 800w, {s} 1600w" sizes="(max-width:767px) 92vw, 700px" alt="{e(alt)}" width="1600" height="900" loading="lazy"></span>'
-    else: pic = cover(p, '')
+        pic = f'<span class="shot"><img src="{s}" alt="{e(alt)}" width="1600" height="900" loading="lazy"></span>'
     n, t = p['figures'][0]
-    return f'''<article class="card tile{' lead-tile' if lead else ''}">
+    return f'''<article class="panel" style="--i:{i}"><div class="card panel-in">
         {pic}
-        <div class="tbody">
-          <div>
-            <h3 class="phead"><a href="project/{p['slug']}.html">{e(p['title'])}</a></h3>
-            <p>{e(p['short'] if lead else p['mini'])}</p>
-          </div>
-          {f'<p class="fact"><strong>{e(n)}</strong><span>{e(t)}</span></p>' if lead else ''}
+        <div class="ptext">
+          <h3 class="phead"><a href="project/{p['slug']}.html">{e(p['title'])}</a></h3>
+          <p>{e(p['short'])}</p>
+          <p class="fact"><strong>{e(n)}</strong><span>{e(t)}</span></p>
+          <span class="see">See the project {ph('arrow-right')}</span>
         </div>
-      </article>'''
+      </div></article>'''
 
-def duo(h):
+def duo(h, lvl='h3'):
     pos = f' style="object-position:{h["pos"]}"' if h.get('pos') else ''
-    return f'''<article class="prize">
+    return f'''<article class="prize" data-cat="{h['cat']}">
         <img src="{small(award_photo(h))}" alt="{e(h.get('alt') or h['title'] + ', ' + h['org'])}" loading="lazy"{pos}>
-        <h3 class="phead"><a href="award/{h['slug']}.html">{e(h['title'])}</a></h3>
+        <{lvl} class="phead"><a href="award/{h['slug']}.html">{e(h['title'])}</a></{lvl}>
         <p class="horg">{e(h['org'])}</p>
         <p class="meta">{h['when']}</p>
       </article>'''
 
-# Newest first: when, page, title, one sentence
+# Newest first: when, page, title, one sentence, picture shown beside the list
 LATEST = [
- ('Now', 'research.html', 'PhD: journal article submitted', 'It covers the control part of my thesis. I have also run new tests with the robot in wind.'),
- ('December 2026', 'award/tsyp14.html', '3rd place for CabinGuard at TSYP 14', 'A system that stops the car safely when the driver faints or has a seizure.'),
- ('November 2026', 'award/unesco-ambassador.html', 'Silver medal from the UNESCO Chair EDE', 'As an ambassador for sustainable cities, announced at ICSRC 2026 in Tunis.'),
- ('October 2026', 'research.html#talks', 'Conference talk at CESS 2026', 'My paper on safe robot navigation in medical environments.'),
+ ('Now', 'research.html', 'PhD: journal article submitted', 'It covers the control part of my thesis. I have also run new tests with the robot in wind.', 'assets/research/robot-track.jpg'),
+ ('December 2026', 'award/tsyp14.html', '3rd place for CabinGuard at TSYP 14', 'A system that stops the car safely when the driver faints or has a seizure.', 'assets/highlights/tsyp14.jpg'),
+ ('November 2026', 'award/unesco-ambassador.html', 'Silver medal from the UNESCO Chair EDE', 'As an ambassador for sustainable cities, announced at ICSRC 2026 in Tunis.', 'assets/highlights/unesco-ambassador.jpg'),
+ ('October 2026', 'research.html#talks', 'Conference talk at CESS 2026', 'My paper on safe robot navigation in medical environments.', 'assets/research/cess-2026.jpg'),
 ]
 page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and PhD candidate in robust control of mobile robots, based in Tunis.', f'''  <section class="wrap hero">
     <div class="hero-text">
@@ -611,20 +609,18 @@ page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and
     </ul>
   </section>
 
-  <section class="wrap reveal">
-    <div class="head"><h2>Projects</h2><a class="see" href="projects.html">View all projects {ph('arrow-right')}</a></div>
-    <div class="bento">
-      {tile(BY['hydrofirma'], True)}
-      {tile(BY['cabinguard'])}
-      {tile(BY['ball-balancing-table'])}
+  <section class="wrap">
+    <div class="head reveal"><h2>Projects</h2><a class="see" href="projects.html">View all projects {ph('arrow-right')}</a></div>
+    <div class="stack">
+      {(chr(10) + '      ').join(panel(i, BY[k]) for i, k in enumerate(('hydrofirma', 'cabinguard', 'ball-balancing-table', 'edge-ai-stm32')))}
     </div>
   </section>
 
   <section class="wrap reveal" id="latest">
     <h2 class="left">Latest</h2>
     <div class="latest">
-      <ol>{''.join(f'<li><p class="meta">{w}</p><h3><a href="{u}">{t}</a></h3><p>{x}</p></li>' for w, u, t, x in LATEST)}</ol>
-      <figure class="fig"><img src="assets/research/cess-2026.jpg" alt="Baha eddine Hammou presenting the paper at CESS 2026, next to a screen showing its title" width="990" height="740" loading="lazy"><figcaption>Presenting my paper at CESS 2026 in Hammamet.</figcaption></figure>
+      <ol>{''.join(f'<li{" class=on" if i == 0 else ""}><p class="meta">{w}</p><h3><a href="{u}">{t}</a></h3><p>{x}</p></li>' for i, (w, u, t, x, f) in enumerate(LATEST))}</ol>
+      <div class="peek" aria-hidden="true">{''.join(f'<img src="{f}" alt=""{" class=on" if i == 0 else ""} loading="lazy">' for i, (w, u, t, x, f) in enumerate(LATEST))}</div>
     </div>
   </section>
 
@@ -632,6 +628,7 @@ page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and
     <div class="research">
       <figure class="sim">
         <canvas id="sim" role="img" aria-label="Animation of a robot following a figure-eight path while being pushed sideways"></canvas>
+        <p class="hint"><span class="mouse">Move your cursor near the robot to blow it off course.</span><span class="touch">Tap near the robot to blow it off course.</span></p>
         <div class="sim-bar">
           <button class="btn small" id="comp" aria-pressed="true">Compensation: on</button>
           <output id="err">Error 0.0 cm</output>
@@ -667,10 +664,8 @@ page('index.html', '', 'Portfolio of Baha eddine Hammou, electrical engineer and
   </section>
 
   <section class="wrap reveal">
-    <h2>Skills</h2>
-    <p class="sub">The languages, boards, tools and protocols I work with.</p>
+    <div class="head"><h2>Skills</h2><a class="see" href="skills.html">View all skills {ph('arrow-right')}</a></div>
     <div class="marquee" aria-hidden="true">{row(every[:11], '')}{row(every[11:], 'back')}</div>
-    <p class="all"><a href="skills.html">View all skills {ph('arrow-right')}</a></p>
   </section>
 
   <section class="wrap reveal">
@@ -904,53 +899,77 @@ STORY = {'hydrofirma': lambda btns: dict(
   </section>
 ''')}
 
+# The other projects: where each picture goes (its place in media_all, counted from 0) and its caption
+#   about / part: beside the text; pair: two side by side; video: full width; pos: which part of the opening picture to keep
+PLAN = {
+ 'ball-balancing-table': dict(pos='50% 70%', about=(2, 'The camera finds the ball, then the STM32 tilts the table.'), part=(3, 'In simulation, P keeps swinging while PD and PV settle.'), video=(1, 'The simulation, the camera view, the table in action and the team. 2 minutes 24 seconds.')),
+ 'edge-ai-stm32': dict(about=(2, 'From the temperature reading to the advice on the screen.'), part=(1, 'The sensor and the LCD share the same I2C lines.')),
+ 'can-monitoring': dict(),
+ 'fan-robot': dict(about=(1, 'The wiring, with the wireless links to the phone and the robot.'), video=(2, 'Turning the potentiometers changes the fans, and the readings appear on the phone. 42 seconds.')),
+ 'lumilearn': dict(pos='50% 0%', about=(1, 'The solar panels on the school roof.'), part=(2, 'The inverter and protection boxes inside the school.'), pair=[(3, 'The games page.'), (4, '3D render of the prototype.')]),
+ 'waste-robots': dict(about=(4, 'The drone finds the waste and the robot collects it.'), part=(3, 'The poster shown at TSYP 12.'), pair=[(1, 'A webcam test of the detection software.'), (2, 'Routes planned for ten vehicles in simulation.')]),
+ 'cx-pulse': dict(pos='50% 100%', about=(1, 'The map view, with invented demo data.'), part=(2, 'The assistant cites its source. Invented demo data.')),
+ 'life-saver': dict(whole=True),
+ 'network-coverage': dict(),
+}
+def figure(m, cap):
+    f, alt = m
+    tall = ''
+    try:
+        from PIL import Image
+        with Image.open(ROOT / f) as im: size, tall = f' width="{im.width}" height="{im.height}"', ' tall' * (im.height > im.width)
+    except Exception: size = ' width="1200" height="750"'
+    return f'<figure class="fig{tall}"><img src="../{f}" alt="{e(alt)}"{size} loading="lazy"><figcaption>{cap}</figcaption></figure>'
+paras = lambda xs: f'<div class="about">{"".join(f"<p>{x}</p>" for x in xs)}</div>'
+said = lambda xs: '<div class="said">' + ''.join(f'<div><h2>{t}</h2>{paras(x)}</div>' for t, x in xs) + '</div>'
+section = lambda x: f'''
+  <section class="wrap reveal">
+    {x}
+  </section>
+'''
+
 # Project details
 for p in PROJECTS:
     ms = p['media_all']
-    def stage(i, m):
-        s, alt = m
-        hide = ' hidden' if i else ''
-        if s.startswith('video:'):
-            return f'<video class="view" controls preload="none" playsinline poster="{src(s[6:].removesuffix('.mp4') + '.jpg', "../")}" aria-label="{e(alt)}"{hide}><source src="{src(s[6:], "../")}" type="video/mp4"></video>'
-        crop = ' crop' if s.startswith('crop:') else ''
-        return f'<span class="view{crop}"{hide}><img src="{src(s.removeprefix("crop:"), "../")}" alt="{e(alt)}"{" loading=lazy" if i else ""}></span>'
-    def thumb(i, m):
-        s, alt = m
-        inner = f'<img src="{src(s[6:].removesuffix('.mp4') + '.jpg', "../")}" alt=""><span class="play">{ph("play")}</span>' if s.startswith('video:') else f'<img src="{src(small(s.removeprefix("crop:")), "../")}" alt="">'
-        return f'<button data-view="{i}" aria-label="Show: {e(alt)}"{" aria-current=true" if i == 0 else ""}>{inner}</button>'
-    thumbs = f'<div class="thumbs">{"".join(thumb(i, m) for i, m in enumerate(ms))}</div>' if len(ms) > 1 else ''
     near = sorted((q for q in PROJECTS if q is not p), key=lambda q: -len(set(q['cats']) & set(p['cats'])) - (.5 if q.get('featured') else 0))[:2]
     btns = ''.join(f'<a class="btn{" solid" if i == 0 else ""}" href="{u}" {ext}>{t}</a>' for i, (t, u) in enumerate(p['links']))
+    acts = f'<div class="actions">{btns}</div>' if btns else ''
     prizes = [h for h in HIGHLIGHTS if h.get('project') == p['slug']]
-    won = '<p class="meta">Awards</p>' + ''.join(f'<a class="won" href="../award/{h["slug"]}.html">{ph("trophy")}<span>{e(h["title"])}, {e(h["org"])}</span></a>' for h in prizes) if prizes else ''
+    won = '<div class="wins">' + ''.join(f'<a class="won" href="../award/{h["slug"]}.html">{ph("trophy")}<span>{e(h["title"])}, {e(h["org"])}</span></a>' for h in prizes) + '</div>' if prizes else ''
     st = STORY[p['slug']](btns) if p['slug'] in STORY else None
-    first = st['first'] if st else ('About the project', p['about'])
-    if st: top = f'<div class="fig hero-shot"><img src="../{st["hero"][0]}" alt="{e(ms[0][1])}" width="{st["hero"][1]}" height="{st["hero"][2]}" fetchpriority="high"></div>'
-    else: top = f'''<div class="gallery{'' if thumbs else ' single'}">
-      <div class="stage">{''.join(stage(i, m) for i, m in enumerate(ms))}</div>
-      {thumbs}
-    </div>'''
+    f, alt = ms[0]
+    if st: top = f'<div class="fig hero-shot"><img src="../{f}" alt="{e(alt)}" width="{st["hero"][1]}" height="{st["hero"][2]}" fetchpriority="high"></div>'
+    else:
+        pl = PLAN[p['slug']]; img = f'<img src="../{f.removeprefix("crop:")}" alt="{e(alt)}" width="1600" height="760" fetchpriority="high"' + (f' style="object-position:{pl["pos"]}"' if pl.get('pos') else '') + '>'
+        top = f'<div class="fig hero-shot{" whole" if pl.get("whole") else ""}{" drawn" if f.endswith(".svg") else ""}">' + (f'<span class="shot crop">{img}</span>' if f.startswith('crop:') else img) + '</div>'
+    role = f'<li class="role"><span>My role</span><b>{e(p["role"])}</b></li>' if p['role'] else ''
+    if st: body = section(said([st['first']])) + st['rest']
+    else:
+        about, own = ('About the project', p['about']), [(t, p[k]) for k, t in (('did', 'What I did'), ('wrong', 'What went wrong')) if p.get(k)]
+        if not pl.get('about'): body = section(said([about, *own]) + acts)
+        else:
+            i, cap = pl['about']
+            body = section(f'<div class="research-row top-row"><div><h2>{about[0]}</h2>{paras(about[1])}{acts}</div>{figure(ms[i], cap)}</div>')
+            if pl.get('part'):
+                i, cap = pl['part']
+                body += section(f'<div class="research-row flip">{figure(ms[i], cap)}<div class="parts">{"".join(f"<div><h2>{t}</h2>{paras(x)}</div>" for t, x in own)}</div></div>')
+            else: body += section(said(own))
+        if pl.get('pair'): body += section('<h2>More pictures</h2><div class="pair even">' + ''.join(figure(ms[i], cap) for i, cap in pl['pair']) + '</div>')
+        if pl.get('video'):
+            i, cap = pl['video']; v = ms[i][0].removeprefix('video:')
+            body += section(f'<h2>See it working</h2><figure class="fig gap-top"><video class="demo" controls preload="none" playsinline poster="../{v.removesuffix(".mp4")}.jpg" width="1280" height="720" aria-label="{e(ms[i][1])}"><source src="../{v}" type="video/mp4"></video><figcaption>{cap}</figcaption></figure>')
+        used = {0, *(pl[k][0] for k in ('about', 'part', 'video') if pl.get(k)), *(i for i, _ in pl.get('pair', []))}
+        assert used == set(range(len(ms))), f'{p["slug"]}: a picture has no place in PLAN'
     page(f'project/{p["slug"]}.html', p['title'], p['short'], f'''  <article class="wrap detail">
     <p class="back"><a href="../projects.html">{ph('arrow-left')} All projects</a></p>
     <h1 class="title">{e(p['title'])}</h1>
     <p class="meta">{e(p['meta'])}</p>
     {top}
+    <ul class="stats keys" aria-label="Key facts">{''.join(f'<li><strong>{e(n)}</strong><span>{e(t)}</span></li>' for n, t in p['figures'])}{role}</ul>
+    {won}
     {tags(p['tags'])}
-    <div class="detail-in">
-      <div>
-        <h2>{first[0]}</h2>
-        <div class="about">{''.join(f'<p>{x}</p>' for x in first[1])}</div>
-        {''.join(f'<h2 class="next">{t}</h2><div class="about">{"".join(f"<p>{x}</p>" for x in p[k])}</div>' for k, t in (('did', 'What I did'), ('wrong', 'What went wrong')) if p.get(k))}
-        {f'<div class="actions">{btns}</div>' if btns and not st else ''}
-      </div>
-      <aside class="card glance" aria-label="Key facts">
-        <ul>{''.join(f'<li><strong>{e(n)}</strong><span>{e(t)}</span></li>' for n, t in p['figures'])}</ul>
-        {f'<p><span class="meta">My role</span><br><b>{e(p["role"])}</b></p>' if p['role'] else ''}
-        {won}
-      </aside>
-    </div>
   </article>
-{st['rest'] if st else ''}
+{body}
   <section class="wrap reveal">
     <h2>Similar projects</h2>
     <p class="sub">You might also be interested in these.</p>
@@ -960,12 +979,35 @@ for p in PROJECTS:
   </section>
 ''', current='projects.html', image=next((s for s, _ in ms if s.endswith('.jpg')), 'assets/share.jpg'))
 
-# Honors and awards
+# Honors and awards: three large ones, then the rest by year
+TOP = ['wie-award', 'syp-hackathon', 'orange-pfe']
+def award_row(h):
+    pos = f' style="object-position:{h["pos"]}"' if h.get('pos') else ''
+    when = f'<span class="meta">{h["when"]}</span>' if ' - ' in h['when'] else ''
+    return f'''<article class="arow" data-cat="{h['cat']}">
+          <img src="{small(award_photo(h))}" alt="{e(h.get('alt') or h['title'] + ', ' + h['org'])}" loading="lazy"{pos}>
+          <div>
+            <h3 class="phead"><a href="award/{h['slug']}.html">{e(h['title'])}</a></h3>
+            <p class="horg">{e(h['org'])}</p>{when}
+            <p>{e(h['text'])}</p>
+          </div>
+        </article>'''
+def award_year(y):
+    hs = [h for h in HIGHLIGHTS if h['slug'] not in TOP and (h['when'][:4] or h['year']) == y]
+    return f'''<section class="year group"><h2>{y}</h2><div class="arows">
+        {(chr(10) + '        ').join(map(award_row, hs))}
+      </div></section>'''
+AW = {h['slug']: h for h in HIGHLIGHTS}
 page('highlights.html', 'Honors and Awards', f'Honors, awards and IEEE leadership of {NAME}.', title('Honors and Awards', 'Competitions, awards and the volunteer work behind them.') + f'''
   <section class="wrap filterable" aria-label="Honors and awards list">
     <div class="bar mid">{filters(['Hackathon', 'Challenge', 'IEEE'], 'Filter honors and awards')}</div>
-    <div class="grid2">
-      {(chr(10) + '      ').join(highlight_card(h, '', wide=len(HIGHLIGHTS) % 2 and i == len(HIGHLIGHTS) - 1) for i, h in enumerate(HIGHLIGHTS))}
+    <div class="duo best group">
+      {duo(AW[TOP[0]], 'h2')}
+      {duo(AW[TOP[1]], 'h2')}
+    </div>
+    <div class="group third">{highlight_card(AW[TOP[2]], '', wide=True)}</div>
+    <div class="years">
+      {(chr(10) + '      ').join(award_year(y) for y in sorted({h['when'][:4] or h['year'] for h in HIGHLIGHTS if h['slug'] not in TOP}, reverse=True))}
     </div>
   </section>
 ''')
@@ -1003,10 +1045,27 @@ for n, h in enumerate(HIGHLIGHTS):
   </section>
 ''', current='highlights.html', image=f or 'assets/share.jpg')
 
-# Skills
-groups = ''.join(f'''
-    <h3>{g}</h3>
-    <ul class="tiles">{''.join(f'<li>{icon(i)}<span>{e(n)}</span></li>' for i, n in items)}</ul>''' for g, items in SKILLS.items())
+# Skills. USED: the projects that show each skill; only what their own pages say
+USED = {
+ 'C': ['can-monitoring', 'fan-robot'], 'C++': ['hydrofirma'], 'Python': ['cabinguard', 'edge-ai-stm32', 'cx-pulse', 'network-coverage'],
+ 'MATLAB / Simulink': ['PhD', 'ball-balancing-table', 'cabinguard'], 'STM32 / CubeMX': ['ball-balancing-table', 'edge-ai-stm32', 'can-monitoring', 'fan-robot'],
+ 'ESP32': ['hydrofirma', 'cabinguard'], 'Raspberry Pi': ['hydrofirma', 'ball-balancing-table', 'lumilearn'], 'ROS 2': ['PhD'],
+ 'CAN': ['cabinguard', 'can-monitoring'], 'I2C': ['edge-ai-stm32'], 'UART': ['fan-robot'], 'LoRa': ['hydrofirma'], 'MQTT': ['hydrofirma'],
+ 'Bluetooth': ['fan-robot'], 'Wi-Fi': ['lumilearn', 'fan-robot'],
+}
+def used(x): return '<a href="research.html">PhD Research</a>' if x == 'PhD' else f'<a href="project/{x}.html">{e(BY[x]["title"])}</a>'
+def skill_group(g, items):
+    rows = ''.join(f'<li class="skill">{icon(i)}<div><h4>{e(n)}</h4><p>{"".join(map(used, USED[n]))}</p></div></li>' for i, n in items if n in USED)
+    rest = ''.join(f'<li>{icon(i)}{e(n)}</li>' for i, n in items if n not in USED)
+    return f'''
+    <div class="sgroup reveal">
+      <h3>{g}</h3>
+      <div>
+        <ul class="skills">{rows}</ul>
+        {f'<ul class="others" aria-label="Other skills">{rest}</ul>' if rest else ''}
+      </div>
+    </div>'''
+groups = ''.join(skill_group(g, items) for g, items in SKILLS.items())
 page('skills.html', 'Skills', f'Programming languages, embedded tools, protocols and certificates of {NAME}.', title('Certificates', 'Formal credentials in AI, deep learning and English.') + f'''
   <section class="wrap" aria-label="Certificates">
     <ul class="certs">{''.join(f'<li class="card"><img src="assets/logos/{i}" alt=""><b>{e(t)}</b><span class="meta">{e(o)}</span></li>' for t, o, i in CERTS)}</ul>
@@ -1014,9 +1073,11 @@ page('skills.html', 'Skills', f'Programming languages, embedded tools, protocols
 
   <section class="wrap skillset">
     <h2>My Skills</h2>
-    <p class="tagline">From bare-metal firmware to robot control.</p>{groups}
-    <h3>Languages</h3>
-    <ul class="tiles">{''.join(f'<li><strong>{n}</strong><span>{l}</span></li>' for n, l in LANGUAGES)}</ul>
+    <p class="tagline">Under each skill, the projects where I used it.</p>{groups}
+    <div class="sgroup reveal">
+      <h3>Languages</h3>
+      <ul class="tongues">{''.join(f'<li><strong>{n}</strong><span>{l}</span></li>' for n, l in LANGUAGES)}</ul>
+    </div>
   </section>
 ''')
 
@@ -1024,7 +1085,7 @@ page('skills.html', 'Skills', f'Programming languages, embedded tools, protocols
 tile = lambda u, i, l, x='': f'<a href="{u}" {x} aria-label="{l}">{ph(i)}</a>'
 page('contact.html', 'Contact', f'Contact {NAME} about research, engineering roles or IEEE work.', title("Let's Connect", 'Have a question or an idea? Write to me with the form below.') + f'''
   <section class="wrap contact" aria-label="Contact form">
-    <div class="ways">{tile('mailto:' + EMAIL, 'envelope-simple', 'Email')}{tile(LINKEDIN, 'linkedin-logo', 'LinkedIn', ext)}{tile(GH, 'github-logo', 'GitHub', ext)}{tile('tel:+21654076508', 'phone', 'Phone')}</div>
+    <div class="ways">{tile('mailto:' + EMAIL, 'envelope-simple', 'Email')}{tile(LINKEDIN, 'linkedin-logo', 'LinkedIn', ext)}{tile(GH, 'github-logo', 'GitHub', ext)}</div>
     <form id="form" data-to="{EMAIL}">
       <label for="f-name">Full name</label>
       <input id="f-name" name="name" autocomplete="name" required>

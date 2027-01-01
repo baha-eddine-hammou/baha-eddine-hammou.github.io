@@ -47,25 +47,23 @@
     <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> All projects</a></p>
     <h1 class="title">Fan Controller and Robot</h1>
     <p class="meta">STM32F4, 2024</p>
-    <div class="gallery">
-      <div class="stage"><span class="view"><img src="../assets/projects/fan-robot/1.jpg" alt="The fan controller: three fans, two red motor driver boards and a breadboard with potentiometers"></span><span class="view" hidden><img src="../assets/diagrams/fan-controller-wiring.svg" alt="Wiring diagram: three potentiometers feed an STM32F4 that drives three fans through two motor drivers and sends readings over Bluetooth to a phone and to a robot, which uploads them to ThingSpeak over Wi-Fi" loading=lazy></span><video class="view" controls preload="none" playsinline poster="../assets/video/fan-controller.jpg" aria-label="42-second demo video: turning the potentiometers changes the fans, and the readings appear live on a phone over Bluetooth" hidden><source src="../assets/video/fan-controller.mp4" type="video/mp4"></video></div>
-      <div class="thumbs"><button data-view="0" aria-label="Show: The fan controller: three fans, two red motor driver boards and a breadboard with potentiometers" aria-current=true><img src="../assets/thumbs/projects-fan-robot-1.webp" alt=""></button><button data-view="1" aria-label="Show: Wiring diagram: three potentiometers feed an STM32F4 that drives three fans through two motor drivers and sends readings over Bluetooth to a phone and to a robot, which uploads them to ThingSpeak over Wi-Fi"><img src="../assets/diagrams/fan-controller-wiring.svg" alt=""></button><button data-view="2" aria-label="Show: 42-second demo video: turning the potentiometers changes the fans, and the readings appear live on a phone over Bluetooth"><img src="../assets/video/fan-controller.jpg" alt=""><span class="play"><i class="ph ph-play" aria-hidden="true"></i></span></button></div>
-    </div>
+    <div class="fig hero-shot"><img src="../assets/projects/fan-robot/1.jpg" alt="The fan controller: three fans, two red motor driver boards and a breadboard with potentiometers" width="1600" height="760" fetchpriority="high"></div>
+    <ul class="stats keys" aria-label="Key facts"><li><strong>2</strong><span>STM32F4 systems working together</span></li><li><strong>3</strong><span>fans controlled</span></li><li><strong>4</strong><span>motors on the robot</span></li><li class="role"><span>My role</span><b>STM32F4 programming</b></li></ul>
+    
     <p class="tags"><span>Embedded C</span><span>STM32</span><span>PWM</span><span>Bluetooth</span><span>ESP8266</span><span>USART</span><span>EXTI</span><span>ThingSpeak</span></p>
-    <div class="detail-in">
-      <div>
-        <h2>About the project</h2>
-        <div class="about"><p>My <b>first embedded systems project</b> grew into two STM32F4 systems that work as one connected setup.</p><p>The first controls the speed of three fans from three potentiometers. The potentiometer readings go to a phone through a Bluetooth module connected over USART.</p><p>The second drives a four-motor robot. It receives the data from the fan hub and sends it to the <b>ThingSpeak cloud</b> through an ESP8266 Wi-Fi module.</p></div>
-        <h2 class="next">What I did</h2><div class="about"><p>I programmed the STM32F4 <b>at register level</b>, without a ready-made driver library: PWM to set the fan speeds, external interrupts (EXTI), and serial links (USART) to the wireless modules. A timer starts each potentiometer reading, and DMA stores it in memory without using the processor.</p></div>
-        <div class="actions"><a class="btn solid" href="https://www.linkedin.com/posts/baha-eddine-hammou_thrilled-to-share-my-first-embedded-systems-ugcPost-7164369594462285824-u0et/" target="_blank" rel="noopener">LinkedIn post</a></div>
-      </div>
-      <aside class="card glance" aria-label="Key facts">
-        <ul><li><strong>2</strong><span>STM32F4 systems working together</span></li><li><strong>3</strong><span>fans controlled</span></li><li><strong>4</strong><span>motors on the robot</span></li></ul>
-        <p><span class="meta">My role</span><br><b>STM32F4 programming</b></p>
-        
-      </aside>
-    </div>
   </article>
+
+  <section class="wrap reveal">
+    <div class="research-row top-row"><div><h2>About the project</h2><div class="about"><p>My <b>first embedded systems project</b> grew into two STM32F4 systems that work as one connected setup.</p><p>The first controls the speed of three fans from three potentiometers. The potentiometer readings go to a phone through a Bluetooth module connected over USART.</p><p>The second drives a four-motor robot. It receives the data from the fan hub and sends it to the <b>ThingSpeak cloud</b> through an ESP8266 Wi-Fi module.</p></div><div class="actions"><a class="btn solid" href="https://www.linkedin.com/posts/baha-eddine-hammou_thrilled-to-share-my-first-embedded-systems-ugcPost-7164369594462285824-u0et/" target="_blank" rel="noopener">LinkedIn post</a></div></div><figure class="fig"><img src="../assets/diagrams/fan-controller-wiring.svg" alt="Wiring diagram: three potentiometers feed an STM32F4 that drives three fans through two motor drivers and sends readings over Bluetooth to a phone and to a robot, which uploads them to ThingSpeak over Wi-Fi" width="1200" height="750" loading="lazy"><figcaption>The wiring, with the wireless links to the phone and the robot.</figcaption></figure></div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="said"><div><h2>What I did</h2><div class="about"><p>I programmed the STM32F4 <b>at register level</b>, without a ready-made driver library: PWM to set the fan speeds, external interrupts (EXTI), and serial links (USART) to the wireless modules. A timer starts each potentiometer reading, and DMA stores it in memory without using the processor.</p></div></div></div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>See it working</h2><figure class="fig gap-top"><video class="demo" controls preload="none" playsinline poster="../assets/video/fan-controller.jpg" width="1280" height="720" aria-label="42-second demo video: turning the potentiometers changes the fans, and the readings appear live on a phone over Bluetooth"><source src="../assets/video/fan-controller.mp4" type="video/mp4"></video><figcaption>Turning the potentiometers changes the fans, and the readings appear on the phone. 42 seconds.</figcaption></figure>
+  </section>
 
   <section class="wrap reveal">
     <h2>Similar projects</h2>
@@ -98,7 +96,6 @@
     <h2>Get in touch</h2>
     <p class="sub">Email is the best way to reach me.</p>
     <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copy email address"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
-    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copy phone number"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
     <p class="meta also">You can also find me here</p>
     <p class="social">
       <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>

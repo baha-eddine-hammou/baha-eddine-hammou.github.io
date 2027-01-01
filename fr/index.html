@@ -74,47 +74,53 @@
     </ul>
   </section>
 
-  <section class="wrap reveal">
-    <div class="head"><h2>Projets</h2><a class="see" href="projects.html">Voir tous les projets <i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
-    <div class="bento">
-      <article class="card tile lead-tile">
-        <span class="shot"><img src="../assets/thumbs/projects-hydrofirma-1.webp" srcset="../assets/thumbs/projects-hydrofirma-1.webp 800w, ../assets/projects/hydrofirma/1.jpg 1600w" sizes="(max-width:767px) 92vw, 700px" alt="Prototype de l'unité de salle Hydrofirma : un boîtier blanc imprimé en 3D avec deux pompes en façade, une carte pH, un capteur à ultrasons et le câblage sous un couvercle transparent" width="1600" height="900" loading="lazy"></span>
-        <div class="tbody">
-          <div>
-            <h3 class="phead"><a href="project/hydrofirma.html">Hydrofirma</a></h3>
-            <p>Une ferme hydroponique intelligente : des unités ESP32 mesurent et pilotent chaque salle, et communiquent avec un hub Raspberry Pi par radio LoRa longue portée.</p>
-          </div>
+  <section class="wrap">
+    <div class="head reveal"><h2>Projets</h2><a class="see" href="projects.html">Voir tous les projets <i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="stack">
+      <article class="panel" style="--i:0"><div class="card panel-in">
+        <span class="shot"><img src="../assets/projects/hydrofirma/1.jpg" alt="Prototype de l'unité de salle Hydrofirma : un boîtier blanc imprimé en 3D avec deux pompes en façade, une carte pH, un capteur à ultrasons et le câblage sous un couvercle transparent" width="1600" height="900" loading="lazy"></span>
+        <div class="ptext">
+          <h3 class="phead"><a href="project/hydrofirma.html">Hydrofirma</a></h3>
+          <p>Une ferme hydroponique intelligente : des unités ESP32 mesurent et pilotent chaque salle, et communiquent avec un hub Raspberry Pi par radio LoRa longue portée.</p>
           <p class="fact"><strong>4</strong><span>prix et finales, au niveau national et international</span></p>
+          <span class="see">Voir le projet <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
         </div>
-      </article>
-      <article class="card tile">
-        <span class="shot"><img src="../assets/thumbs/projects-cabinguard-1.webp" alt="Rendu 3D du banc CabinGuard : siège conducteur avec capteurs, volant, deux nœuds ESP32 sur un bus CAN, ordinateur et téléphone" width="1200" height="750" loading=lazy></span>
-        <div class="tbody">
-          <div>
-            <h3 class="phead"><a href="project/cabinguard.html">CabinGuard-ADI</a></h3>
-            <p>Détecte l'évanouissement ou la crise convulsive du conducteur, puis arrête la voiture en sécurité.</p>
-          </div>
-          
+      </div></article>
+      <article class="panel" style="--i:1"><div class="card panel-in">
+        <span class="shot"><img src="../assets/projects/cabinguard/1.jpg" alt="Rendu 3D du banc CabinGuard : siège conducteur avec capteurs, volant, deux nœuds ESP32 sur un bus CAN, ordinateur et téléphone" width="1600" height="900" loading="lazy"></span>
+        <div class="ptext">
+          <h3 class="phead"><a href="project/cabinguard.html">CabinGuard-ADI</a></h3>
+          <p>Un système embarqué dans l'habitacle qui détecte un évanouissement ou une crise convulsive du conducteur, puis arrête la voiture en sécurité par des commandes CAN authentifiées.</p>
+          <p class="fact"><strong>79/80</strong><span>évanouissements détectés</span></p>
+          <span class="see">Voir le projet <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
         </div>
-      </article>
-      <article class="card tile">
+      </div></article>
+      <article class="panel" style="--i:2"><div class="card panel-in">
         <span class="shot"><video class="clip" muted loop playsinline preload="none" poster="../assets/video/ball-table-loop.jpg" width="820" height="512" aria-label="Courte vidéo sans son de la vraie table qui s'incline pour garder une balle bleue au centre"><source src="../assets/video/ball-table-loop.mp4" type="video/mp4"></video></span>
-        <div class="tbody">
-          <div>
-            <h3 class="phead"><a href="project/ball-balancing-table.html">Table d'équilibrage de balle</a></h3>
-            <p>Une caméra suit la balle et la table s'incline pour la garder en place.</p>
-          </div>
-          
+        <div class="ptext">
+          <h3 class="phead"><a href="project/ball-balancing-table.html">Table d'équilibrage de balle</a></h3>
+          <p>Une table qui s'incline toute seule pour garder une balle en place, avec une caméra, un Raspberry Pi, un STM32 et deux servomoteurs.</p>
+          <p class="fact"><strong>4</strong><span>correcteurs testés sur la vraie table</span></p>
+          <span class="see">Voir le projet <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
         </div>
-      </article>
+      </div></article>
+      <article class="panel" style="--i:3"><div class="card panel-in">
+        <span class="shot"><img src="../assets/projects/edge-ai-stm32/1.jpg" alt="La carte STM32F4 Discovery câblée à un petit écran LCD bleu qui affiche une température" width="1600" height="900" loading="lazy"></span>
+        <div class="ptext">
+          <h3 class="phead"><a href="project/edge-ai-stm32.html">IA embarquée sur STM32</a></h3>
+          <p>Réduire un modèle de langage jusqu'à ce qu'il tienne sur un microcontrôleur qui lit la température et donne un conseil.</p>
+          <p class="fact"><strong>900 Ko</strong><span>taille finale du modèle</span></p>
+          <span class="see">Voir le projet <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+        </div>
+      </div></article>
     </div>
   </section>
 
   <section class="wrap reveal" id="latest">
     <h2 class="left">Actualités</h2>
     <div class="latest">
-      <ol><li><p class="meta">En ce moment</p><h3><a href="research.html">Doctorat : article de revue soumis</a></h3><p>Il porte sur la partie commande de ma thèse. J'ai aussi mené de nouveaux essais avec le robot face au vent.</p></li><li><p class="meta">Décembre 2026</p><h3><a href="award/tsyp14.html">3e place pour CabinGuard à TSYP 14</a></h3><p>Un système qui arrête la voiture en sécurité quand le conducteur s'évanouit ou fait une crise.</p></li><li><p class="meta">Novembre 2026</p><h3><a href="award/unesco-ambassador.html">Médaille d'argent de la Chaire UNESCO EDE</a></h3><p>En tant qu'ambassadeur des villes durables, annoncée à ICSRC 2026 à Tunis.</p></li><li><p class="meta">Octobre 2026</p><h3><a href="research.html#talks">Présentation à la conférence CESS 2026</a></h3><p>Mon article sur la navigation sûre d'un robot en milieu médical.</p></li></ol>
-      <figure class="fig"><img src="../assets/research/cess-2026.jpg" alt="Baha eddine Hammou présentant l'article à CESS 2026, à côté d'un écran qui affiche son titre" width="990" height="740" loading="lazy"><figcaption>Présentation de mon article à CESS 2026, à Hammamet.</figcaption></figure>
+      <ol><li class=on><p class="meta">En ce moment</p><h3><a href="research.html">Doctorat : article de revue soumis</a></h3><p>Il porte sur la partie commande de ma thèse. J'ai aussi mené de nouveaux essais avec le robot face au vent.</p></li><li><p class="meta">Décembre 2026</p><h3><a href="award/tsyp14.html">3e place pour CabinGuard à TSYP 14</a></h3><p>Un système qui arrête la voiture en sécurité quand le conducteur s'évanouit ou fait une crise.</p></li><li><p class="meta">Novembre 2026</p><h3><a href="award/unesco-ambassador.html">Médaille d'argent de la Chaire UNESCO EDE</a></h3><p>En tant qu'ambassadeur des villes durables, annoncée à ICSRC 2026 à Tunis.</p></li><li><p class="meta">Octobre 2026</p><h3><a href="research.html#talks">Présentation à la conférence CESS 2026</a></h3><p>Mon article sur la navigation sûre d'un robot en milieu médical.</p></li></ol>
+      <div class="peek" aria-hidden="true"><img src="../assets/research/robot-track.jpg" alt="" class=on loading="lazy"><img src="../assets/highlights/tsyp14.jpg" alt="" loading="lazy"><img src="../assets/highlights/unesco-ambassador.jpg" alt="" loading="lazy"><img src="../assets/research/cess-2026.jpg" alt="" loading="lazy"></div>
     </div>
   </section>
 
@@ -122,6 +128,7 @@
     <div class="research">
       <figure class="sim">
         <canvas id="sim" role="img" aria-label="Animation d'un robot qui suit une trajectoire en huit pendant qu'on le pousse sur le côté"></canvas>
+        <p class="hint"><span class="mouse">Approchez votre curseur du robot pour le souffler hors de sa trajectoire.</span><span class="touch">Touchez l'écran près du robot pour le souffler hors de sa trajectoire.</span></p>
         <div class="sim-bar">
           <button class="btn small" id="comp" aria-pressed="true">Compensation : activée</button>
           <output id="err">Erreur 0,0 cm</output>
@@ -187,22 +194,20 @@
   </section>
 
   <section class="wrap reveal">
-    <h2>Compétences</h2>
-    <p class="sub">Les langages, cartes, outils et protocoles avec lesquels je travaille.</p>
+    <div class="head"><h2>Compétences</h2><a class="see" href="skills.html">Voir toutes les compétences <i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
     <div class="marquee" aria-hidden="true"><div class="track "><div><i class="logo-i" style="--i:url(../assets/icons/c.svg)" aria-hidden="true"></i>C</div><div><i class="logo-i" style="--i:url(../assets/icons/cplusplus.svg)" aria-hidden="true"></i>C++</div><div><i class="logo-i" style="--i:url(../assets/icons/python.svg)" aria-hidden="true"></i>Python</div><div><i class="logo-i" style="--i:url(../assets/icons/matlab.svg)" aria-hidden="true"></i>MATLAB / Simulink</div><div><i class="ph ph-wave-square" aria-hidden="true"></i>VHDL</div><div><i class="logo-i" style="--i:url(../assets/icons/arm.svg)" aria-hidden="true"></i>Assembleur ARM</div><div><i class="logo-i" style="--i:url(../assets/icons/stmicroelectronics.svg)" aria-hidden="true"></i>STM32 / CubeMX</div><div><i class="ph ph-timer" aria-hidden="true"></i>FreeRTOS</div><div><i class="logo-i" style="--i:url(../assets/icons/espressif.svg)" aria-hidden="true"></i>ESP32</div><div><i class="logo-i" style="--i:url(../assets/icons/raspberrypi.svg)" aria-hidden="true"></i>Raspberry Pi</div><div><i class="logo-i" style="--i:url(../assets/icons/ros.svg)" aria-hidden="true"></i>ROS 2</div><div class="dup"><div><i class="logo-i" style="--i:url(../assets/icons/c.svg)" aria-hidden="true"></i>C</div><div><i class="logo-i" style="--i:url(../assets/icons/cplusplus.svg)" aria-hidden="true"></i>C++</div><div><i class="logo-i" style="--i:url(../assets/icons/python.svg)" aria-hidden="true"></i>Python</div><div><i class="logo-i" style="--i:url(../assets/icons/matlab.svg)" aria-hidden="true"></i>MATLAB / Simulink</div><div><i class="ph ph-wave-square" aria-hidden="true"></i>VHDL</div><div><i class="logo-i" style="--i:url(../assets/icons/arm.svg)" aria-hidden="true"></i>Assembleur ARM</div><div><i class="logo-i" style="--i:url(../assets/icons/stmicroelectronics.svg)" aria-hidden="true"></i>STM32 / CubeMX</div><div><i class="ph ph-timer" aria-hidden="true"></i>FreeRTOS</div><div><i class="logo-i" style="--i:url(../assets/icons/espressif.svg)" aria-hidden="true"></i>ESP32</div><div><i class="logo-i" style="--i:url(../assets/icons/raspberrypi.svg)" aria-hidden="true"></i>Raspberry Pi</div><div><i class="logo-i" style="--i:url(../assets/icons/ros.svg)" aria-hidden="true"></i>ROS 2</div></div></div><div class="track back"><div><i class="logo-i" style="--i:url(../assets/icons/kicad.svg)" aria-hidden="true"></i>KiCad</div><div><i class="logo-i" style="--i:url(../assets/icons/labview.svg)" aria-hidden="true"></i>LabVIEW</div><div><i class="logo-i" style="--i:url(../assets/icons/git.svg)" aria-hidden="true"></i>Git</div><div><i class="ph ph-car-profile" aria-hidden="true"></i>CAN</div><div><i class="ph ph-tree-structure" aria-hidden="true"></i>I2C</div><div><i class="ph ph-arrows-left-right" aria-hidden="true"></i>SPI</div><div><i class="ph ph-plugs-connected" aria-hidden="true"></i>UART</div><div><i class="ph ph-broadcast" aria-hidden="true"></i>LoRa</div><div><i class="logo-i" style="--i:url(../assets/icons/mqtt.svg)" aria-hidden="true"></i>MQTT</div><div><i class="logo-i" style="--i:url(../assets/icons/bluetooth.svg)" aria-hidden="true"></i>Bluetooth</div><div><i class="ph ph-wifi-high" aria-hidden="true"></i>Wi-Fi</div><div class="dup"><div><i class="logo-i" style="--i:url(../assets/icons/kicad.svg)" aria-hidden="true"></i>KiCad</div><div><i class="logo-i" style="--i:url(../assets/icons/labview.svg)" aria-hidden="true"></i>LabVIEW</div><div><i class="logo-i" style="--i:url(../assets/icons/git.svg)" aria-hidden="true"></i>Git</div><div><i class="ph ph-car-profile" aria-hidden="true"></i>CAN</div><div><i class="ph ph-tree-structure" aria-hidden="true"></i>I2C</div><div><i class="ph ph-arrows-left-right" aria-hidden="true"></i>SPI</div><div><i class="ph ph-plugs-connected" aria-hidden="true"></i>UART</div><div><i class="ph ph-broadcast" aria-hidden="true"></i>LoRa</div><div><i class="logo-i" style="--i:url(../assets/icons/mqtt.svg)" aria-hidden="true"></i>MQTT</div><div><i class="logo-i" style="--i:url(../assets/icons/bluetooth.svg)" aria-hidden="true"></i>Bluetooth</div><div><i class="ph ph-wifi-high" aria-hidden="true"></i>Wi-Fi</div></div></div></div>
-    <p class="all"><a href="skills.html">Voir toutes les compétences <i class="ph ph-arrow-right" aria-hidden="true"></i></a></p>
   </section>
 
   <section class="wrap reveal">
     <div class="head"><h2>Prix et distinctions</h2><a class="see" href="highlights.html">Voir tous les prix et distinctions <i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
     <div class="duo">
-      <article class="prize">
+      <article class="prize" data-cat="IEEE">
         <img src="../assets/thumbs/highlights-wie-award.webp" alt="Baha eddine Hammou tenant la plaque du groupe d'affinité étudiant WIE de l'année, IEEE Région 8" loading="lazy" style="object-position:50% 32%">
         <h3 class="phead"><a href="award/wie-award.html">Groupe d'affinité de l'année</a></h3>
         <p class="horg">Prix IEEE WIE des branches étudiantes, Région 8</p>
         <p class="meta">2024</p>
       </article>
-      <article class="prize">
+      <article class="prize" data-cat="Hackathon">
         <img src="../assets/thumbs/highlights-syp-hackathon.webp" alt="Baha eddine Hammou sur scène avec le certificat de la troisième place, avec deux autres personnes" loading="lazy">
         <h3 class="phead"><a href="award/syp-hackathon.html">3e place</a></h3>
         <p class="horg">Hackathon IEEE R8 SYP</p>
@@ -225,7 +230,6 @@
     <h2>Contact</h2>
     <p class="sub">L'e-mail est le meilleur moyen de me joindre.</p>
     <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copier l'adresse e-mail"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
-    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copier le numéro de téléphone"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
     <p class="meta also">Vous pouvez aussi me retrouver ici</p>
     <p class="social">
       <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>

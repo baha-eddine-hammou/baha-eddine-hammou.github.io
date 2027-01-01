@@ -47,25 +47,19 @@
     <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Tous les projets</a></p>
     <h1 class="title">IA embarquée sur STM32</h1>
     <p class="meta">STM32F407, 2025</p>
-    <div class="gallery">
-      <div class="stage"><span class="view"><img src="../../assets/projects/edge-ai-stm32/1.jpg" alt="La carte STM32F4 Discovery câblée à un petit écran LCD bleu qui affiche une température"></span><span class="view" hidden><img src="../../assets/projects/edge-ai-stm32/2.jpg" alt="Schéma du circuit : un STM32 relié à un capteur de température DS1621 et à un écran LCD 2x16, avec le modèle de langage sur la puce" loading=lazy></span><span class="view" hidden><img src="../../assets/diagrams/fr/edge-ai-stm32.svg" alt="Schéma du système d'IA embarquée sur STM32" loading=lazy></span></div>
-      <div class="thumbs"><button data-view="0" aria-label="Afficher : La carte STM32F4 Discovery câblée à un petit écran LCD bleu qui affiche une température" aria-current=true><img src="../../assets/thumbs/projects-edge-ai-stm32-1.webp" alt=""></button><button data-view="1" aria-label="Afficher : Schéma du circuit : un STM32 relié à un capteur de température DS1621 et à un écran LCD 2x16, avec le modèle de langage sur la puce"><img src="../../assets/projects/edge-ai-stm32/2.jpg" alt=""></button><button data-view="2" aria-label="Afficher : Schéma du système d'IA embarquée sur STM32"><img src="../../assets/diagrams/fr/edge-ai-stm32.svg" alt=""></button></div>
-    </div>
+    <div class="fig hero-shot"><img src="../../assets/projects/edge-ai-stm32/1.jpg" alt="La carte STM32F4 Discovery câblée à un petit écran LCD bleu qui affiche une température" width="1600" height="760" fetchpriority="high"></div>
+    <ul class="stats keys" aria-label="L'essentiel"><li><strong>900 Ko</strong><span>taille finale du modèle</span></li><li><strong>3</strong><span>voies essayées pour tenir sur la puce</span></li><li><strong>24 h</strong><span>challenge organisé par ACTIA</span></li></ul>
+    
     <p class="tags"><span>STM32</span><span>TensorFlow Lite</span><span>STM32Cube.AI</span><span>Python</span><span>Quantification</span><span>Distillation</span></p>
-    <div class="detail-in">
-      <div>
-        <h2>À propos du projet</h2>
-        <div class="about"><p>J'ai réalisé ce projet pendant un <b>challenge de 24 heures organisé par ACTIA Engineering Services</b>, sur l'IA embarquée pour le diagnostic. L'objectif était de faire tourner un modèle de langage directement sur un microcontrôleur STM32F407. Il lit un capteur de température DS1621 et recommande de chauffer, de refroidir ou de ne rien changer, sur un petit écran LCD.</p><p>Le projet a été encadré par Mme Ibtissem Malouche.</p></div>
-        <h2 class="next">Ce que j'ai fait</h2><div class="about"><p>J'ai essayé trois façons d'obtenir un modèle de langage assez petit, toutes en Python avec TensorFlow Lite : réduire T5-small par distillation de connaissances, quantifier MobileBERT et entraîner mon propre petit modèle. <b>Ce modèle séquence à séquence est descendu à environ 900 Ko</b>, assez petit pour la puce.</p></div><h2 class="next">Ce qui n'a pas marché</h2><div class="about"><p><b>Les deux premiers modèles ne tenaient pas.</b> T5-small restait trop gros, et MobileBERT donnait de meilleurs résultats mais dépassait encore la mémoire.</p><p>Le plus difficile a été de porter le troisième sur la puce. TensorFlow Lite changeait sans cesse, des fichiers d'en-tête manquaient et STM32Cube.AI ajoutait ses propres problèmes. Le résultat n'a pas entièrement répondu à mes attentes, mais il m'a appris que <b>la mémoire, plus que la précision, décide quel modèle peut tourner en embarqué</b>.</p></div>
-        <div class="actions"><a class="btn solid" href="https://github.com/baha-eddine-hammou/Data-Management-Systems-with-STM32-and-LLM" target="_blank" rel="noopener">Code source</a></div>
-      </div>
-      <aside class="card glance" aria-label="L'essentiel">
-        <ul><li><strong>900 Ko</strong><span>taille finale du modèle</span></li><li><strong>3</strong><span>voies essayées pour tenir sur la puce</span></li><li><strong>24 h</strong><span>challenge organisé par ACTIA</span></li></ul>
-        
-        
-      </aside>
-    </div>
   </article>
+
+  <section class="wrap reveal">
+    <div class="research-row top-row"><div><h2>À propos du projet</h2><div class="about"><p>J'ai réalisé ce projet pendant un <b>challenge de 24 heures organisé par ACTIA Engineering Services</b>, sur l'IA embarquée pour le diagnostic. L'objectif était de faire tourner un modèle de langage directement sur un microcontrôleur STM32F407. Il lit un capteur de température DS1621 et recommande de chauffer, de refroidir ou de ne rien changer, sur un petit écran LCD.</p><p>Le projet a été encadré par Mme Ibtissem Malouche.</p></div><div class="actions"><a class="btn solid" href="https://github.com/baha-eddine-hammou/Data-Management-Systems-with-STM32-and-LLM" target="_blank" rel="noopener">Code source</a></div></div><figure class="fig"><img src="../../assets/diagrams/fr/edge-ai-stm32.svg" alt="Schéma du système d'IA embarquée sur STM32" width="1200" height="750" loading="lazy"><figcaption>De la mesure de température au conseil affiché à l'écran.</figcaption></figure></div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip"><figure class="fig"><img src="../../assets/projects/edge-ai-stm32/2.jpg" alt="Schéma du circuit : un STM32 relié à un capteur de température DS1621 et à un écran LCD 2x16, avec le modèle de langage sur la puce" width="525" height="343" loading="lazy"><figcaption>Le capteur et l'écran LCD partagent les mêmes lignes I2C.</figcaption></figure><div class="parts"><div><h2>Ce que j'ai fait</h2><div class="about"><p>J'ai essayé trois façons d'obtenir un modèle de langage assez petit, toutes en Python avec TensorFlow Lite : réduire T5-small par distillation de connaissances, quantifier MobileBERT et entraîner mon propre petit modèle. <b>Ce modèle séquence à séquence est descendu à environ 900 Ko</b>, assez petit pour la puce.</p></div></div><div><h2>Ce qui n'a pas marché</h2><div class="about"><p><b>Les deux premiers modèles ne tenaient pas.</b> T5-small restait trop gros, et MobileBERT donnait de meilleurs résultats mais dépassait encore la mémoire.</p><p>Le plus difficile a été de porter le troisième sur la puce. TensorFlow Lite changeait sans cesse, des fichiers d'en-tête manquaient et STM32Cube.AI ajoutait ses propres problèmes. Le résultat n'a pas entièrement répondu à mes attentes, mais il m'a appris que <b>la mémoire, plus que la précision, décide quel modèle peut tourner en embarqué</b>.</p></div></div></div></div>
+  </section>
 
   <section class="wrap reveal">
     <h2>Projets similaires</h2>
@@ -98,7 +92,6 @@
     <h2>Contact</h2>
     <p class="sub">L'e-mail est le meilleur moyen de me joindre.</p>
     <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copier l'adresse e-mail"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
-    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copier le numéro de téléphone"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
     <p class="meta also">Vous pouvez aussi me retrouver ici</p>
     <p class="social">
       <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>

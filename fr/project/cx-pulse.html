@@ -47,25 +47,19 @@
     <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Tous les projets</a></p>
     <h1 class="title">CX Pulse</h1>
     <p class="meta">Hackathon Orange AI, 2026</p>
-    <div class="gallery">
-      <div class="stage"><span class="view"><img src="../../assets/projects/cx-pulse/1.webp" alt="Écran titre de CX Pulse avec sa carte et sa vue client, sur des données de démonstration inventées"></span><span class="view" hidden><img src="../../assets/projects/cx-pulse/2.webp" alt="Carte de la Tunisie avec les sites réseau colorés selon la qualité d'expérience, sur des données de démonstration inventées" loading=lazy></span><span class="view" hidden><img src="../../assets/projects/cx-pulse/3.webp" alt="L'assistant CX Pulse classe les sites à réparer en premier et cite sa source, sur des données de démonstration inventées" loading=lazy></span></div>
-      <div class="thumbs"><button data-view="0" aria-label="Afficher : Écran titre de CX Pulse avec sa carte et sa vue client, sur des données de démonstration inventées" aria-current=true><img src="../../assets/thumbs/projects-cx-pulse-1.webp" alt=""></button><button data-view="1" aria-label="Afficher : Carte de la Tunisie avec les sites réseau colorés selon la qualité d'expérience, sur des données de démonstration inventées"><img src="../../assets/thumbs/projects-cx-pulse-2.webp" alt=""></button><button data-view="2" aria-label="Afficher : L'assistant CX Pulse classe les sites à réparer en premier et cite sa source, sur des données de démonstration inventées"><img src="../../assets/thumbs/projects-cx-pulse-3.webp" alt=""></button></div>
-    </div>
+    <div class="fig hero-shot"><img src="../../assets/projects/cx-pulse/1.webp" alt="Écran titre de CX Pulse avec sa carte et sa vue client, sur des données de démonstration inventées" width="1600" height="760" fetchpriority="high" style="object-position:50% 100%"></div>
+    <ul class="stats keys" aria-label="L'essentiel"><li><strong>45</strong><span>équipes au hackathon</span></li><li><strong>30+</strong><span>motifs de contact prédits</span></li><li><strong>0,48</strong><span>de PR-AUC pour les départs, en validation croisée</span></li><li class="role"><span>Mon rôle</span><b>Membre de l'équipe ENSINOVA</b></li></ul>
+    
     <p class="tags"><span>Python</span><span>XGBoost</span><span>LightGBM</span><span>CatBoost</span><span>FastAPI</span><span>scikit-learn</span><span>DuckDB</span><span>pandas</span><span>Leaflet</span><span>AWS</span></p>
-    <div class="detail-in">
-      <div>
-        <h2>À propos du projet</h2>
-        <div class="about"><p>Chez les opérateurs télécoms, les départs de clients, les contacts au support et la qualité du réseau sont souvent suivis dans des outils séparés. CX Pulse les réunit. Je l'ai construit avec l'équipe ENSINOVA au <b>hackathon Orange AI 2026, parmi 45 équipes</b>.</p><p>La <b>prédiction des départs</b> utilise le gradient boosting sur l'historique mensuel des clients, où peu de clients partent. CatBoost a atteint une PR-AUC de 0,48 en validation croisée.</p><p>Le <b>prochain motif de contact</b> est prédit par un classifieur à plus de 30 classes qui combine XGBoost et LightGBM. Son F1 pondéré était de 0,372 en validation croisée et de 0,370 au classement public, donc le test hors ligne était fiable.</p><p><b>La qualité d'expérience</b> est une formule ouverte de 0 à 100, construite à partir de mesures d'appels et de sessions de données.</p><p>L'application web comporte une carte, une vue client, des actions classées et un assistant qui <b>ne répond qu'à partir de résultats calculés et cite sa source</b>. Les écrans présentés ici utilisent des données de démonstration inventées.</p></div>
-        <h2 class="next">Ce qui n'a pas marché</h2><div class="about"><p><b>Notre premier score d'expérience expliquait à peine les départs de clients</b> : sa corrélation avec le churn n'était que de 0,05. Nous avons testé chaque mesure séparément, gardé les plus utiles et fixé leur poids grâce au classement public. La corrélation est montée à 0,29.</p><p>La leçon : le moment où un service tombe en panne peut compter plus que la fréquence des pannes.</p></div>
-        
-      </div>
-      <aside class="card glance" aria-label="L'essentiel">
-        <ul><li><strong>45</strong><span>équipes au hackathon</span></li><li><strong>30+</strong><span>motifs de contact prédits</span></li><li><strong>0,48</strong><span>de PR-AUC pour les départs, en validation croisée</span></li></ul>
-        <p><span class="meta">Mon rôle</span><br><b>Membre de l'équipe ENSINOVA</b></p>
-        
-      </aside>
-    </div>
   </article>
+
+  <section class="wrap reveal">
+    <div class="research-row top-row"><div><h2>À propos du projet</h2><div class="about"><p>Chez les opérateurs télécoms, les départs de clients, les contacts au support et la qualité du réseau sont souvent suivis dans des outils séparés. CX Pulse les réunit. Je l'ai construit avec l'équipe ENSINOVA au <b>hackathon Orange AI 2026, parmi 45 équipes</b>.</p><p>La <b>prédiction des départs</b> utilise le gradient boosting sur l'historique mensuel des clients, où peu de clients partent. CatBoost a atteint une PR-AUC de 0,48 en validation croisée.</p><p>Le <b>prochain motif de contact</b> est prédit par un classifieur à plus de 30 classes qui combine XGBoost et LightGBM. Son F1 pondéré était de 0,372 en validation croisée et de 0,370 au classement public, donc le test hors ligne était fiable.</p><p><b>La qualité d'expérience</b> est une formule ouverte de 0 à 100, construite à partir de mesures d'appels et de sessions de données.</p><p>L'application web comporte une carte, une vue client, des actions classées et un assistant qui <b>ne répond qu'à partir de résultats calculés et cite sa source</b>. Les écrans présentés ici utilisent des données de démonstration inventées.</p></div></div><figure class="fig"><img src="../../assets/projects/cx-pulse/2.webp" alt="Carte de la Tunisie avec les sites réseau colorés selon la qualité d'expérience, sur des données de démonstration inventées" width="1600" height="900" loading="lazy"><figcaption>La vue carte, avec des données de démonstration inventées.</figcaption></figure></div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip"><figure class="fig"><img src="../../assets/projects/cx-pulse/3.webp" alt="L'assistant CX Pulse classe les sites à réparer en premier et cite sa source, sur des données de démonstration inventées" width="1600" height="900" loading="lazy"><figcaption>L'assistant cite sa source. Données de démonstration inventées.</figcaption></figure><div class="parts"><div><h2>Ce qui n'a pas marché</h2><div class="about"><p><b>Notre premier score d'expérience expliquait à peine les départs de clients</b> : sa corrélation avec le churn n'était que de 0,05. Nous avons testé chaque mesure séparément, gardé les plus utiles et fixé leur poids grâce au classement public. La corrélation est montée à 0,29.</p><p>La leçon : le moment où un service tombe en panne peut compter plus que la fréquence des pannes.</p></div></div></div></div>
+  </section>
 
   <section class="wrap reveal">
     <h2>Projets similaires</h2>
@@ -98,7 +92,6 @@
     <h2>Contact</h2>
     <p class="sub">L'e-mail est le meilleur moyen de me joindre.</p>
     <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copier l'adresse e-mail"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
-    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copier le numéro de téléphone"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
     <p class="meta also">Vous pouvez aussi me retrouver ici</p>
     <p class="social">
       <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>

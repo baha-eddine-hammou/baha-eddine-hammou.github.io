@@ -47,25 +47,23 @@
     <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Tous les projets</a></p>
     <h1 class="title">Contrôleur de ventilateurs et robot</h1>
     <p class="meta">STM32F4, 2024</p>
-    <div class="gallery">
-      <div class="stage"><span class="view"><img src="../../assets/projects/fan-robot/1.jpg" alt="Le contrôleur de ventilateurs : trois ventilateurs, deux cartes de commande moteur rouges et une plaque d'essai avec des potentiomètres"></span><span class="view" hidden><img src="../../assets/diagrams/fr/fan-controller-wiring.svg" alt="Schéma de câblage : trois potentiomètres alimentent un STM32F4 qui pilote trois ventilateurs par deux cartes de commande moteur et envoie les mesures en Bluetooth à un téléphone et à un robot, qui les transmet à ThingSpeak en Wi-Fi" loading=lazy></span><video class="view" controls preload="none" playsinline poster="../../assets/video/fan-controller.jpg" aria-label="Vidéo de démonstration de 42 secondes : tourner les potentiomètres modifie les ventilateurs, et les mesures s'affichent en direct sur un téléphone en Bluetooth" hidden><source src="../../assets/video/fan-controller.mp4" type="video/mp4"></video></div>
-      <div class="thumbs"><button data-view="0" aria-label="Afficher : Le contrôleur de ventilateurs : trois ventilateurs, deux cartes de commande moteur rouges et une plaque d'essai avec des potentiomètres" aria-current=true><img src="../../assets/thumbs/projects-fan-robot-1.webp" alt=""></button><button data-view="1" aria-label="Afficher : Schéma de câblage : trois potentiomètres alimentent un STM32F4 qui pilote trois ventilateurs par deux cartes de commande moteur et envoie les mesures en Bluetooth à un téléphone et à un robot, qui les transmet à ThingSpeak en Wi-Fi"><img src="../../assets/diagrams/fr/fan-controller-wiring.svg" alt=""></button><button data-view="2" aria-label="Afficher : Vidéo de démonstration de 42 secondes : tourner les potentiomètres modifie les ventilateurs, et les mesures s'affichent en direct sur un téléphone en Bluetooth"><img src="../../assets/video/fan-controller.jpg" alt=""><span class="play"><i class="ph ph-play" aria-hidden="true"></i></span></button></div>
-    </div>
+    <div class="fig hero-shot"><img src="../../assets/projects/fan-robot/1.jpg" alt="Le contrôleur de ventilateurs : trois ventilateurs, deux cartes de commande moteur rouges et une plaque d'essai avec des potentiomètres" width="1600" height="760" fetchpriority="high"></div>
+    <ul class="stats keys" aria-label="L'essentiel"><li><strong>2</strong><span>systèmes STM32F4 qui fonctionnent ensemble</span></li><li><strong>3</strong><span>ventilateurs pilotés</span></li><li><strong>4</strong><span>moteurs sur le robot</span></li><li class="role"><span>Mon rôle</span><b>Programmation du STM32F4</b></li></ul>
+    
     <p class="tags"><span>C embarqué</span><span>STM32</span><span>PWM</span><span>Bluetooth</span><span>ESP8266</span><span>USART</span><span>EXTI</span><span>ThingSpeak</span></p>
-    <div class="detail-in">
-      <div>
-        <h2>À propos du projet</h2>
-        <div class="about"><p>Mon <b>premier projet de systèmes embarqués</b> est devenu deux systèmes STM32F4 qui fonctionnent ensemble.</p><p>Le premier règle la vitesse de trois ventilateurs à partir de trois potentiomètres. Les valeurs des potentiomètres sont envoyées à un téléphone par un module Bluetooth relié en USART.</p><p>Le second pilote un robot à quatre moteurs. Il reçoit les données du contrôleur de ventilateurs et les envoie vers le <b>cloud ThingSpeak</b> par un module Wi-Fi ESP8266.</p></div>
-        <h2 class="next">Ce que j'ai fait</h2><div class="about"><p>J'ai programmé le STM32F4 <b>au niveau des registres</b>, sans bibliothèque de pilotes toute faite : PWM pour régler la vitesse des ventilateurs, interruptions externes (EXTI) et liaisons série (USART) vers les modules sans fil. Un timer lance chaque lecture des potentiomètres, et le DMA la range en mémoire sans solliciter le processeur.</p></div>
-        <div class="actions"><a class="btn solid" href="https://www.linkedin.com/posts/baha-eddine-hammou_thrilled-to-share-my-first-embedded-systems-ugcPost-7164369594462285824-u0et/" target="_blank" rel="noopener">Publication LinkedIn</a></div>
-      </div>
-      <aside class="card glance" aria-label="L'essentiel">
-        <ul><li><strong>2</strong><span>systèmes STM32F4 qui fonctionnent ensemble</span></li><li><strong>3</strong><span>ventilateurs pilotés</span></li><li><strong>4</strong><span>moteurs sur le robot</span></li></ul>
-        <p><span class="meta">Mon rôle</span><br><b>Programmation du STM32F4</b></p>
-        
-      </aside>
-    </div>
   </article>
+
+  <section class="wrap reveal">
+    <div class="research-row top-row"><div><h2>À propos du projet</h2><div class="about"><p>Mon <b>premier projet de systèmes embarqués</b> est devenu deux systèmes STM32F4 qui fonctionnent ensemble.</p><p>Le premier règle la vitesse de trois ventilateurs à partir de trois potentiomètres. Les valeurs des potentiomètres sont envoyées à un téléphone par un module Bluetooth relié en USART.</p><p>Le second pilote un robot à quatre moteurs. Il reçoit les données du contrôleur de ventilateurs et les envoie vers le <b>cloud ThingSpeak</b> par un module Wi-Fi ESP8266.</p></div><div class="actions"><a class="btn solid" href="https://www.linkedin.com/posts/baha-eddine-hammou_thrilled-to-share-my-first-embedded-systems-ugcPost-7164369594462285824-u0et/" target="_blank" rel="noopener">Publication LinkedIn</a></div></div><figure class="fig"><img src="../../assets/diagrams/fr/fan-controller-wiring.svg" alt="Schéma de câblage : trois potentiomètres alimentent un STM32F4 qui pilote trois ventilateurs par deux cartes de commande moteur et envoie les mesures en Bluetooth à un téléphone et à un robot, qui les transmet à ThingSpeak en Wi-Fi" width="1200" height="750" loading="lazy"><figcaption>Le câblage, avec les liaisons sans fil vers le téléphone et le robot.</figcaption></figure></div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="said"><div><h2>Ce que j'ai fait</h2><div class="about"><p>J'ai programmé le STM32F4 <b>au niveau des registres</b>, sans bibliothèque de pilotes toute faite : PWM pour régler la vitesse des ventilateurs, interruptions externes (EXTI) et liaisons série (USART) vers les modules sans fil. Un timer lance chaque lecture des potentiomètres, et le DMA la range en mémoire sans solliciter le processeur.</p></div></div></div>
+  </section>
+
+  <section class="wrap reveal">
+    <h2>La démonstration</h2><figure class="fig gap-top"><video class="demo" controls preload="none" playsinline poster="../../assets/video/fan-controller.jpg" width="1280" height="720" aria-label="Vidéo de démonstration de 42 secondes : tourner les potentiomètres modifie les ventilateurs, et les mesures s'affichent en direct sur un téléphone en Bluetooth"><source src="../../assets/video/fan-controller.mp4" type="video/mp4"></video><figcaption>Tourner les potentiomètres change la vitesse des ventilateurs, et les mesures s'affichent sur le téléphone. 42 secondes.</figcaption></figure>
+  </section>
 
   <section class="wrap reveal">
     <h2>Projets similaires</h2>
@@ -98,7 +96,6 @@
     <h2>Contact</h2>
     <p class="sub">L'e-mail est le meilleur moyen de me joindre.</p>
     <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copier l'adresse e-mail"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
-    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copier le numéro de téléphone"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
     <p class="meta also">Vous pouvez aussi me retrouver ici</p>
     <p class="social">
       <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>

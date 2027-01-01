@@ -47,25 +47,19 @@
     <p class="back"><a href="../projects.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> All projects</a></p>
     <h1 class="title">Edge AI on STM32</h1>
     <p class="meta">STM32F407, 2025</p>
-    <div class="gallery">
-      <div class="stage"><span class="view"><img src="../assets/projects/edge-ai-stm32/1.jpg" alt="The STM32F4 Discovery board wired to a small blue LCD that shows a temperature reading"></span><span class="view" hidden><img src="../assets/projects/edge-ai-stm32/2.jpg" alt="Schematic of the circuit: an STM32 connected to a DS1621 temperature sensor and a 2x16 LCD, with the language model running on the chip" loading=lazy></span><span class="view" hidden><img src="../assets/diagrams/edge-ai-stm32.svg" alt="System diagram of Edge AI on STM32" loading=lazy></span></div>
-      <div class="thumbs"><button data-view="0" aria-label="Show: The STM32F4 Discovery board wired to a small blue LCD that shows a temperature reading" aria-current=true><img src="../assets/thumbs/projects-edge-ai-stm32-1.webp" alt=""></button><button data-view="1" aria-label="Show: Schematic of the circuit: an STM32 connected to a DS1621 temperature sensor and a 2x16 LCD, with the language model running on the chip"><img src="../assets/projects/edge-ai-stm32/2.jpg" alt=""></button><button data-view="2" aria-label="Show: System diagram of Edge AI on STM32"><img src="../assets/diagrams/edge-ai-stm32.svg" alt=""></button></div>
-    </div>
+    <div class="fig hero-shot"><img src="../assets/projects/edge-ai-stm32/1.jpg" alt="The STM32F4 Discovery board wired to a small blue LCD that shows a temperature reading" width="1600" height="760" fetchpriority="high"></div>
+    <ul class="stats keys" aria-label="Key facts"><li><strong>900 KB</strong><span>final model size</span></li><li><strong>3</strong><span>routes tried to fit the chip</span></li><li><strong>24 h</strong><span>challenge hosted by ACTIA</span></li></ul>
+    
     <p class="tags"><span>STM32</span><span>TensorFlow Lite</span><span>STM32Cube.AI</span><span>Python</span><span>Quantization</span><span>Distillation</span></p>
-    <div class="detail-in">
-      <div>
-        <h2>About the project</h2>
-        <div class="about"><p>I built this during a <b>24-hour challenge hosted by ACTIA Engineering Services</b>, on edge AI for diagnostics. The goal was to run a language model directly on an STM32F407 microcontroller. It reads a DS1621 temperature sensor and recommends heating, cooling or no change on a small LCD.</p><p>The project was supervised by Mrs. Ibtissem Malouche.</p></div>
-        <h2 class="next">What I did</h2><div class="about"><p>I tried three ways to make a language model small enough, all in Python with TensorFlow Lite: shrinking T5-small with knowledge distillation, quantizing MobileBERT, and training my own small model. <b>The custom sequence-to-sequence model came down to about 900 KB</b>, small enough for the chip.</p></div><h2 class="next">What went wrong</h2><div class="about"><p><b>The first two models did not fit.</b> T5-small stayed too big, and MobileBERT gave better results but still exceeded the memory.</p><p>Moving the third one onto the chip was the hardest part. TensorFlow Lite kept changing, header files were missing, and STM32Cube.AI added its own problems. The result did not fully meet my expectations, but it taught me that <b>memory, more than accuracy, decides which model can run at the edge</b>.</p></div>
-        <div class="actions"><a class="btn solid" href="https://github.com/baha-eddine-hammou/Data-Management-Systems-with-STM32-and-LLM" target="_blank" rel="noopener">Source code</a></div>
-      </div>
-      <aside class="card glance" aria-label="Key facts">
-        <ul><li><strong>900 KB</strong><span>final model size</span></li><li><strong>3</strong><span>routes tried to fit the chip</span></li><li><strong>24 h</strong><span>challenge hosted by ACTIA</span></li></ul>
-        
-        
-      </aside>
-    </div>
   </article>
+
+  <section class="wrap reveal">
+    <div class="research-row top-row"><div><h2>About the project</h2><div class="about"><p>I built this during a <b>24-hour challenge hosted by ACTIA Engineering Services</b>, on edge AI for diagnostics. The goal was to run a language model directly on an STM32F407 microcontroller. It reads a DS1621 temperature sensor and recommends heating, cooling or no change on a small LCD.</p><p>The project was supervised by Mrs. Ibtissem Malouche.</p></div><div class="actions"><a class="btn solid" href="https://github.com/baha-eddine-hammou/Data-Management-Systems-with-STM32-and-LLM" target="_blank" rel="noopener">Source code</a></div></div><figure class="fig"><img src="../assets/diagrams/edge-ai-stm32.svg" alt="System diagram of Edge AI on STM32" width="1200" height="750" loading="lazy"><figcaption>From the temperature reading to the advice on the screen.</figcaption></figure></div>
+  </section>
+
+  <section class="wrap reveal">
+    <div class="research-row flip"><figure class="fig"><img src="../assets/projects/edge-ai-stm32/2.jpg" alt="Schematic of the circuit: an STM32 connected to a DS1621 temperature sensor and a 2x16 LCD, with the language model running on the chip" width="525" height="343" loading="lazy"><figcaption>The sensor and the LCD share the same I2C lines.</figcaption></figure><div class="parts"><div><h2>What I did</h2><div class="about"><p>I tried three ways to make a language model small enough, all in Python with TensorFlow Lite: shrinking T5-small with knowledge distillation, quantizing MobileBERT, and training my own small model. <b>The custom sequence-to-sequence model came down to about 900 KB</b>, small enough for the chip.</p></div></div><div><h2>What went wrong</h2><div class="about"><p><b>The first two models did not fit.</b> T5-small stayed too big, and MobileBERT gave better results but still exceeded the memory.</p><p>Moving the third one onto the chip was the hardest part. TensorFlow Lite kept changing, header files were missing, and STM32Cube.AI added its own problems. The result did not fully meet my expectations, but it taught me that <b>memory, more than accuracy, decides which model can run at the edge</b>.</p></div></div></div></div>
+  </section>
 
   <section class="wrap reveal">
     <h2>Similar projects</h2>
@@ -98,7 +92,6 @@
     <h2>Get in touch</h2>
     <p class="sub">Email is the best way to reach me.</p>
     <p class="reach"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:bahaeddinehammou@gmail.com">bahaeddinehammou@gmail.com</a><button data-copy="bahaeddinehammou@gmail.com" aria-label="Copy email address"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
-    <p class="reach"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+21654076508">+216 54 076 508</a><button data-copy="+21654076508" aria-label="Copy phone number"><i class="ph ph-copy" aria-hidden="true"></i></button></p>
     <p class="meta also">You can also find me here</p>
     <p class="social">
       <a href="https://github.com/baha-eddine-hammou" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
